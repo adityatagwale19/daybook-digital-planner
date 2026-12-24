@@ -1,0 +1,149 @@
+.qc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: qc-fade 0.18s ease-out;
+}
+
+/* The menu is anchored where the + button sits. */
+.qc {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 19px);
+  width: 0;
+  height: 0;
+}
+
+/*
+ * Items sit on an arc above the button, from 172deg (left) to 8deg (right).
+ */
+.qc-item {
+  --angle: calc(172deg - var(--i) * 164deg / (var(--count) - 1));
+  --radius: 158px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 72px;
+  transform: translate(-50%, -50%)
+    translate(
+      calc(cos(var(--angle)) * var(--radius)),
+      calc(sin(var(--angle)) * var(--radius) * -1 - 96px)
+    );
+  animation: qc-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+.qc-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  box-shadow: var(--shadow);
+  transition: transform var(--dur);
+}
+
+.qc-item:hover .qc-icon,
+.qc-item:focus-visible .qc-icon {
+  transform: scale(1.08);
+  background: var(--acc);
+  color: #fff;
+}
+
+.qc-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.qc-close {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@keyframes qc-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes qc-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, -40px) scale(0.4);
+  }
+}
+
+/* On laptops the menu is a simple list under the sidebar's New button. */
+@media (min-width: 900px) {
+  .qc-backdrop {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .qc {
+    left: 24px;
+    top: 120px;
+    bottom: auto;
+    width: 216px;
+    height: auto;
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.14);
+    animation: qc-fade 0.15s ease-out;
+  }
+
+  .qc-item {
+    position: static;
+    transform: none;
+    animation: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: var(--r-ctl);
+  }
+
+  .qc-item:hover,
+  .qc-item:focus-visible {
+    background: var(--sunk);
+  }
+
+  .qc-icon {
+    width: 32px;
+    height: 32px;
+    box-shadow: none;
+  }
+
+  .qc-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .qc-close {
+    display: none;
+  }
+}

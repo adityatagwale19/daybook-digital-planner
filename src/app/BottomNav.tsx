@@ -8,7 +8,11 @@ const TABS = [
   { path: 'more', label: 'More', icon: LayoutGrid },
 ];
 
-export function BottomNav() {
+interface Props {
+  onCreate: () => void;
+}
+
+export function BottomNav({ onCreate }: Props) {
   const [left, right] = [TABS.slice(0, 2), TABS.slice(2)];
 
   const tab = ({ path, label, icon: Icon }: (typeof TABS)[number]) => (
@@ -21,7 +25,7 @@ export function BottomNav() {
   return (
     <nav className="bottom-nav" aria-label="Main">
       {left.map(tab)}
-      <button type="button" className="tab-plus" aria-label="Create">
+      <button type="button" className="tab-plus" aria-label="Create" onClick={onCreate}>
         <Plus size={26} aria-hidden />
       </button>
       {right.map(tab)}
