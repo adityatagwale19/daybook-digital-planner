@@ -16,16 +16,16 @@ Most people juggle a to-do app, a habit tracker, a budget sheet, a notes app and
 
 ## Features
 
-| Area | What you get |
-|---|---|
-| Plan | Today view, to-do lists, board and Eisenhower views, calendar (day, week, month), focus timer |
-| Habits | Daily and weekly habits, streaks, water and sleep tracking |
-| Money | Budget, expenses and income, net worth, salary split, loans, 14 calculators, Indian tax helper |
-| Life | Diary with voice notes, fitness plan, study planner, work log and meetings, creator studio |
-| Dream | Goal map, roadmaps, vision board, affirmations, ideas |
-| Break free | A private space to quit a habit: streaks, urge SOS, quit plan and helplines |
-| Assistant | Talk to Daybook, daily brief, schedule my day, MCP connections |
-| Security | PIN lock (salted PBKDF2), private pages, encrypted backups |
+| Area       | What you get                                                                                   |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| Plan       | Today view, to-do lists, board and Eisenhower views, calendar (day, week, month), focus timer  |
+| Habits     | Daily and weekly habits, streaks, water and sleep tracking                                     |
+| Money      | Budget, expenses and income, net worth, salary split, loans, 14 calculators, Indian tax helper |
+| Life       | Diary with voice notes, fitness plan, study planner, work log and meetings, creator studio     |
+| Dream      | Goal map, roadmaps, vision board, affirmations, ideas                                          |
+| Break free | A private space to quit a habit: streaks, urge SOS, quit plan and helplines                    |
+| Assistant  | Talk to Daybook, daily brief, schedule my day, MCP connections                                 |
+| Security   | PIN lock (salted PBKDF2), private pages, encrypted backups                                     |
 
 ## Tech stack
 
@@ -48,12 +48,12 @@ npm run dev
 
 Open http://localhost:5173.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Type-check and build for production |
-| `npm run preview` | Preview the production build |
-| `npm run typecheck` | Run the TypeScript compiler only |
+| Command             | What it does                        |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Start the dev server                |
+| `npm run build`     | Type-check and build for production |
+| `npm run preview`   | Preview the production build        |
+| `npm run typecheck` | Run the TypeScript compiler only    |
 
 ## Project structure
 
