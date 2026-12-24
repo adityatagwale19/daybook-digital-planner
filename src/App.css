@@ -1,0 +1,75 @@
+.welcome {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(var(--safe-t) + var(--space-6)) var(--space-4) var(--space-6);
+}
+
+.welcome h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+.welcome p {
+  color: var(--muted);
+  margin: var(--space-2) 0 var(--space-5);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  padding: var(--space-4);
+}
+
+.card h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--sunk);
+  border-radius: var(--r-ctl);
+  padding: 3px;
+  margin-bottom: var(--space-4);
+}
+
+.segmented button {
+  padding: 6px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform var(--dur);
+}
+
+.swatch[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}

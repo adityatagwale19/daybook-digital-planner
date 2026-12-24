@@ -1,0 +1,49 @@
+/*
+ * Design tokens.
+ * Colours are set at runtime by src/lib/theme (light/dark + accent).
+ * These defaults match the Studio light theme so the first paint looks right.
+ */
+:root {
+  /* Surfaces and text */
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --sunk: #f0eeea;
+  --line: #e5e2dc;
+  --ink: #18191c;
+  --muted: #65686e;
+
+  /* Accent: fill, text-safe ink, soft background */
+  --acc: #e0652b;
+  --acc-ink: #b4491a;
+  --acc-soft: #fbede4;
+
+  /* Status */
+  --good: #3f7a52;
+  --bad: #b23a2b;
+
+  /* Type */
+  --f-head:
+    'Inter Tight Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --f-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs: 16px;
+
+  /* Shape and spacing */
+  --r-card: 16px;
+  --r-ctl: 10px;
+  --r-chip: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Elevation and motion */
+  --shadow: 0 1px 2px rgb(20 20 25 / 0.04), 0 4px 16px rgb(20 20 25 / 0.04);
+  --dur: 0.2s;
+
+  /* Phone notches */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
