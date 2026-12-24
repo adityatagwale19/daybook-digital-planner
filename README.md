@@ -1,5 +1,8 @@
 # Daybook
 
+[![CI](https://github.com/adityatagwale19/daybook-digital-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/adityatagwale19/daybook-digital-planner/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **An all-in-one digital planner that lives on your device.**
 Tasks, calendar, habits, money, diary, goals and an AI assistant in one place. It works offline, needs no account, and when you do sign in, your data is encrypted before it leaves your phone.
 
