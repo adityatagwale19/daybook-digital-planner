@@ -147,8 +147,9 @@ export function BackupCard() {
               dateStyle: 'medium',
               timeStyle: 'short',
             })}
-            {summary.name && ` for ${summary.name}`}: {summary.tasks} tasks, {summary.habits}{' '}
-            habits, {summary.diaryEntries} diary entries.
+            {summary.name && ` for ${summary.name}`}: {plural(summary.tasks, 'task')},{' '}
+            {plural(summary.habits, 'habit')},{' '}
+            {plural(summary.diaryEntries, 'diary entry', 'diary entries')}.
           </p>
           <p className="settings-note">
             It replaces everything on this device.
