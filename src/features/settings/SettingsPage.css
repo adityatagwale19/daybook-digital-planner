@@ -1,35 +1,3 @@
-.welcome {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: calc(var(--safe-t) + var(--space-6)) var(--space-4) var(--space-6);
-}
-
-.welcome h1 {
-  font-size: 2.25rem;
-  letter-spacing: -0.02em;
-}
-
-.welcome p {
-  color: var(--muted);
-  margin: var(--space-2) 0 var(--space-5);
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow);
-  padding: var(--space-4);
-}
-
-.card h2 {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: var(--space-3);
-}
-
 .segmented {
   display: inline-flex;
   background: var(--sunk);

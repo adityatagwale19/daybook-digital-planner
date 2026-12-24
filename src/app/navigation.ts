@@ -1,0 +1,73 @@
+import {
+  BookHeart,
+  BookOpen,
+  Bot,
+  Briefcase,
+  CalendarDays,
+  CheckSquare,
+  Clapperboard,
+  Dumbbell,
+  Flag,
+  GraduationCap,
+  House,
+  Image,
+  List,
+  type LucideIcon,
+  NotebookPen,
+  Repeat,
+  Settings,
+  Shield,
+  Timer,
+  UserRound,
+  Users,
+  Wallet,
+} from 'lucide-react';
+
+export type NavGroup = 'plan' | 'life' | 'dream' | 'assist' | 'system';
+
+export interface NavItem {
+  /** URL path, also used as the id. */
+  path: string;
+  label: string;
+  icon: LucideIcon;
+  group: NavGroup;
+  /** Roadmap day this page is rebuilt on (shown on placeholder pages). */
+  day: number;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { path: 'today', label: 'Today', icon: House, group: 'plan', day: 3 },
+  { path: 'todo', label: 'To-do', icon: CheckSquare, group: 'plan', day: 3 },
+  { path: 'calendar', label: 'Calendar', icon: CalendarDays, group: 'plan', day: 4 },
+  { path: 'habits', label: 'Habits', icon: Repeat, group: 'plan', day: 4 },
+  { path: 'focus', label: 'Focus', icon: Timer, group: 'plan', day: 4 },
+  { path: 'notes', label: 'Notes', icon: NotebookPen, group: 'plan', day: 5 },
+  { path: 'lists', label: 'Lists', icon: List, group: 'plan', day: 7 },
+  { path: 'money', label: 'Money', icon: Wallet, group: 'life', day: 6 },
+  { path: 'work', label: 'Work', icon: Briefcase, group: 'life', day: 7 },
+  { path: 'study', label: 'Study', icon: GraduationCap, group: 'life', day: 7 },
+  { path: 'fitness', label: 'Fitness', icon: Dumbbell, group: 'life', day: 7 },
+  { path: 'diary', label: 'Diary', icon: BookHeart, group: 'life', day: 5 },
+  { path: 'creator', label: 'Creator studio', icon: Clapperboard, group: 'life', day: 8 },
+  { path: 'lead', label: 'Lead', icon: Users, group: 'life', day: 8 },
+  { path: 'break-free', label: 'Break free', icon: Shield, group: 'life', day: 8 },
+  { path: 'goals', label: 'Goals', icon: Flag, group: 'dream', day: 5 },
+  { path: 'vision', label: 'Vision board', icon: Image, group: 'dream', day: 5 },
+  { path: 'about-me', label: 'Who I’m becoming', icon: UserRound, group: 'dream', day: 8 },
+  { path: 'assistant', label: 'Ask Daybook', icon: Bot, group: 'assist', day: 10 },
+  { path: 'learn', label: 'Learning', icon: BookOpen, group: 'life', day: 7 },
+  { path: 'settings', label: 'Settings', icon: Settings, group: 'system', day: 2 },
+];
+
+export const NAV_GROUPS: { id: NavGroup; label: string }[] = [
+  { id: 'plan', label: 'Plan' },
+  { id: 'life', label: 'Life' },
+  { id: 'dream', label: 'Dream' },
+  { id: 'assist', label: 'Assistant' },
+  { id: 'system', label: 'Settings' },
+];
+
+/** The four tabs in the phone bar. The + button sits in the middle. */
+export const TAB_PATHS = ['today', 'todo', 'calendar', 'more'] as const;
+
+export const navItem = (path: string) => NAV_ITEMS.find((item) => item.path === path);
