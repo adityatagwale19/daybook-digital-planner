@@ -1,5 +1,6 @@
 import './App.css';
-import { ACCENTS, useTheme, type AccentId, type ColorMode } from '@/lib/theme';
+import { ACCENTS, useThemeSync, type AccentId, type ColorMode } from '@/lib/theme';
+import { useAppStore } from '@/store';
 
 const MODES: { id: ColorMode; label: string }[] = [
   { id: 'light', label: 'Light' },
@@ -8,7 +9,9 @@ const MODES: { id: ColorMode; label: string }[] = [
 ];
 
 export function App() {
-  const { theme, updateTheme } = useTheme();
+  useThemeSync();
+  const theme = useAppStore((s) => s.settings);
+  const updateTheme = useAppStore((s) => s.updateSettings);
 
   return (
     <main className="welcome">

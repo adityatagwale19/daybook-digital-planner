@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest';
+import 'fake-indexeddb/auto';
 
 // jsdom has no matchMedia; the theme hook needs it.
 if (!window.matchMedia) {

@@ -1,36 +1,21 @@
-import { useEffect, useState } from 'react';
-import { applyTheme, DEFAULT_THEME, type ThemeSettings } from './applyTheme';
+import { useEffect } from 'react';
+import { useAppStore } from '@/store';
+import { applyTheme } from './applyTheme';
 
-const STORAGE_KEY = 'daybook.theme';
 const darkQuery = '(prefers-color-scheme: dark)';
 
-function loadTheme(): ThemeSettings {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? { ...DEFAULT_THEME, ...JSON.parse(saved) } : DEFAULT_THEME;
-  } catch {
-    return DEFAULT_THEME;
-  }
-}
-
-/**
- * Keeps the page theme in sync with the user's choice and the system setting.
- * Stored in localStorage for now; it moves into the settings store on Day 2.
- */
-export function useTheme() {
-  const [theme, setTheme] = useState<ThemeSettings>(loadTheme);
+/** Keeps the page colours in sync with the saved settings and the system setting. */
+export function useThemeSync(): void {
+  const mode = useAppStore((s) => s.settings.mode);
+  const theme = useAppStore((s) => s.settings.theme);
+  const accent = useAppStore((s) => s.settings.accent);
 
   useEffect(() => {
     const media = window.matchMedia(darkQuery);
-    const update = () => applyTheme(theme, media.matches);
+    const update = () => applyTheme({ mode, theme, accent }, media.matches);
 
     update();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(theme));
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
-  }, [theme]);
-
-  const updateTheme = (change: Partial<ThemeSettings>) => setTheme((t) => ({ ...t, ...change }));
-
-  return { theme, updateTheme };
+  }, [mode, theme, accent]);
 }

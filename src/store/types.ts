@@ -1,0 +1,36 @@
+import type { ThemeSettings } from '@/lib/theme';
+
+export interface Profile {
+  name: string;
+}
+
+export interface Settings extends ThemeSettings {
+  /** Minutes in the background before the app locks again. 0 locks right away. */
+  autoLockMinutes: number;
+}
+
+/** A salted PIN hash. The PIN itself is never stored. */
+export interface PinHash {
+  algo: 'pbkdf2-sha256';
+  salt: string;
+  iterations: number;
+  hash: string;
+  length: number;
+}
+
+export interface Security {
+  pin: PinHash | null;
+  failedTries: number;
+  lockedUntil: number;
+}
+
+export interface AppState {
+  profile: Profile;
+  settings: Settings;
+  security: Security;
+  /**
+   * Data imported from the original single-file Daybook.
+   * Each feature moves its own part out of here as it is rebuilt.
+   */
+  legacyData: Record<string, unknown> | null;
+}

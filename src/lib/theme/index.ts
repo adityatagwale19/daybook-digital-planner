@@ -1,3 +1,3 @@
 export * from './palettes';
 export * from './applyTheme';
-export { useTheme } from './useTheme';
+export { useThemeSync } from './useTheme';
