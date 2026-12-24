@@ -7,7 +7,7 @@ import type { AppState, Profile, Security, Settings } from './types';
 export const initialState: AppState = {
   profile: { name: '' },
   settings: { ...DEFAULT_THEME, autoLockMinutes: 5 },
-  security: { pin: null, failedTries: 0, lockedUntil: 0 },
+  security: { pin: null, failedTries: 0, strikes: 0, lockedUntil: 0 },
   legacyData: null,
 };
 

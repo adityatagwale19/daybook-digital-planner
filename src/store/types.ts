@@ -21,6 +21,8 @@ export interface PinHash {
 export interface Security {
   pin: PinHash | null;
   failedTries: number;
+  /** Rounds of 5 wrong tries so far. Each round doubles the wait. */
+  strikes: number;
   lockedUntil: number;
 }
 
