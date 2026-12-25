@@ -67,7 +67,8 @@ export function tasksForDay(tasks: Task[], day = today()) {
     tasks.filter((t) => t.done && t.due === day).length +
     top.filter((t) => t.done && t.due !== day).length;
   const total = top.length + due.filter((t) => t.due === day || !t.done).length;
-  return { top, due: due.sort(sortTasks), doneToday, total };
+  const openFirst = (a: Task, b: Task) => Number(a.done) - Number(b.done) || sortTasks(a, b);
+  return { top: top.sort(openFirst), due: due.sort(openFirst), doneToday, total };
 }
 
 export const allTags = (tasks: Task[]) =>

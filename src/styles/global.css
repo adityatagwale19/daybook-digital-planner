@@ -189,3 +189,18 @@ textarea {
   text-align: center;
   color: var(--muted);
 }
+
+.quick-add {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.link-btn {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: var(--space-2);
+  color: var(--acc-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}

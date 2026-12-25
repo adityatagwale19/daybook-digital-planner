@@ -11,9 +11,11 @@ interface Props {
   onOpen: (task: Task) => void;
   /** Hide the date when the section already says which day it is. */
   hideDate?: boolean;
+  /** Show a star button to add or remove the task from today's Top 3. */
+  onToggleTop?: (task: Task) => void;
 }
 
-export function TaskItem({ task, onOpen, hideDate }: Props) {
+export function TaskItem({ task, onOpen, hideDate, onToggleTop }: Props) {
   const toggleTask = useTasksStore((s) => s.toggleTask);
   const overdue = isOverdue(task);
   const inTop = task.top === today();
@@ -45,7 +47,19 @@ export function TaskItem({ task, onOpen, hideDate }: Props) {
         </span>
       </button>
 
-      {inTop && <Star size={16} className="task-star" aria-label="In today’s Top 3" />}
+      {onToggleTop ? (
+        <button
+          type="button"
+          className={`icon-btn task-star-btn ${inTop ? 'is-on' : ''}`}
+          aria-pressed={inTop}
+          aria-label={inTop ? `Remove "${task.title}" from Top 3` : `Add "${task.title}" to Top 3`}
+          onClick={() => onToggleTop(task)}
+        >
+          <Star size={18} aria-hidden />
+        </button>
+      ) : (
+        inTop && <Star size={16} className="task-star" aria-label="In today’s Top 3" />
+      )}
     </li>
   );
 }

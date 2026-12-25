@@ -96,3 +96,8 @@
   color: var(--acc);
   fill: var(--acc);
 }
+
+.task-star-btn.is-on svg {
+  color: var(--acc);
+  fill: var(--acc);
+}
