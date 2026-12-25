@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { RouterProvider } from 'react-router';
 import { router } from '@/app/router';
 import { useThemeSync } from '@/lib/theme';
+import { runLegacyMigrations } from '@/features/backup/migrations';
 import { LockScreen } from '@/features/lock/LockScreen';
 import { useLockStore } from '@/features/lock/lockStore';
 import { useAutoLock } from '@/features/lock/useAutoLock';
@@ -12,6 +14,12 @@ export function App() {
   const hydrated = useHydrated();
   const hasPin = useAppStore((s) => s.security.pin !== null);
   const unlocked = useLockStore((s) => s.unlocked);
+  const legacyData = useAppStore((s) => s.legacyData);
+
+  // Move any data restored from the old app into the rebuilt features.
+  useEffect(() => {
+    if (hydrated && legacyData) runLegacyMigrations();
+  }, [hydrated, legacyData]);
 
   // Wait for saved data so the first screen shows the right name and theme.
   if (!hydrated) return null;
