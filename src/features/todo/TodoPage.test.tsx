@@ -43,3 +43,23 @@ describe('To-do page', () => {
     expect(useTasksStore.getState().tasks[0]).toMatchObject({ title: 'Final', priority: 1 });
   });
 });
+
+describe('board view', () => {
+  beforeEach(() => useTasksStore.setState({ tasks: [] }));
+
+  it('moves a card to Doing and then Done with the arrows', async () => {
+    const user = userEvent.setup();
+    useTasksStore.getState().addTask({ title: 'Write report' });
+    render(
+      <MemoryRouter initialEntries={['/todo?view=board']}>
+        <TodoPage />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Move "Write report" to Doing' }));
+    expect(useTasksStore.getState().tasks[0].status).toBe('doing');
+
+    await user.click(screen.getByRole('button', { name: 'Move "Write report" to Done' }));
+    expect(useTasksStore.getState().tasks[0].done).toBe(true);
+  });
+});

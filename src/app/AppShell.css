@@ -98,6 +98,7 @@
   .shell-main {
     padding: var(--space-6) var(--space-6) var(--space-6);
     width: 100%;
+    max-width: 1040px;
   }
 
   .sidebar {

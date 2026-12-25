@@ -27,3 +27,7 @@
   font-size: 0.88rem;
   font-weight: 600;
 }
+
+.todo-toolbar {
+  margin-bottom: var(--space-3);
+}

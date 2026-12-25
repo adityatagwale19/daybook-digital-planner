@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router';
 import { Plus } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { PageHeader } from '@/components/PageHeader';
@@ -6,6 +7,8 @@ import { allTags, groupTasks } from '@/features/tasks/selectors';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import type { Task } from '@/features/tasks/types';
 import { today } from '@/lib/date';
+import { BoardView } from './BoardView';
+import { MatrixView } from './MatrixView';
 import { TaskEditor } from './TaskEditor';
 import { TaskItem } from './TaskItem';
 import './TodoPage.css';
@@ -13,9 +16,23 @@ import './TodoPage.css';
 /** How many finished tasks to show before "Show all". */
 const DONE_PREVIEW = 5;
 
+const VIEWS = [
+  { id: 'list', label: 'List' },
+  { id: 'board', label: 'Board' },
+  { id: 'matrix', label: 'Matrix' },
+] as const;
+
+type View = (typeof VIEWS)[number]['id'];
+
 export function TodoPage() {
   const tasks = useTasksStore((s) => s.tasks);
   const addTask = useTasksStore((s) => s.addTask);
+
+  const [params, setParams] = useSearchParams();
+  const view: View = VIEWS.some((v) => v.id === params.get('view'))
+    ? (params.get('view') as View)
+    : 'list';
+  const setView = (v: View) => setParams(v === 'list' ? {} : { view: v }, { replace: true });
 
   const [draft, setDraft] = useState('');
   const [tag, setTag] = useState<string | null>(null);
@@ -59,6 +76,21 @@ export function TodoPage() {
         </button>
       </form>
 
+      <div className="todo-toolbar">
+        <div className="segmented" role="group" aria-label="View">
+          {VIEWS.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              aria-pressed={view === v.id}
+              onClick={() => setView(v.id)}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {tags.length > 0 && (
         <div className="tag-filter" role="group" aria-label="Filter by tag">
           <button
@@ -83,37 +115,45 @@ export function TodoPage() {
         </div>
       )}
 
-      {sections.length === 0 && (
+      {view === 'board' && <BoardView tasks={visible} onOpen={setEditing} />}
+      {view === 'matrix' && <MatrixView tasks={visible} onOpen={setEditing} />}
+
+      {view === 'list' && sections.length === 0 && (
         <Card>
           <p className="empty">Nothing here yet. Add your first task above.</p>
         </Card>
       )}
 
-      {sections.map((section) => {
-        const list =
-          section.id === 'done' && !showAllDone
-            ? section.tasks.slice(0, DONE_PREVIEW)
-            : section.tasks;
-        return (
-          <Card key={section.id} title={`${section.title} · ${section.tasks.length}`}>
-            <ul className={`task-list section-${section.id}`}>
-              {list.map((t) => (
-                <TaskItem
-                  key={t.id}
-                  task={t}
-                  onOpen={setEditing}
-                  hideDate={section.id === 'today' || section.id === 'tomorrow'}
-                />
-              ))}
-            </ul>
-            {section.id === 'done' && section.tasks.length > DONE_PREVIEW && (
-              <button type="button" className="link-btn" onClick={() => setShowAllDone((v) => !v)}>
-                {showAllDone ? 'Show less' : `Show all ${section.tasks.length}`}
-              </button>
-            )}
-          </Card>
-        );
-      })}
+      {view === 'list' &&
+        sections.map((section) => {
+          const list =
+            section.id === 'done' && !showAllDone
+              ? section.tasks.slice(0, DONE_PREVIEW)
+              : section.tasks;
+          return (
+            <Card key={section.id} title={`${section.title} · ${section.tasks.length}`}>
+              <ul className={`task-list section-${section.id}`}>
+                {list.map((t) => (
+                  <TaskItem
+                    key={t.id}
+                    task={t}
+                    onOpen={setEditing}
+                    hideDate={section.id === 'today' || section.id === 'tomorrow'}
+                  />
+                ))}
+              </ul>
+              {section.id === 'done' && section.tasks.length > DONE_PREVIEW && (
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() => setShowAllDone((v) => !v)}
+                >
+                  {showAllDone ? 'Show less' : `Show all ${section.tasks.length}`}
+                </button>
+              )}
+            </Card>
+          );
+        })}
 
       <TaskEditor
         open={creating || editing !== null}

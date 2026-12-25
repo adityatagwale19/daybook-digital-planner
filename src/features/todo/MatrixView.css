@@ -1,0 +1,47 @@
+.matrix {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.matrix-box {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-card);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line);
+}
+
+.matrix-box h2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+.matrix-box h2 span,
+.matrix-box > p {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.matrix-box > p {
+  margin: 2px 0 var(--space-2);
+  font-size: 0.82rem;
+}
+
+.q-do {
+  border-top-color: var(--bad);
+}
+
+.q-plan {
+  border-top-color: var(--acc);
+}
+
+.q-quick {
+  border-top-color: var(--good);
+}
+
+@media (min-width: 700px) {
+  .matrix {
+    grid-template-columns: 1fr 1fr;
+  }
+}
