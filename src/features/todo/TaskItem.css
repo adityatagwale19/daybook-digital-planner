@@ -1,0 +1,98 @@
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.task:last-child {
+  border-bottom: 0;
+}
+
+.task-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  color: #fff;
+  transition:
+    background var(--dur),
+    border-color var(--dur),
+    transform 0.15s;
+}
+
+.task-check:active {
+  transform: scale(0.88);
+}
+
+.task-check.pri-1 {
+  border-color: var(--bad);
+}
+
+.task-check.pri-2 {
+  border-color: var(--acc);
+}
+
+.task-check[aria-checked='true'] {
+  background: var(--good);
+  border-color: var(--good);
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.task-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.task-meta:empty {
+  display: none;
+}
+
+.task-meta .is-late,
+.task-meta .is-high {
+  color: var(--bad);
+}
+
+.task-tag {
+  color: var(--acc-ink);
+}
+
+.task-doing {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--acc-soft);
+  color: var(--acc-ink);
+}
+
+.task-star {
+  flex: none;
+  color: var(--acc);
+  fill: var(--acc);
+}

@@ -5,10 +5,12 @@ import { ComingSoon } from '@/components/ComingSoon';
 import { MorePage } from '@/features/more/MorePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { TodayPage } from '@/features/today/TodayPage';
+import { TodoPage } from '@/features/todo/TodoPage';
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
 const BUILT: Record<string, React.ReactNode> = {
   today: <TodayPage />,
+  todo: <TodoPage />,
   settings: <SettingsPage />,
 };
 

@@ -1,24 +1,5 @@
-.segmented {
-  display: inline-flex;
-  background: var(--sunk);
-  border-radius: var(--r-ctl);
-  padding: 3px;
-  margin-bottom: var(--space-4);
-}
-
-.segmented button {
-  padding: 6px 14px;
-  border-radius: 8px;
-  color: var(--muted);
-}
-
-.segmented button[aria-pressed='true'] {
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-}
-
 .swatches {
+  margin-top: var(--space-4);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
