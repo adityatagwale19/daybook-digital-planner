@@ -19,7 +19,7 @@ describe('To-do page', () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.type(screen.getByLabelText('Add a task for today'), 'Pay electricity bill{Enter}');
+    await user.type(screen.getByLabelText('Add a task'), 'Pay electricity bill{Enter}');
     expect(screen.getByText('Pay electricity bill')).toBeInTheDocument();
     expect(screen.getByText('Today · 1')).toBeInTheDocument();
 
@@ -61,5 +61,32 @@ describe('board view', () => {
 
     await user.click(screen.getByRole('button', { name: 'Move "Write report" to Done' }));
     expect(useTasksStore.getState().tasks[0].done).toBe(true);
+  });
+});
+
+describe('quick add', () => {
+  beforeEach(() => useTasksStore.setState({ tasks: [] }));
+
+  it('reads the date, time and tag from plain words', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.type(screen.getByLabelText('Add a task'), 'Call Mom tomorrow 6pm #family');
+    expect(screen.getByText('Tomorrow')).toBeInTheDocument();
+    await user.keyboard('{Enter}');
+
+    expect(useTasksStore.getState().tasks[0]).toMatchObject({
+      title: 'Call Mom',
+      time: '18:00',
+      tag: 'family',
+    });
+  });
+
+  it('opens a new task from the + menu link', () => {
+    render(
+      <MemoryRouter initialEntries={['/todo?new=task']}>
+        <TodoPage />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('dialog', { name: 'New task' })).toBeInTheDocument();
   });
 });

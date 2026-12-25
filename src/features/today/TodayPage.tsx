@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { Clock, Star } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -8,6 +8,7 @@ import { tasksForDay } from '@/features/tasks/selectors';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { TOP_LIMIT, type Task } from '@/features/tasks/types';
 import { TaskEditor } from '@/features/todo/TaskEditor';
+import { QuickAdd } from '@/features/todo/QuickAdd';
 import { TaskItem } from '@/features/todo/TaskItem';
 import { formatTime, today } from '@/lib/date';
 import { useAppStore } from '@/store';
@@ -30,10 +31,8 @@ function cheer(done: number, total: number): string {
 export function TodayPage() {
   const name = useAppStore((s) => s.profile.name);
   const tasks = useTasksStore((s) => s.tasks);
-  const addTask = useTasksStore((s) => s.addTask);
   const toggleTop = useTasksStore((s) => s.toggleTop);
 
-  const [draft, setDraft] = useState('');
   const [editing, setEditing] = useState<Task | null>(null);
   const [notice, setNotice] = useState('');
 
@@ -48,13 +47,6 @@ export function TodayPage() {
   const onToggleTop = (task: Task) => {
     const ok = toggleTop(task.id);
     setNotice(ok ? '' : `Top 3 is full. Remove one first.`);
-  };
-
-  const quickAdd = (e: FormEvent) => {
-    e.preventDefault();
-    if (!draft.trim()) return;
-    addTask({ title: draft, due: day });
-    setDraft('');
   };
 
   return (
@@ -111,17 +103,7 @@ export function TodayPage() {
       </Card>
 
       <Card title="Today’s tasks">
-        <form className="quick-add" onSubmit={quickAdd}>
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder="Add a task for today…"
-            aria-label="Add a task for today"
-          />
-          <button type="submit" className="btn" disabled={!draft.trim()}>
-            Add
-          </button>
-        </form>
+        <QuickAdd />
         {due.length === 0 ? (
           <p className="today-empty">Nothing else due today.</p>
         ) : (

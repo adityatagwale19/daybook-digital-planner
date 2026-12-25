@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Plus } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -8,6 +8,7 @@ import { useTasksStore } from '@/features/tasks/tasksStore';
 import type { Task } from '@/features/tasks/types';
 import { today } from '@/lib/date';
 import { BoardView } from './BoardView';
+import { QuickAdd } from './QuickAdd';
 import { MatrixView } from './MatrixView';
 import { TaskEditor } from './TaskEditor';
 import { TaskItem } from './TaskItem';
@@ -26,7 +27,6 @@ type View = (typeof VIEWS)[number]['id'];
 
 export function TodoPage() {
   const tasks = useTasksStore((s) => s.tasks);
-  const addTask = useTasksStore((s) => s.addTask);
 
   const [params, setParams] = useSearchParams();
   const view: View = VIEWS.some((v) => v.id === params.get('view'))
@@ -34,7 +34,6 @@ export function TodoPage() {
     : 'list';
   const setView = (v: View) => setParams(v === 'list' ? {} : { view: v }, { replace: true });
 
-  const [draft, setDraft] = useState('');
   const [tag, setTag] = useState<string | null>(null);
   const [editing, setEditing] = useState<Task | null>(null);
   const [creating, setCreating] = useState(false);
@@ -45,12 +44,8 @@ export function TodoPage() {
   const tags = allTags(tasks);
   const open = tasks.filter((t) => !t.done).length;
 
-  const quickAdd = (e: FormEvent) => {
-    e.preventDefault();
-    if (!draft.trim()) return;
-    addTask({ title: draft, due: today(), tag: tag ?? '' });
-    setDraft('');
-  };
+  // The + menu links here with ?new=task to open a blank task.
+  const newFromLink = params.get('new') === 'task';
 
   return (
     <>
@@ -64,17 +59,7 @@ export function TodoPage() {
         }
       />
 
-      <form className="quick-add" onSubmit={quickAdd}>
-        <input
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          placeholder="Add a task for today…"
-          aria-label="Add a task for today"
-        />
-        <button type="submit" className="btn" disabled={!draft.trim()}>
-          Add
-        </button>
-      </form>
+      <QuickAdd defaultTag={tag ?? ''} />
 
       <div className="todo-toolbar">
         <div className="segmented" role="group" aria-label="View">
@@ -156,12 +141,13 @@ export function TodoPage() {
         })}
 
       <TaskEditor
-        open={creating || editing !== null}
+        open={creating || newFromLink || editing !== null}
         task={editing}
         defaults={{ due: today(), tag: tag ?? '' }}
         onClose={() => {
           setCreating(false);
           setEditing(null);
+          if (newFromLink) setParams({}, { replace: true });
         }}
       />
     </>

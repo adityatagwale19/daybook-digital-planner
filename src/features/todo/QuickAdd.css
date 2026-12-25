@@ -1,0 +1,19 @@
+.quick-add-wrap {
+  margin-bottom: var(--space-3);
+}
+
+.quick-add-wrap .quick-add {
+  margin-bottom: 0;
+}
+
+.quick-add-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 0;
+  margin: 0;
+}
+
+.quick-add-preview:not(:empty) {
+  margin-top: var(--space-2);
+}
