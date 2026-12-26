@@ -2,6 +2,7 @@ import { createHashRouter, Navigate } from 'react-router';
 import { AppShell } from './AppShell';
 import { NAV_ITEMS } from './navigation';
 import { ComingSoon } from '@/components/ComingSoon';
+import { CalendarPage } from '@/features/calendar/CalendarPage';
 import { MorePage } from '@/features/more/MorePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { TodayPage } from '@/features/today/TodayPage';
@@ -11,6 +12,7 @@ import { TodoPage } from '@/features/todo/TodoPage';
 const BUILT: Record<string, React.ReactNode> = {
   today: <TodayPage />,
   todo: <TodoPage />,
+  calendar: <CalendarPage />,
   settings: <SettingsPage />,
 };
 

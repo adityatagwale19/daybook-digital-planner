@@ -45,3 +45,6 @@ export function formatTime(hm: string): string {
   const suffix = h >= 12 ? 'pm' : 'am';
   return `${h % 12 || 12}:${pad(m)} ${suffix}`;
 }
+
+/** Monday of the week that contains `day`. */
+export const weekStart = (day: string) => addDays(day, -((parseYmd(day).getDay() + 6) % 7));
