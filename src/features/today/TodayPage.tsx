@@ -4,6 +4,7 @@ import { Clock, Star } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { PageHeader } from '@/components/PageHeader';
 import { ProgressRing } from '@/components/ProgressRing';
+import { HabitsToday } from '@/features/habits/HabitsToday';
 import { tasksForDay } from '@/features/tasks/selectors';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { TOP_LIMIT, type Task } from '@/features/tasks/types';
@@ -123,6 +124,8 @@ export function TodayPage() {
           All tasks
         </Link>
       </Card>
+
+      <HabitsToday />
 
       <TaskEditor open={editing !== null} task={editing} onClose={() => setEditing(null)} />
     </>

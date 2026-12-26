@@ -3,6 +3,7 @@ import { AppShell } from './AppShell';
 import { NAV_ITEMS } from './navigation';
 import { ComingSoon } from '@/components/ComingSoon';
 import { CalendarPage } from '@/features/calendar/CalendarPage';
+import { HabitsPage } from '@/features/habits/HabitsPage';
 import { MorePage } from '@/features/more/MorePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { TodayPage } from '@/features/today/TodayPage';
@@ -13,6 +14,7 @@ const BUILT: Record<string, React.ReactNode> = {
   today: <TodayPage />,
   todo: <TodoPage />,
   calendar: <CalendarPage />,
+  habits: <HabitsPage />,
   settings: <SettingsPage />,
 };
 
