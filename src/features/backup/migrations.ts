@@ -3,6 +3,8 @@ import { useTasksStore } from '@/features/tasks/tasksStore';
 import { migrateLegacyTasks } from '@/features/tasks/migrateLegacy';
 import { useHabitsStore } from '@/features/habits/habitsStore';
 import { migrateLegacyHabits } from '@/features/habits/migrateLegacy';
+import { useFocusStore } from '@/features/focus/focusStore';
+import { migrateLegacyFocus } from '@/features/focus/migrateLegacy';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -34,6 +36,15 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
       const { habits, log } = migrateLegacyHabits(raw, all.habitLog);
       useHabitsStore.getState().importAll(habits, log);
       delete all.habitLog;
+    },
+  },
+  {
+    key: 'focus',
+    run: (raw) => {
+      const { sessions, workMins, breakMins } = migrateLegacyFocus(raw);
+      const store = useFocusStore.getState();
+      store.importSessions(sessions);
+      if (workMins && breakMins && !store.run) store.setLengths(workMins, breakMins);
     },
   },
 ];

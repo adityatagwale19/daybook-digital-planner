@@ -7,7 +7,7 @@ The goal is a complete v1.0 in 15 working days. Each day ends with a working app
 | 1   | Project setup, docs, linting, CI, design tokens and themes                                  | Done   |
 | 2   | App shell: navigation, + menu, PIN lock, local storage, import from the old single-file app | Done   |
 | 3   | Today page and to-do (lists, board, priorities)                                             | Done   |
-| 4   | Calendar (day, week, month), habits, focus timer                                            |        |
+| 4   | Calendar (day, week, month), habits, focus timer                                            | Done   |
 | 5   | Notes, diary with voice, goals, vision board                                                |        |
 | 6   | Money: budget, net worth, calculators, tips                                                 |        |
 | 7   | Work and meetings, study, fitness, lists                                                    |        |
