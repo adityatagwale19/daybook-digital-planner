@@ -1,6 +1,8 @@
 import { useAppStore } from '@/store';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { migrateLegacyTasks } from '@/features/tasks/migrateLegacy';
+import { useHabitsStore } from '@/features/habits/habitsStore';
+import { migrateLegacyHabits } from '@/features/habits/migrateLegacy';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -8,7 +10,7 @@ import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
  * Moves data imported from the original app into each rebuilt feature.
  * Each step runs once: the old data is removed from legacyData after it moves.
  */
-const STEPS: { key: string; run: (raw: unknown) => void }[] = [
+const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) => void }[] = [
   {
     key: 'tasks',
     run: (raw) => {
@@ -25,6 +27,15 @@ const STEPS: { key: string; run: (raw: unknown) => void }[] = [
         .addMany(migrateLegacyEvents(raw).filter((e) => !existing.has(e.id)));
     },
   },
+  {
+    // The habit log moves with the habits.
+    key: 'habits',
+    run: (raw, all) => {
+      const { habits, log } = migrateLegacyHabits(raw, all.habitLog);
+      useHabitsStore.getState().importAll(habits, log);
+      delete all.habitLog;
+    },
+  },
 ];
 
 export function runLegacyMigrations(): void {
@@ -36,7 +47,7 @@ export function runLegacyMigrations(): void {
 
   const remaining = { ...legacy };
   for (const step of due) {
-    step.run(remaining[step.key]);
+    step.run(remaining[step.key], remaining);
     delete remaining[step.key];
   }
   useAppStore.setState({ legacyData: remaining });

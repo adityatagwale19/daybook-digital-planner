@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useEventsStore } from '@/features/calendar/eventsStore';
+import { useHabitsStore } from '@/features/habits/habitsStore';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { useAppStore } from './appStore';
 
 /** Every store that saves to IndexedDB. */
-const STORES = [useAppStore, useTasksStore, useEventsStore];
+const STORES = [useAppStore, useTasksStore, useEventsStore, useHabitsStore];
 
 const allHydrated = () => STORES.every((s) => s.persist.hasHydrated());
 
