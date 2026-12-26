@@ -1,6 +1,8 @@
 import { useAppStore } from '@/store';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { migrateLegacyTasks } from '@/features/tasks/migrateLegacy';
+import { useEventsStore } from '@/features/calendar/eventsStore';
+import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
 /**
  * Moves data imported from the original app into each rebuilt feature.
@@ -12,6 +14,15 @@ const STEPS: { key: string; run: (raw: unknown) => void }[] = [
     run: (raw) => {
       const existing = new Set(useTasksStore.getState().tasks.map((t) => t.id));
       useTasksStore.getState().addMany(migrateLegacyTasks(raw).filter((t) => !existing.has(t.id)));
+    },
+  },
+  {
+    key: 'events',
+    run: (raw) => {
+      const existing = new Set(useEventsStore.getState().events.map((e) => e.id));
+      useEventsStore
+        .getState()
+        .addMany(migrateLegacyEvents(raw).filter((e) => !existing.has(e.id)));
     },
   },
 ];
