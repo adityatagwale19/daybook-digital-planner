@@ -10,6 +10,7 @@ import { HabitsPage } from '@/features/habits/HabitsPage';
 import { NotesPage } from '@/features/notes/NotesPage';
 import { MorePage } from '@/features/more/MorePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
+import { VisionPage } from '@/features/vision/VisionPage';
 import { TodayPage } from '@/features/today/TodayPage';
 import { TodoPage } from '@/features/todo/TodoPage';
 
@@ -23,6 +24,7 @@ const BUILT: Record<string, React.ReactNode> = {
   notes: <NotesPage />,
   diary: <DiaryPage />,
   goals: <GoalsPage />,
+  vision: <VisionPage />,
   settings: <SettingsPage />,
 };
 

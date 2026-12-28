@@ -8,6 +8,8 @@ import { migrateLegacyFocus } from '@/features/focus/migrateLegacy';
 import { migrateLegacyIdeas, useNotesStore } from '@/features/notes/notesStore';
 import { migrateLegacyDiary, useDiaryStore } from '@/features/diary/diaryStore';
 import { migrateLegacyGoals, useGoalsStore } from '@/features/goals/goalsStore';
+import { migrateLegacyVision } from '@/features/vision/migrateLegacy';
+import { useVisionStore } from '@/features/vision/visionStore';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -68,6 +70,16 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
     run: (raw) => {
       const existing = new Set(useGoalsStore.getState().goals.map((g) => g.id));
       useGoalsStore.getState().addMany(migrateLegacyGoals(raw).filter((g) => !existing.has(g.id)));
+    },
+  },
+  {
+    // Photos are converted in the background; the step itself returns straight away.
+    key: 'vision',
+    run: (raw, all) => {
+      void migrateLegacyVision(raw, all.images).then((tiles) => {
+        const existing = new Set(useVisionStore.getState().tiles.map((t) => t.id));
+        useVisionStore.getState().addMany(tiles.filter((t) => !existing.has(t.id)));
+      });
     },
   },
 ];
