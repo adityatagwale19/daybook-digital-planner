@@ -5,6 +5,7 @@ import { useHabitsStore } from '@/features/habits/habitsStore';
 import { migrateLegacyHabits } from '@/features/habits/migrateLegacy';
 import { useFocusStore } from '@/features/focus/focusStore';
 import { migrateLegacyFocus } from '@/features/focus/migrateLegacy';
+import { migrateLegacyIdeas, useNotesStore } from '@/features/notes/notesStore';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -45,6 +46,14 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
       const store = useFocusStore.getState();
       store.importSessions(sessions);
       if (workMins && breakMins && !store.run) store.setLengths(workMins, breakMins);
+    },
+  },
+  {
+    // The old app called notes "ideas".
+    key: 'ideas',
+    run: (raw) => {
+      const existing = new Set(useNotesStore.getState().notes.map((n) => n.id));
+      useNotesStore.getState().addMany(migrateLegacyIdeas(raw).filter((n) => !existing.has(n.id)));
     },
   },
 ];

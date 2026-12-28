@@ -5,6 +5,7 @@ import { ComingSoon } from '@/components/ComingSoon';
 import { CalendarPage } from '@/features/calendar/CalendarPage';
 import { FocusPage } from '@/features/focus/FocusPage';
 import { HabitsPage } from '@/features/habits/HabitsPage';
+import { NotesPage } from '@/features/notes/NotesPage';
 import { MorePage } from '@/features/more/MorePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { TodayPage } from '@/features/today/TodayPage';
@@ -17,6 +18,7 @@ const BUILT: Record<string, React.ReactNode> = {
   calendar: <CalendarPage />,
   habits: <HabitsPage />,
   focus: <FocusPage />,
+  notes: <NotesPage />,
   settings: <SettingsPage />,
 };
 
