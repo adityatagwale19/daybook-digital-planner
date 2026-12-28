@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
 import { Outlet } from 'react-router';
 import { BottomNav } from './BottomNav';
 import { QuickCreate } from './QuickCreate';
@@ -18,7 +18,9 @@ export function AppShell() {
       </a>
       <Sidebar onCreate={open} />
       <main id="main" className="shell-main" tabIndex={-1}>
-        <Outlet />
+        <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <BottomNav onCreate={open} />
       <QuickCreate open={creating} onClose={close} />

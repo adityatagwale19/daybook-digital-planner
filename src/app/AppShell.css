@@ -166,3 +166,7 @@
   color: var(--bg);
   font-weight: 600;
 }
+
+.page-loading {
+  min-height: 60dvh;
+}

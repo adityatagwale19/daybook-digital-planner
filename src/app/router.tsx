@@ -1,18 +1,27 @@
+import { lazy } from 'react';
 import { createHashRouter, Navigate } from 'react-router';
 import { AppShell } from './AppShell';
 import { NAV_ITEMS } from './navigation';
 import { ComingSoon } from '@/components/ComingSoon';
-import { CalendarPage } from '@/features/calendar/CalendarPage';
-import { DiaryPage } from '@/features/diary/DiaryPage';
-import { FocusPage } from '@/features/focus/FocusPage';
-import { GoalsPage } from '@/features/goals/GoalsPage';
-import { HabitsPage } from '@/features/habits/HabitsPage';
-import { NotesPage } from '@/features/notes/NotesPage';
 import { MorePage } from '@/features/more/MorePage';
-import { SettingsPage } from '@/features/settings/SettingsPage';
-import { VisionPage } from '@/features/vision/VisionPage';
 import { TodayPage } from '@/features/today/TodayPage';
-import { TodoPage } from '@/features/todo/TodoPage';
+
+/*
+ * Today loads with the app. Every other page is split into its own file and
+ * loaded the first time it is opened, which keeps the first load small.
+ */
+const page = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
+  lazy(() => load().then((m) => ({ default: m[name] })));
+
+const TodoPage = page(() => import('@/features/todo/TodoPage'), 'TodoPage');
+const CalendarPage = page(() => import('@/features/calendar/CalendarPage'), 'CalendarPage');
+const HabitsPage = page(() => import('@/features/habits/HabitsPage'), 'HabitsPage');
+const FocusPage = page(() => import('@/features/focus/FocusPage'), 'FocusPage');
+const NotesPage = page(() => import('@/features/notes/NotesPage'), 'NotesPage');
+const DiaryPage = page(() => import('@/features/diary/DiaryPage'), 'DiaryPage');
+const GoalsPage = page(() => import('@/features/goals/GoalsPage'), 'GoalsPage');
+const VisionPage = page(() => import('@/features/vision/VisionPage'), 'VisionPage');
+const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
 const BUILT: Record<string, React.ReactNode> = {
