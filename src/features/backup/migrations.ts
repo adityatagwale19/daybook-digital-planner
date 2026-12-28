@@ -7,6 +7,7 @@ import { useFocusStore } from '@/features/focus/focusStore';
 import { migrateLegacyFocus } from '@/features/focus/migrateLegacy';
 import { migrateLegacyIdeas, useNotesStore } from '@/features/notes/notesStore';
 import { migrateLegacyDiary, useDiaryStore } from '@/features/diary/diaryStore';
+import { migrateLegacyGoals, useGoalsStore } from '@/features/goals/goalsStore';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -61,6 +62,13 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
     // Moods lived in a separate "days" map in the old app.
     key: 'diary',
     run: (raw, all) => useDiaryStore.getState().importEntries(migrateLegacyDiary(raw, all.days)),
+  },
+  {
+    key: 'goals',
+    run: (raw) => {
+      const existing = new Set(useGoalsStore.getState().goals.map((g) => g.id));
+      useGoalsStore.getState().addMany(migrateLegacyGoals(raw).filter((g) => !existing.has(g.id)));
+    },
   },
 ];
 
