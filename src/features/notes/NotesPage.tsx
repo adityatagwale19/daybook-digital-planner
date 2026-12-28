@@ -92,7 +92,10 @@ function NoteForm({ note, onDone }: { note: Note | null; onDone: () => void }) {
   const { addNote, updateNote, removeNote } = useNotesStore.getState();
   const [title, setTitle] = useState(note?.title ?? '');
   const [body, setBody] = useState(note?.body ?? '');
-  const [color, setColor] = useState(note?.color ?? NOTE_COLORS[0]);
+  // New notes take the next colour, so the board doesn't end up all one shade.
+  const [color, setColor] = useState(
+    () => note?.color ?? NOTE_COLORS[useNotesStore.getState().notes.length % NOTE_COLORS.length],
+  );
   const [pinned, setPinned] = useState(note?.pinned ?? false);
 
   const save = (e: FormEvent) => {

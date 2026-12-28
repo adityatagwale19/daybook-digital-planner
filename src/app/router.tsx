@@ -3,6 +3,7 @@ import { AppShell } from './AppShell';
 import { NAV_ITEMS } from './navigation';
 import { ComingSoon } from '@/components/ComingSoon';
 import { CalendarPage } from '@/features/calendar/CalendarPage';
+import { DiaryPage } from '@/features/diary/DiaryPage';
 import { FocusPage } from '@/features/focus/FocusPage';
 import { HabitsPage } from '@/features/habits/HabitsPage';
 import { NotesPage } from '@/features/notes/NotesPage';
@@ -19,6 +20,7 @@ const BUILT: Record<string, React.ReactNode> = {
   habits: <HabitsPage />,
   focus: <FocusPage />,
   notes: <NotesPage />,
+  diary: <DiaryPage />,
   settings: <SettingsPage />,
 };
 
