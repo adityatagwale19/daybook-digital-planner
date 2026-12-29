@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
 import { today } from '@/lib/date';
+import { CalculatorsTab } from './CalculatorsTab';
 import { MoneyOverview } from './MoneyOverview';
 import { NetWorthTab } from './NetWorthTab';
 import { SalaryTab } from './SalaryTab';
@@ -13,6 +14,7 @@ const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'networth', label: 'Net worth' },
   { id: 'salary', label: 'Salary split' },
+  { id: 'calc', label: 'Calculators' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -80,6 +82,7 @@ export function MoneyPage() {
       )}
       {tab === 'networth' && <NetWorthTab />}
       {tab === 'salary' && <SalaryTab />}
+      {tab === 'calc' && <CalculatorsTab />}
     </>
   );
 }
