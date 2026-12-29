@@ -10,6 +10,8 @@ import { migrateLegacyDiary, useDiaryStore } from '@/features/diary/diaryStore';
 import { migrateLegacyGoals, useGoalsStore } from '@/features/goals/goalsStore';
 import { migrateLegacyVision } from '@/features/vision/migrateLegacy';
 import { useVisionStore } from '@/features/vision/visionStore';
+import { migrateLegacyMoney } from '@/features/money/migrateLegacy';
+import { useMoneyStore } from '@/features/money/moneyStore';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -81,6 +83,10 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
         useVisionStore.getState().addMany(tiles.filter((t) => !existing.has(t.id)));
       });
     },
+  },
+  {
+    key: 'money',
+    run: (raw) => useMoneyStore.getState().importLegacy(migrateLegacyMoney(raw)),
   },
 ];
 

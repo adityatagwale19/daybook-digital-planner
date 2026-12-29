@@ -5,6 +5,7 @@ import { useNotesStore } from '@/features/notes/notesStore';
 import { useDiaryStore } from '@/features/diary/diaryStore';
 import { useGoalsStore } from '@/features/goals/goalsStore';
 import { useVisionStore } from '@/features/vision/visionStore';
+import { useMoneyStore } from '@/features/money/moneyStore';
 import { useHabitsStore } from '@/features/habits/habitsStore';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { useAppStore } from './appStore';
@@ -20,6 +21,7 @@ const STORES = [
   useDiaryStore,
   useGoalsStore,
   useVisionStore,
+  useMoneyStore,
 ];
 
 const allHydrated = () => STORES.every((s) => s.persist.hasHydrated());
