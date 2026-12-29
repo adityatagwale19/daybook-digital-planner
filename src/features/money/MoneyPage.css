@@ -319,3 +319,81 @@
   color: var(--muted);
   font-size: 0.62rem;
 }
+
+.tips {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .tips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tip {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.tip small {
+  color: var(--acc-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tip p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.idea {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.idea svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--acc);
+}
+
+.idea p {
+  margin: 0 0 var(--space-3);
+  font-size: 0.92rem;
+}
+
+.tip-today {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-card);
+  background: var(--sunk);
+  text-align: left;
+  width: 100%;
+}
+
+.tip-today svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--acc);
+}
+
+.tip-today p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.tip-today small {
+  display: block;
+  color: var(--muted);
+}

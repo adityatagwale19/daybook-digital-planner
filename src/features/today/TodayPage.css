@@ -54,3 +54,29 @@
   color: var(--bad);
   font-size: 0.88rem;
 }
+
+.money-today {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.money-today > div {
+  display: grid;
+}
+
+.money-today small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.money-today b {
+  font-family: var(--f-head);
+  font-size: 1.2rem;
+}
+
+.amt.is-hidden {
+  filter: blur(7px);
+}

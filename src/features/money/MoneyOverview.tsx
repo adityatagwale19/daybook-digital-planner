@@ -47,6 +47,16 @@ export function MoneyOverview({ month, setMonth, newType, onCloseNew }: Props) {
   const elapsed = monthElapsed(month, day);
   const rows = spendByCategory(transactions, categories, month);
   const left = budget - spent;
+  // With a budget: what's left. With income: what's saved. Otherwise: spend per day so far.
+  const daysSoFar = Math.max(
+    1,
+    Math.round(elapsed * new Date(Number(month.slice(0, 4)), Number(month.slice(5)), 0).getDate()),
+  );
+  const third = budget
+    ? { label: 'Left of budget', value: left }
+    : earned
+      ? { label: 'Saved', value: earned - spent }
+      : { label: 'A day, on average', value: spent / daysSoFar };
   const pace = budget && elapsed > 0 && elapsed < 1 ? spent / (budget * elapsed) : 0;
 
   const monthTx = transactions
@@ -100,9 +110,9 @@ export function MoneyOverview({ month, setMonth, newType, onCloseNew }: Props) {
           </b>
         </div>
         <div>
-          <small>{budget ? 'Left of budget' : 'Saved'}</small>
-          <b className={(budget ? left : earned - spent) < 0 ? 'is-bad' : ''}>
-            <Amount value={budget ? left : earned - spent} />
+          <small>{third.label}</small>
+          <b className={third.value < 0 ? 'is-bad' : ''}>
+            <Amount value={third.value} />
           </b>
         </div>
         {budget > 0 && (

@@ -9,7 +9,7 @@ The goal is a complete v1.0 in 15 working days. Each day ends with a working app
 | 3   | Today page and to-do (lists, board, priorities)                                             | Done   |
 | 4   | Calendar (day, week, month), habits, focus timer                                            | Done   |
 | 5   | Notes, diary with voice, goals, vision board                                                | Done   |
-| 6   | Money: budget, net worth, calculators, tips                                                 |        |
+| 6   | Money: budget, net worth, calculators, tips                                                 | Done   |
 | 7   | Work and meetings, study, fitness, lists                                                    |        |
 | 8   | Creator studio, leadership, about me, Break free                                            |        |
 | 9   | Welcome flow, roles, customise                                                              |        |

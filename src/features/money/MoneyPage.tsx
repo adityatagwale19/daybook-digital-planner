@@ -6,6 +6,9 @@ import { CalculatorsTab } from './CalculatorsTab';
 import { MoneyOverview } from './MoneyOverview';
 import { NetWorthTab } from './NetWorthTab';
 import { SalaryTab } from './SalaryTab';
+import { TipsTab } from './TipsTab';
+import { tipOfTheDay } from './tips';
+import { Lightbulb } from 'lucide-react';
 import { useMoneyPrivacy } from './privacy';
 import { monthOf } from './selectors';
 import './MoneyPage.css';
@@ -15,6 +18,7 @@ const TABS = [
   { id: 'networth', label: 'Net worth' },
   { id: 'salary', label: 'Salary split' },
   { id: 'calc', label: 'Calculators' },
+  { id: 'tips', label: 'Tips' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -73,6 +77,16 @@ export function MoneyPage() {
       )}
 
       {tab === 'overview' && (
+        <button type="button" className="tip-today" onClick={() => update({ tab: 'tips' })}>
+          <Lightbulb size={18} aria-hidden />
+          <p>
+            <b>{tipOfTheDay(today()).tip}</b>
+            <small>Today’s money tip · see all</small>
+          </p>
+        </button>
+      )}
+
+      {tab === 'overview' && (
         <MoneyOverview
           month={month}
           setMonth={(m) => update({ m: m === monthOf(today()) ? null : m })}
@@ -83,6 +97,7 @@ export function MoneyPage() {
       {tab === 'networth' && <NetWorthTab />}
       {tab === 'salary' && <SalaryTab />}
       {tab === 'calc' && <CalculatorsTab />}
+      {tab === 'tips' && <TipsTab />}
     </>
   );
 }
