@@ -21,6 +21,7 @@ const NotesPage = page(() => import('@/features/notes/NotesPage'), 'NotesPage');
 const DiaryPage = page(() => import('@/features/diary/DiaryPage'), 'DiaryPage');
 const GoalsPage = page(() => import('@/features/goals/GoalsPage'), 'GoalsPage');
 const VisionPage = page(() => import('@/features/vision/VisionPage'), 'VisionPage');
+const MoneyPage = page(() => import('@/features/money/MoneyPage'), 'MoneyPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -34,6 +35,7 @@ const BUILT: Record<string, React.ReactNode> = {
   diary: <DiaryPage />,
   goals: <GoalsPage />,
   vision: <VisionPage />,
+  money: <MoneyPage />,
   settings: <SettingsPage />,
 };
 

@@ -243,3 +243,20 @@ textarea {
   height: 18px;
   accent-color: var(--acc);
 }
+
+/* Progress bar, coloured by --area. Used by goals, money and more. */
+.goal-bar {
+  height: 8px;
+  margin-top: var(--space-3);
+  border-radius: 999px;
+  background: var(--sunk);
+  overflow: hidden;
+}
+
+.goal-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--area, var(--acc));
+  transition: width 0.5s ease;
+}

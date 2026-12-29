@@ -45,22 +45,6 @@
   font-style: italic;
 }
 
-.goal-bar {
-  height: 8px;
-  margin-top: var(--space-3);
-  border-radius: 999px;
-  background: var(--sunk);
-  overflow: hidden;
-}
-
-.goal-bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--area);
-  transition: width 0.5s ease;
-}
-
 .goal-meta {
   display: flex;
   justify-content: space-between;
