@@ -3,11 +3,17 @@ import { Eye, EyeOff } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
 import { today } from '@/lib/date';
 import { MoneyOverview } from './MoneyOverview';
+import { NetWorthTab } from './NetWorthTab';
+import { SalaryTab } from './SalaryTab';
 import { useMoneyPrivacy } from './privacy';
 import { monthOf } from './selectors';
 import './MoneyPage.css';
 
-const TABS = [{ id: 'overview', label: 'Overview' }] as const;
+const TABS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'networth', label: 'Net worth' },
+  { id: 'salary', label: 'Salary split' },
+] as const;
 type Tab = (typeof TABS)[number]['id'];
 
 export function MoneyPage() {
@@ -72,6 +78,8 @@ export function MoneyPage() {
           onCloseNew={() => newType && update({ new: null })}
         />
       )}
+      {tab === 'networth' && <NetWorthTab />}
+      {tab === 'salary' && <SalaryTab />}
     </>
   );
 }

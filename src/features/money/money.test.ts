@@ -102,3 +102,33 @@ describe('migrating old money data', () => {
     expect(out.subscriptions?.[0]).toMatchObject({ name: 'Spotify', amount: 119 });
   });
 });
+
+describe('net worth', () => {
+  it('adds assets, subtracts loans and groups by class', async () => {
+    const { netWorth } = await import('./wealthStore');
+    const nw = netWorth(
+      [
+        { id: 'a', type: 'mf', name: 'Index fund', invested: 100000, value: 130000, updated: '' },
+        { id: 'b', type: 'fd', name: 'FD', invested: 50000, value: 50000, updated: '' },
+        { id: 'c', type: 'stock', name: 'Stocks', invested: 20000, value: 20000, updated: '' },
+      ],
+      [{ id: 'l', type: 'car', name: 'Car', outstanding: 60000, rate: 9, emi: 5000 }],
+    );
+    expect(nw.net).toBe(140000);
+    expect(nw.byClass).toEqual([
+      ['equity', 150000],
+      ['debt', 50000],
+    ]);
+  });
+
+  it('migrates old wealth data', async () => {
+    const { migrateLegacyWealth } = await import('./wealthStore');
+    const out = migrateLegacyWealth({
+      assets: [{ id: 'x', type: 'ppf', name: 'PPF', invested: 200000, value: 230000 }],
+      loans: [{ id: 'y', type: 'home', name: 'Home', outstanding: 2500000, rate: 8.5, emi: 22000 }],
+      salary: { net: 90000, method: 'family' },
+    });
+    expect(out.assets?.[0]).toMatchObject({ value: 230000 });
+    expect(out.salary).toEqual({ net: 90000, method: 'family' });
+  });
+});

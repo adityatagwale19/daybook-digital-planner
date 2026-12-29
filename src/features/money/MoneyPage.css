@@ -192,3 +192,53 @@
   filter: blur(7px);
   user-select: none;
 }
+
+.mix-bar {
+  display: flex;
+  height: 10px;
+  margin: var(--space-2) 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--sunk);
+}
+
+.mix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.mix-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mix-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.buckets {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buckets li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.buckets li:last-child {
+  border-bottom: 0;
+}
+
+.tx .tx-main + .amt,
+.tx > .amt {
+  font-weight: 600;
+}

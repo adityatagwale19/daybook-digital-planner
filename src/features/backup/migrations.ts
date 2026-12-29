@@ -12,6 +12,7 @@ import { migrateLegacyVision } from '@/features/vision/migrateLegacy';
 import { useVisionStore } from '@/features/vision/visionStore';
 import { migrateLegacyMoney } from '@/features/money/migrateLegacy';
 import { useMoneyStore } from '@/features/money/moneyStore';
+import { migrateLegacyWealth, useWealthStore } from '@/features/money/wealthStore';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -87,6 +88,10 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
   {
     key: 'money',
     run: (raw) => useMoneyStore.getState().importLegacy(migrateLegacyMoney(raw)),
+  },
+  {
+    key: 'wealth',
+    run: (raw) => useWealthStore.getState().importLegacy(migrateLegacyWealth(raw)),
   },
 ];
 
