@@ -566,3 +566,145 @@ textarea {
 .cat-row small {
   color: var(--muted);
 }
+
+/* Columns board (To-do board, Creator studio) */
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+  margin: 0 calc(var(--space-4) * -1);
+  padding-inline: var(--space-4);
+}
+
+.board-col {
+  scroll-snap-align: start;
+  min-height: 240px;
+  padding: var(--space-3);
+  border-radius: var(--r-card);
+  background: var(--sunk);
+  border: 2px dashed transparent;
+  transition: border-color var(--dur);
+}
+
+.board-col.is-over {
+  border-color: var(--acc);
+}
+
+.board-col-title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.board-col-title span {
+  color: var(--muted);
+}
+
+.board-card {
+  margin-bottom: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--r-ctl);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  box-shadow: var(--shadow);
+  cursor: grab;
+}
+
+.board-card.pri-1 {
+  border-left-color: var(--bad);
+}
+
+.board-card.pri-2 {
+  border-left-color: var(--acc);
+}
+
+.board-card-title {
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+}
+
+.board-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.board-moves {
+  display: flex;
+}
+
+.board-moves .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.board-empty {
+  margin: var(--space-4) 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 900px) {
+  .board {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+.check-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--acc-soft);
+  color: var(--acc-ink);
+  font-weight: 700;
+}
+
+.change {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.change-from {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.change-to {
+  flex: 1;
+  font-weight: 600;
+}
+
+.change.is-done .change-to {
+  color: var(--good);
+}

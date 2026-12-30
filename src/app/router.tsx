@@ -28,6 +28,9 @@ const StudyPage = page(() => import('@/features/progress/StudyPage'), 'StudyPage
 const LearningPage = page(() => import('@/features/progress/LearningPage'), 'LearningPage');
 const FitnessPage = page(() => import('@/features/fitness/FitnessPage'), 'FitnessPage');
 const BreakFreePage = page(() => import('@/features/breakfree/BreakFreePage'), 'BreakFreePage');
+const CreatorPage = page(() => import('@/features/creator/CreatorPage'), 'CreatorPage');
+const LeadPage = page(() => import('@/features/lead/LeadPage'), 'LeadPage');
+const AboutMePage = page(() => import('@/features/aboutme/AboutMePage'), 'AboutMePage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -48,6 +51,9 @@ const BUILT: Record<string, React.ReactNode> = {
   learn: <LearningPage />,
   fitness: <FitnessPage />,
   'break-free': <BreakFreePage />,
+  creator: <CreatorPage />,
+  lead: <LeadPage />,
+  'about-me': <AboutMePage />,
   settings: <SettingsPage />,
 };
 
