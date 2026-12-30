@@ -362,3 +362,97 @@ textarea {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* Cards with a progress bar and steps (goals, study, learning) */
+.goal-grid {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .goal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.goal {
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--area);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+}
+
+.goal-head {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+}
+
+.goal-head b {
+  font-family: var(--f-head);
+  font-size: 1.15rem;
+}
+
+.goal-area {
+  color: var(--area);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.goal-why {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.goal-meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.steps {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 0;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.step-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 5px;
+  border: 2px solid var(--muted);
+  color: #fff;
+}
+
+.step[aria-checked='true'] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.step[aria-checked='true'] .step-box {
+  background: var(--area);
+  border-color: var(--area);
+}

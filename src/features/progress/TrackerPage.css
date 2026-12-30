@@ -1,0 +1,13 @@
+.tracker {
+  --area: var(--acc);
+}
+
+.tracker-due {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tracker-due.is-soon {
+  color: var(--bad);
+  font-weight: 600;
+}

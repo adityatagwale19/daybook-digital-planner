@@ -24,6 +24,8 @@ const VisionPage = page(() => import('@/features/vision/VisionPage'), 'VisionPag
 const MoneyPage = page(() => import('@/features/money/MoneyPage'), 'MoneyPage');
 const ListsPage = page(() => import('@/features/lists/ListsPage'), 'ListsPage');
 const WorkPage = page(() => import('@/features/work/WorkPage'), 'WorkPage');
+const StudyPage = page(() => import('@/features/progress/StudyPage'), 'StudyPage');
+const LearningPage = page(() => import('@/features/progress/LearningPage'), 'LearningPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -40,6 +42,8 @@ const BUILT: Record<string, React.ReactNode> = {
   money: <MoneyPage />,
   lists: <ListsPage />,
   work: <WorkPage />,
+  study: <StudyPage />,
+  learn: <LearningPage />,
   settings: <SettingsPage />,
 };
 
