@@ -69,24 +69,6 @@
   flex: 1;
 }
 
-.cat-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px var(--space-2);
-  margin-bottom: var(--space-3);
-  font-size: 0.92rem;
-}
-
-.cat-row .goal-bar {
-  grid-column: 1 / -1;
-  height: 6px;
-  margin: 0;
-}
-
-.cat-row small {
-  color: var(--muted);
-}
-
 .cat-name {
   display: flex;
   align-items: center;

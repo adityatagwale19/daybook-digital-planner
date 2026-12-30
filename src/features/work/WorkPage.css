@@ -4,27 +4,3 @@
   gap: var(--space-2);
   margin-bottom: var(--space-3);
 }
-
-.work-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-2);
-  text-align: center;
-}
-
-.work-stats div {
-  display: grid;
-  padding: var(--space-2);
-  border-radius: var(--r-ctl);
-  background: var(--sunk);
-}
-
-.work-stats b {
-  font-family: var(--f-head);
-  font-size: 1.4rem;
-}
-
-.work-stats small {
-  color: var(--muted);
-  font-size: 0.75rem;
-}

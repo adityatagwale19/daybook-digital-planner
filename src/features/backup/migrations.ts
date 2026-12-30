@@ -14,6 +14,7 @@ import { migrateLegacyMoney } from '@/features/money/migrateLegacy';
 import { useMoneyStore } from '@/features/money/moneyStore';
 import { migrateLegacyWealth, useWealthStore } from '@/features/money/wealthStore';
 import { migrateLegacyLists, useListsStore } from '@/features/lists/listsStore';
+import { migrateLegacyQuit, useBreakFree } from '@/features/breakfree/breakFreeStore';
 import { useEventsStore } from '@/features/calendar/eventsStore';
 import { migrateLegacyEvents } from '@/features/calendar/migrateLegacy';
 
@@ -97,6 +98,10 @@ const STEPS: { key: string; run: (raw: unknown, all: Record<string, unknown>) =>
   {
     key: 'lists',
     run: (raw) => useListsStore.getState().addMany(migrateLegacyLists(raw)),
+  },
+  {
+    key: 'quit',
+    run: (raw) => useBreakFree.getState().importAll(migrateLegacyQuit(raw)),
   },
 ];
 

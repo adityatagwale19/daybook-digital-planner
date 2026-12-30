@@ -27,6 +27,7 @@ const WorkPage = page(() => import('@/features/work/WorkPage'), 'WorkPage');
 const StudyPage = page(() => import('@/features/progress/StudyPage'), 'StudyPage');
 const LearningPage = page(() => import('@/features/progress/LearningPage'), 'LearningPage');
 const FitnessPage = page(() => import('@/features/fitness/FitnessPage'), 'FitnessPage');
+const BreakFreePage = page(() => import('@/features/breakfree/BreakFreePage'), 'BreakFreePage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -46,6 +47,7 @@ const BUILT: Record<string, React.ReactNode> = {
   study: <StudyPage />,
   learn: <LearningPage />,
   fitness: <FitnessPage />,
+  'break-free': <BreakFreePage />,
   settings: <SettingsPage />,
 };
 
