@@ -1,0 +1,100 @@
+.chat {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.chat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chat-bar span {
+  flex: 1;
+}
+
+.chat-shared {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.chat-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-log {
+  display: grid;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.bubble.user {
+  justify-self: end;
+  background: var(--acc);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.assistant {
+  justify-self: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble.typing {
+  color: var(--muted);
+}
+
+.chat-input {
+  position: sticky;
+  bottom: calc(var(--safe-b) + 92px);
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.chat-input input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+}
+
+@media (min-width: 900px) {
+  .chat-input {
+    bottom: var(--space-4);
+  }
+}
+
+.chat-note {
+  text-align: center;
+}
+
+.share-row {
+  justify-content: flex-start;
+}
+
+.share-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+}

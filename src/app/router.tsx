@@ -32,6 +32,7 @@ const CreatorPage = page(() => import('@/features/creator/CreatorPage'), 'Creato
 const LeadPage = page(() => import('@/features/lead/LeadPage'), 'LeadPage');
 const AboutMePage = page(() => import('@/features/aboutme/AboutMePage'), 'AboutMePage');
 const YearPage = page(() => import('@/features/year/YearPage'), 'YearPage');
+const AssistantPage = page(() => import('@/features/assistant/AssistantPage'), 'AssistantPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -56,6 +57,7 @@ const BUILT: Record<string, React.ReactNode> = {
   lead: <LeadPage />,
   'about-me': <AboutMePage />,
   year: <YearPage />,
+  assistant: <AssistantPage />,
   settings: <SettingsPage />,
 };
 
