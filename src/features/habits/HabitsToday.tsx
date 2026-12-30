@@ -18,7 +18,10 @@ export function HabitsToday() {
     return (
       <Card title="Habits">
         <p className="today-empty">
-          No habits yet. <Link to="/habits">Add one</Link>
+          No habits yet.{' '}
+          <Link to="/habits" className="link-btn">
+            Add one
+          </Link>
         </p>
       </Card>
     );

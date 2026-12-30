@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Daybook – Life Planner & Journal",
+  "short_name": "Daybook",
+  "version": "1.0.0",
+  "description": "Your day on every new tab: tasks, habits, calendar, money, diary and goals. Private and offline.",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "action": { "default_title": "Open Daybook" },
+  "background": { "service_worker": "extension-worker.js" },
+  "icons": { "192": "icon-192.png", "512": "icon-512.png" },
+  "permissions": [],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

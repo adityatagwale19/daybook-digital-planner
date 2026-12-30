@@ -1,12 +1,13 @@
 {
   "name": "daybook-digital-planner",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "All-in-one digital planner: tasks, calendar, habits, money, diary, goals and an AI assistant. Private, offline-first, with encrypted sync.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:extension": "tsc --noEmit && vite build --outDir dist-extension && node scripts/build-extension.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

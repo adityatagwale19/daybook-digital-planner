@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BreakFreeToday } from '@/features/breakfree/BreakFreeToday';
 import { Link } from 'react-router';
 import { Clock, Star } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -128,6 +129,7 @@ export function TodayPage() {
 
       <HabitsToday />
       <MoneyToday />
+      <BreakFreeToday />
 
       <TaskEditor open={editing !== null} task={editing} onClose={() => setEditing(null)} />
     </>
