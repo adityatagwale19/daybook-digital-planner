@@ -4,6 +4,7 @@ import { Card } from '@/components/Card';
 import { today } from '@/lib/date';
 import { useHabitsStore } from './habitsStore';
 import { currentStreak, isDone, isPlanned } from './streaks';
+import { useWellbeing } from '@/features/wellbeing/wellbeingStore';
 import './HabitsPage.css';
 
 /** Today's planned habits as tappable chips, for the Today page. */
@@ -11,6 +12,7 @@ export function HabitsToday() {
   const habits = useHabitsStore((s) => s.habits);
   const log = useHabitsStore((s) => s.log);
   const toggleHabit = useHabitsStore((s) => s.toggleHabit);
+  const restPasses = useWellbeing((s) => s.restPasses);
   const day = today();
   const planned = habits.filter((h) => !h.archived && isPlanned(h, day));
 
@@ -44,7 +46,7 @@ export function HabitsToday() {
               <span aria-hidden>{done ? <Check size={16} strokeWidth={3} /> : h.icon}</span>
               {h.name}
               <small>
-                <Flame size={12} aria-hidden /> {currentStreak(h, log, day)}
+                <Flame size={12} aria-hidden /> {currentStreak(h, log, day, restPasses)}
               </small>
             </button>
           );

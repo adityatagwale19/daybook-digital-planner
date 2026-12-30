@@ -202,3 +202,33 @@
   background: color-mix(in srgb, var(--good) 15%, var(--card));
   border-color: var(--good);
 }
+
+.rest-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--r-card);
+  background: var(--acc-soft);
+  cursor: pointer;
+}
+
+.rest-toggle input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--acc);
+}
+
+.rest-toggle span {
+  display: grid;
+}
+
+.rest-toggle small {
+  color: var(--muted);
+}
+
+.habit-rest {
+  color: var(--acc);
+}

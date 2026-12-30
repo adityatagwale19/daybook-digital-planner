@@ -14,7 +14,9 @@ import {
   isDone,
   isPlanned,
   missedLastTime,
+  restPassUsed,
 } from './streaks';
+import { useWellbeing } from '@/features/wellbeing/wellbeingStore';
 import { HABIT_SUGGESTIONS, type Habit } from './types';
 import './HabitsPage.css';
 
@@ -22,6 +24,8 @@ export function HabitsPage() {
   const habits = useHabitsStore((s) => s.habits);
   const log = useHabitsStore((s) => s.log);
   const toggleHabit = useHabitsStore((s) => s.toggleHabit);
+  const restPasses = useWellbeing((s) => s.restPasses);
+  const setPrefs = useWellbeing((s) => s.setPrefs);
 
   const [params, setParams] = useSearchParams();
   const newFromLink = params.get('new') === 'habit';
@@ -51,6 +55,20 @@ export function HabitsPage() {
         }
       />
 
+      {active.length > 0 && (
+        <label className="rest-toggle">
+          <input
+            type="checkbox"
+            checked={restPasses}
+            onChange={(e) => setPrefs({ restPasses: e.target.checked })}
+          />
+          <span>
+            <b>Forgive a missed day</b>
+            <small>One missed day a week won’t break a streak. Life happens.</small>
+          </span>
+        </label>
+      )}
+
       {active.length === 0 && (
         <Card title="Start with one">
           <p className="settings-note">Pick a small habit. You can change the days later.</p>
@@ -68,7 +86,8 @@ export function HabitsPage() {
         {active.map((h) => {
           const planned = isPlanned(h, day);
           const done = isDone(log, h, day);
-          const streak = currentStreak(h, log, day);
+          const streak = currentStreak(h, log, day, restPasses);
+          const rested = restPasses && restPassUsed(h, log, day);
           const nudge = missedLastTime(h, log, day);
           return (
             <article key={h.id} className={`habit ${done ? 'is-done' : ''}`}>
@@ -93,7 +112,8 @@ export function HabitsPage() {
                   <b>{h.name}</b>
                   <small>
                     {planned ? daysLabel(h.days) : `Rest day · ${daysLabel(h.days)}`}
-                    {nudge && (
+                    {rested && <span className="habit-rest"> · 🛟 Rest pass used this week</span>}
+                    {nudge && !rested && (
                       <span className="habit-nudge"> · Missed last time. Don’t miss twice.</span>
                     )}
                   </small>
