@@ -18,6 +18,9 @@ import {
 } from './streaks';
 import { useWellbeing } from '@/features/wellbeing/wellbeingStore';
 import { HABIT_SUGGESTIONS, type Habit } from './types';
+import { Scene } from '@/features/today/Scene';
+import { phaseOf } from '@/features/today/scene';
+import '@/features/today/Scene.css';
 import './HabitsPage.css';
 
 export function HabitsPage() {
@@ -54,6 +57,23 @@ export function HabitsPage() {
           </button>
         }
       />
+
+      {plannedToday.length > 0 && (
+        <div
+          className="habit-garden"
+          aria-label={`${doneToday} of ${plannedToday.length} flowers in bloom`}
+          role="img"
+        >
+          <Scene
+            phase={phaseOf(new Date().getHours())}
+            buds={plannedToday.length}
+            blooms={doneToday}
+          />
+          <span>
+            🌸 {doneToday} of {plannedToday.length} in bloom
+          </span>
+        </div>
+      )}
 
       {active.length > 0 && (
         <label className="rest-toggle">
