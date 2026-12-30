@@ -456,3 +456,70 @@ textarea {
   background: var(--area);
   border-color: var(--area);
 }
+
+/* Hero row with a progress ring (Today, Fitness) */
+.today-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--r-card);
+  background: linear-gradient(135deg, var(--acc-soft), var(--card));
+  border: 1px solid var(--line);
+}
+
+.today-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.today-count b {
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.today-cheer {
+  margin: 0;
+  font-family: var(--f-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.today-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Simple ticked rows (lists, fitness log) */
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.check-list li:last-child {
+  border-bottom: 0;
+}
+
+.check-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-list .is-done .check-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
