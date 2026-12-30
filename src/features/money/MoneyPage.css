@@ -105,11 +105,6 @@
   margin-top: var(--space-3);
 }
 
-.limit-row {
-  grid-template-columns: 1fr 140px;
-  align-items: center;
-}
-
 .tx-day-head {
   margin: var(--space-3) 0 4px;
   color: var(--muted);

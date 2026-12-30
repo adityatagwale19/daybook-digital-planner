@@ -18,34 +18,6 @@
   margin-bottom: var(--space-3);
 }
 
-.mood {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 8px 0;
-  border-radius: var(--r-ctl);
-  background: var(--sunk);
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.mood span {
-  font-size: 1.6rem;
-  filter: grayscale(0.6);
-  transition: transform 0.15s;
-}
-
-.mood[aria-checked='true'] {
-  background: var(--acc-soft);
-  color: var(--acc-ink);
-  font-weight: 600;
-}
-
-.mood[aria-checked='true'] span {
-  filter: none;
-  transform: scale(1.15);
-}
-
 .diary-prompt {
   margin-bottom: var(--space-2);
   text-align: left;
@@ -115,30 +87,6 @@
   color: var(--muted);
   font-size: 0.8rem;
   white-space: nowrap;
-}
-
-.past-entry {
-  display: block;
-  width: 100%;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.past-entry:last-child {
-  border-bottom: 0;
-}
-
-.past-entry small {
-  color: var(--muted);
-}
-
-.past-entry p {
-  margin: 2px 0 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 @keyframes rec-pulse {

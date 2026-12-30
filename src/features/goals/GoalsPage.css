@@ -91,12 +91,6 @@
   border-color: var(--area);
 }
 
-.goal-to-task {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .goal-notice {
   margin: 0 0 var(--space-3);
   padding: 8px 12px;
