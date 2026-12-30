@@ -24,7 +24,8 @@ v1.0 shipped on 30 December 2026, ahead of the planned 15 working days.
 
 - Automatic background sync and delete-account button
 - Daily brief and "schedule my day" actions in Ask Daybook
-- Monthly habit rings and diary stickers
+- Amount-based habits (for example 5 of 8 glasses) and diary stickers
+- Meal planner and a cycle tracker
 - Accessibility review and end-to-end tests with Playwright in CI
 - Hindi and Marathi translations
 - Android app (Capacitor) and a marketing website
