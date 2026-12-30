@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useAppStore } from '@/store';
 import { App } from './App';
 
 describe('App', () => {
+  beforeEach(() => useAppStore.getState().updateSettings({ onboarded: true }));
+
   it('opens on the Today page', async () => {
     render(<App />);
     expect(await screen.findByRole('heading', { level: 1, name: /good/i })).toBeInTheDocument();

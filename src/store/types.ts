@@ -7,6 +7,10 @@ export interface Profile {
 export interface Settings extends ThemeSettings {
   /** Minutes in the background before the app locks again. 0 locks right away. */
   autoLockMinutes: number;
+  /** The welcome flow has been finished (or skipped). */
+  onboarded: boolean;
+  /** Pages the user chose to hide from the menus. */
+  hiddenPages: string[];
 }
 
 /** A salted PIN hash. The PIN itself is never stored. */

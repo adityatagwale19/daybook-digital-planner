@@ -117,6 +117,8 @@ export function legacyToAppState(state: LegacyState, images?: Record<string, unk
       theme: pick(s.theme, Object.keys(LIGHT_THEMES) as LightThemeId[], 'studio'),
       accent: pick(s.accent, Object.keys(ACCENTS) as AccentId[], 'orange'),
       autoLockMinutes: s.autoLock ?? initialState.settings.autoLockMinutes,
+      onboarded: true,
+      hiddenPages: [],
     },
     security: { ...initialState.security, pin },
     legacyData: { ...(state.data ?? {}), ...(images ? { images } : {}) },

@@ -4,6 +4,7 @@ import { ACCENTS, type AccentId, type ColorMode } from '@/lib/theme';
 import { useAppStore } from '@/store';
 import { BackupCard } from '@/features/backup/BackupCard';
 import { SecurityCard } from './SecurityCard';
+import { PagesCard } from './PagesCard';
 import './SettingsPage.css';
 
 const MODES: { id: ColorMode; label: string }[] = [
@@ -49,6 +50,7 @@ export function SettingsPage() {
         </div>
       </Card>
 
+      <PagesCard />
       <SecurityCard />
       <BackupCard />
     </>

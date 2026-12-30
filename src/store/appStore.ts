@@ -6,7 +6,7 @@ import type { AppState, Profile, Security, Settings } from './types';
 
 export const initialState: AppState = {
   profile: { name: '' },
-  settings: { ...DEFAULT_THEME, autoLockMinutes: 5 },
+  settings: { ...DEFAULT_THEME, autoLockMinutes: 5, onboarded: false, hiddenPages: [] },
   security: { pin: null, failedTries: 0, strikes: 0, lockedUntil: 0 },
   legacyData: null,
 };
@@ -34,6 +34,17 @@ export const useAppStore = create<AppState & Actions>()(
       version: 1,
       storage: createJSONStorage(() => idbStorage),
       // Only data is saved, never the action functions.
+      // New settings added in later versions get their defaults instead of undefined.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<AppState>;
+        return {
+          ...current,
+          ...p,
+          profile: { ...current.profile, ...p.profile },
+          settings: { ...current.settings, ...p.settings },
+          security: { ...current.security, ...p.security },
+        };
+      },
       partialize: ({ profile, settings, security, legacyData }) => ({
         profile,
         settings,

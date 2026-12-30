@@ -1,0 +1,216 @@
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-t) + var(--space-5)) var(--space-4) calc(var(--safe-b) + var(--space-5));
+  background: var(--bg);
+}
+
+.welcome-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: var(--space-5);
+}
+
+.welcome-dots span {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.welcome-dots span.on {
+  background: var(--acc);
+}
+
+.welcome-step {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 420px;
+  margin: auto 0;
+  text-align: center;
+  animation: welcome-in 0.4s ease;
+}
+
+.welcome-step h1 {
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  letter-spacing: -0.02em;
+}
+
+.welcome-step h2 {
+  font-size: 1.5rem;
+}
+
+.welcome-step p,
+.welcome-step small {
+  margin: 0;
+  color: var(--muted);
+}
+
+.welcome-cta {
+  width: 100%;
+  padding: 14px;
+  margin-top: var(--space-2);
+  font-size: 1.05rem;
+}
+
+.day-dial {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: var(--space-3);
+}
+
+.day-dial svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dial-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.dial-sweep {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 553;
+  stroke-dashoffset: 553;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: dial-sweep 6s ease-in-out infinite;
+}
+
+.dial-moment {
+  font-size: 22px;
+  opacity: 0;
+  animation: dial-pop 6s ease-in-out infinite;
+}
+
+.dial-hello {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-head);
+  font-size: 1.9rem;
+  font-weight: 700;
+  animation: welcome-in 0.5s ease;
+}
+
+.welcome-avatar {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  font-family: var(--f-head);
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.role[aria-pressed='true'] {
+  border-color: var(--acc);
+  background: var(--acc-soft);
+  font-weight: 600;
+}
+
+.welcome-swatches {
+  justify-content: center;
+}
+
+.welcome-preview {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--r-card);
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.welcome-lock {
+  color: var(--acc);
+}
+
+.vault {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.vault div {
+  display: grid;
+  padding: var(--space-3);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+}
+
+.vault b {
+  font-family: var(--f-head);
+  font-size: 1.6rem;
+}
+
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes dial-sweep {
+  0% {
+    stroke-dashoffset: 553;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dial-pop {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  25%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

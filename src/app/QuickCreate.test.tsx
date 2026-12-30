@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useAppStore } from '@/store';
 import { App } from '@/App';
 
 describe('quick create menu', () => {
+  beforeEach(() => useAppStore.getState().updateSettings({ onboarded: true }));
+
   it('opens from the + button and closes with Escape', async () => {
     const user = userEvent.setup();
     render(<App />);

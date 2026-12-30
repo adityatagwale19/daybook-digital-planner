@@ -71,3 +71,13 @@ export const NAV_GROUPS: { id: NavGroup; label: string }[] = [
 export const TAB_PATHS = ['today', 'todo', 'calendar', 'more'] as const;
 
 export const navItem = (path: string) => NAV_ITEMS.find((item) => item.path === path);
+
+/** Pages that can never be hidden, so the app always stays usable. */
+export const ALWAYS_SHOWN = ['today', 'todo', 'calendar', 'settings'];
+
+/** The menu items the user has not hidden. */
+export function visibleItems(hidden: string[]): NavItem[] {
+  return NAV_ITEMS.filter(
+    (item) => ALWAYS_SHOWN.includes(item.path) || !hidden.includes(item.path),
+  );
+}
