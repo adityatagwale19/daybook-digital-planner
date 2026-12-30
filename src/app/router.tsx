@@ -34,6 +34,7 @@ const AboutMePage = page(() => import('@/features/aboutme/AboutMePage'), 'AboutM
 const YearPage = page(() => import('@/features/year/YearPage'), 'YearPage');
 const AssistantPage = page(() => import('@/features/assistant/AssistantPage'), 'AssistantPage');
 const BooksPage = page(() => import('@/features/books/BooksPage'), 'BooksPage');
+const ReviewPage = page(() => import('@/features/review/ReviewPage'), 'ReviewPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -59,6 +60,7 @@ const BUILT: Record<string, React.ReactNode> = {
   'about-me': <AboutMePage />,
   year: <YearPage />,
   books: <BooksPage />,
+  review: <ReviewPage />,
   assistant: <AssistantPage />,
   settings: <SettingsPage />,
 };

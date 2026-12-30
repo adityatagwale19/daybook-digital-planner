@@ -8,6 +8,7 @@ import { useHabitsStore } from '@/features/habits/habitsStore';
 import { isDone, isPlanned } from '@/features/habits/streaks';
 import { CheckInCard, WaterCard } from '@/features/wellbeing/WellbeingToday';
 import { LateTasks } from './LateTasks';
+import { ReviewToday } from '@/features/review/ReviewToday';
 import { TodayHero } from './TodayHero';
 import { MoneyToday } from '@/features/money/MoneyToday';
 import { tasksForDay } from '@/features/tasks/selectors';
@@ -76,6 +77,7 @@ export function TodayPage() {
       />
 
       <LateTasks day={day} />
+      <ReviewToday day={day} />
 
       <Card title={`Top ${TOP_LIMIT}`}>
         {top.length === 0 ? (

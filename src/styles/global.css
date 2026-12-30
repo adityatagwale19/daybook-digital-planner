@@ -720,3 +720,9 @@ textarea {
   color: var(--danger, #b3261e);
   font-size: 0.9rem;
 }
+
+.year-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

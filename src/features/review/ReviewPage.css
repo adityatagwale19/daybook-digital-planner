@@ -1,0 +1,111 @@
+.review-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.review-steps li {
+  padding-top: 8px;
+  border-top: 4px solid var(--line);
+}
+
+.review-steps li.past {
+  border-color: var(--acc-soft);
+}
+
+.review-steps li.now {
+  border-color: var(--acc);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-2);
+}
+
+.review-stats div {
+  display: grid;
+  padding: var(--space-3);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+}
+
+.review-stats b {
+  font-family: var(--f-head);
+  font-size: 1.4rem;
+}
+
+.review-stats small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.review-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.review-week div,
+.sleep-bars div {
+  display: grid;
+  justify-items: center;
+}
+
+.review-week span {
+  font-size: 1.4rem;
+}
+
+.review-week small,
+.sleep-bars small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.sleep-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  height: 110px;
+  align-items: end;
+}
+
+.sleep-bars div {
+  height: 100%;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+}
+
+.sleep-bars i {
+  width: 70%;
+  min-height: 3px;
+  border-radius: 6px 6px 2px 2px;
+  background: #8b8fe0;
+}
+
+.sleep-bars i.low {
+  background: #e0a08b;
+}
+
+.review-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--good, #3a8a5a);
+  font-weight: 600;
+}
+
+.review-nav {
+  justify-content: flex-end;
+}
+
+.sleep-bars i.none {
+  min-height: 0;
+}
