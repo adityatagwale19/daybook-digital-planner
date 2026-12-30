@@ -1,28 +1,31 @@
 # Roadmap
 
-The goal is a complete v1.0 in 15 working days. Each day ends with a working app.
+v1.0 shipped on 30 December 2026, ahead of the planned 15 working days.
 
-| Day | Milestone                                                                                   | Status |
-| --- | ------------------------------------------------------------------------------------------- | ------ |
-| 1   | Project setup, docs, linting, CI, design tokens and themes                                  | Done   |
-| 2   | App shell: navigation, + menu, PIN lock, local storage, import from the old single-file app | Done   |
-| 3   | Today page and to-do (lists, board, priorities)                                             | Done   |
-| 4   | Calendar (day, week, month), habits, focus timer                                            | Done   |
-| 5   | Notes, diary with voice, goals, vision board                                                | Done   |
-| 6   | Money: budget, net worth, calculators, tips                                                 | Done   |
-| 7   | Work and meetings, study, fitness, lists                                                    |        |
-| 8   | Creator studio, leadership, about me, Break free                                            |        |
-| 9   | Welcome flow, roles, customise                                                              |        |
-| 10  | AI assistant: talk, daily brief, schedule my day                                            |        |
-| 11  | Sign up and log in with Supabase                                                            |        |
-| 12  | Encrypted sync, account settings, export and delete account                                 |        |
-| 13  | Installable PWA and Chrome extension                                                        |        |
-| 14  | Tests, accessibility and performance                                                        |        |
-| 15  | Live demo, screenshots and v1.0 release                                                     |        |
+| Milestone                                                                                   | Status |
+| ------------------------------------------------------------------------------------------- | ------ |
+| Project setup, docs, linting, CI, design tokens and themes                                  | Done   |
+| App shell: navigation, + menu, PIN lock, local storage, import from the old single-file app | Done   |
+| Today page and to-do (lists, board, priorities)                                             | Done   |
+| Calendar (day, week, month), habits, focus timer                                            | Done   |
+| Notes, diary with voice, goals, vision board                                                | Done   |
+| Money: budget, net worth, calculators, tips                                                 | Done   |
+| Work and meetings, study, learning, fitness, lists                                          | Done   |
+| Creator studio, Lead, Who I'm becoming, Break free                                          | Done   |
+| Welcome flow, roles, choose your pages, full backup                                         | Done   |
+| My year: Year in Pixels, reset, bingo, life wheel, brain dump                               | Done   |
+| Installable PWA with offline support                                                        | Done   |
+| Ask Daybook: AI chat with your own key                                                      | Done   |
+| Sign up, log in, password reset and end-to-end encrypted sync (Supabase)                    | Done   |
+| Chrome new-tab extension                                                                    | Done   |
+| README, screenshots and v1.0 release                                                        | Done   |
 
-## Later
+## Next
 
-- Android app (Capacitor)
-- Marketing website
-- Marathi and Hindi translations
+- Automatic background sync and delete-account button
+- Daily brief and "schedule my day" actions in Ask Daybook
+- Monthly habit rings and diary stickers
+- Accessibility review and end-to-end tests with Playwright in CI
+- Hindi and Marathi translations
+- Android app (Capacitor) and a marketing website
 - Passkey sign-in
