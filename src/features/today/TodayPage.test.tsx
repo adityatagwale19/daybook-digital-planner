@@ -22,9 +22,15 @@ describe('Today page', () => {
     useTasksStore.getState().addTask({ title: 'Two', due: today() });
     renderPage();
 
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+    expect(screen.getByRole('progressbar', { name: 'Today done' })).toHaveAttribute(
+      'aria-valuenow',
+      '0',
+    );
     await user.click(screen.getByRole('checkbox', { name: /"One"/ }));
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '50');
+    expect(screen.getByRole('progressbar', { name: 'Today done' })).toHaveAttribute(
+      'aria-valuenow',
+      '50',
+    );
   });
 
   it('moves a task into Top 3 with the star', async () => {
@@ -37,5 +43,17 @@ describe('Today page', () => {
       screen.getByRole('button', { name: 'Remove "Big thing" from Top 3' }),
     ).toBeInTheDocument();
     expect(useTasksStore.getState().tasks[0].top).toBe(today());
+  });
+});
+
+describe('Today extras', () => {
+  it('pours water and gathers late tasks', async () => {
+    const user = userEvent.setup();
+    useTasksStore.getState().addTask({ title: 'Old one', due: '2020-01-01' });
+    renderPage();
+    await user.click(screen.getByRole('button', { name: /pour a glass/i }));
+    expect(screen.getByRole('img', { name: /1 of 8 glasses/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /move all to today/i }));
+    expect(useTasksStore.getState().tasks.find((t) => t.title === 'Old one')?.due).toBe(today());
   });
 });

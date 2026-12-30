@@ -43,3 +43,198 @@
 .amt.is-hidden {
   filter: blur(7px);
 }
+
+.hero {
+  margin: 0 calc(var(--space-4) * -1) var(--space-4);
+}
+
+.hero-scene {
+  position: relative;
+  overflow: hidden;
+  height: clamp(300px, 34vw, 380px);
+  border-radius: 0 0 28px 28px;
+  color: #1d2433;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    margin: 0 0 var(--space-4);
+  }
+  .hero-scene {
+    border-radius: 28px;
+  }
+}
+
+.hero-dusk .hero-scene,
+.hero-night .hero-scene {
+  color: #fff;
+}
+
+.hero-content {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: calc(var(--safe-t) + var(--space-4)) var(--space-4) var(--space-4);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  text-shadow: 0 1px 12px rgb(255 255 255 / 40%);
+}
+
+.hero-dusk h1,
+.hero-night h1 {
+  text-shadow: 0 1px 12px rgb(0 0 0 / 35%);
+}
+
+.hero-date {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.hero-modes {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 45%);
+  backdrop-filter: blur(8px);
+}
+
+.hero-modes button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #1d2433;
+}
+
+.hero-modes button[aria-pressed='true'] {
+  background: #fff;
+}
+
+.hero-intention {
+  width: min(62%, 320px);
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 50%);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  font-style: italic;
+}
+
+.hero-dusk .hero-intention,
+.hero-night .hero-intention {
+  background: rgb(0 0 0 / 22%);
+}
+
+.hero-intention::placeholder {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.hero-glass {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  margin: -20px var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 8%);
+}
+
+@media (min-width: 900px) {
+  .hero-glass {
+    margin: -36px var(--space-5) 0;
+  }
+}
+
+.hero-glass-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero-glass-text {
+  display: grid;
+  gap: 2px;
+}
+
+.hero-small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hero-year {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.hero-year-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sunk);
+  overflow: hidden;
+}
+
+.hero-year-bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+}
+
+.late-list {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.late-list small {
+  color: var(--bad);
+  margin-left: 6px;
+}
+
+.today-pair {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 760px) {
+  .today-pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .today-pair > .card {
+    margin: 0;
+  }
+}
+
+.hero .hero-intention {
+  justify-self: start;
+  width: min(62%, 320px);
+}

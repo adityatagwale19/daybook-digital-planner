@@ -1,0 +1,232 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sky colours per time of day */
+.scene-dawn .sky-top {
+  stop-color: #f6b7a6;
+}
+.scene-dawn .sky-bottom {
+  stop-color: #fde3c2;
+}
+.scene-day .sky-top {
+  stop-color: #8ec5ee;
+}
+.scene-day .sky-bottom {
+  stop-color: #dff0fb;
+}
+.scene-dusk .sky-top {
+  stop-color: #6c5ba8;
+}
+.scene-dusk .sky-bottom {
+  stop-color: #f5a272;
+}
+.scene-night .sky-top {
+  stop-color: #0f1838;
+}
+.scene-night .sky-bottom {
+  stop-color: #2b3566;
+}
+
+/* Sun or moon moves across the sky */
+.sky-body {
+  transition: transform 1.2s ease;
+}
+.scene-dawn .sky-body {
+  transform: translate(300px, 80px);
+}
+.scene-day .sky-body {
+  transform: translate(250px, 20px);
+}
+.scene-dusk .sky-body {
+  transform: translate(300px, 86px);
+}
+.scene-night .sky-body {
+  transform: translate(335px, 12px);
+}
+.scene-dawn .sun-moon {
+  fill: #ffd27a;
+}
+.scene-day .sun-moon {
+  fill: #ffe58a;
+}
+.scene-dusk .sun-moon {
+  fill: #ff9a5a;
+}
+.scene-night .sun-moon {
+  fill: #f4f1dd;
+}
+.moon-cut {
+  fill: #1d2650;
+}
+
+.star {
+  fill: #fff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.cloud {
+  fill: #fff;
+  opacity: 0.85;
+  animation: drift linear infinite;
+}
+
+.scene-dusk .cloud {
+  fill: #ffd3c2;
+  opacity: 0.6;
+}
+
+/* Land: slightly different tints by time of day */
+.hill-far {
+  fill: #a9cfa3;
+}
+.hill-mid {
+  fill: #7fb67c;
+}
+.ground {
+  fill: #9fd08f;
+}
+.lake-top {
+  stop-color: #8cc7e6;
+}
+.lake-bottom {
+  stop-color: #bfe2f2;
+}
+.tree path {
+  fill: #4f8f5a;
+}
+.trunk {
+  fill: #7a5a3c;
+}
+.house rect:first-child {
+  fill: #f6efe2;
+}
+.roof {
+  fill: #d0644a;
+}
+.door {
+  fill: #8a5a3a;
+}
+.boat path {
+  fill: #8a5a3a;
+}
+.boat .sail {
+  fill: #fff;
+}
+.shine {
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.scene-dusk .hill-far {
+  fill: #8c7a9e;
+}
+.scene-dusk .hill-mid {
+  fill: #6f8a72;
+}
+.scene-dusk .ground {
+  fill: #7fa477;
+}
+.scene-dusk .lake-top {
+  stop-color: #c98f8f;
+}
+.scene-dusk .lake-bottom {
+  stop-color: #f0b48f;
+}
+
+.scene-night .hill-far {
+  fill: #263a54;
+}
+.scene-night .hill-mid {
+  fill: #1f3a3a;
+}
+.scene-night .ground {
+  fill: #284a36;
+}
+.scene-night .lake-top {
+  stop-color: #1b2a55;
+}
+.scene-night .lake-bottom {
+  stop-color: #2b3c70;
+}
+.scene-night .tree path {
+  fill: #1f4430;
+}
+.scene-night .house rect:first-child {
+  fill: #4a4a5a;
+}
+.scene-night .roof {
+  fill: #6a3a3a;
+}
+.window-lit {
+  fill: #ffd56a;
+}
+.boat {
+  animation: bob 5s ease-in-out infinite;
+  transform-origin: 237px 130px;
+}
+
+/* Habit flowers */
+.stem {
+  stroke: #4f8f5a;
+  stroke-width: 1.6;
+  fill: none;
+}
+.leaf {
+  fill: #5fa36a;
+}
+.bud {
+  fill: #6fae6c;
+  transition: opacity 0.3s;
+}
+.petals {
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.flower.is-open .petals {
+  transform: scale(1);
+}
+.flower.is-open .bud {
+  opacity: 0;
+}
+.flower.is-open .sway {
+  animation: sway 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(460px);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(1.5px);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .cloud,
+  .boat,
+  .flower.is-open .sway {
+    animation: none;
+  }
+}

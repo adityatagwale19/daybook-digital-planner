@@ -85,3 +85,30 @@ describe('migrating old habits', () => {
     expect(log).toEqual({ '2026-12-01': ['a'] });
   });
 });
+
+describe('rest passes', () => {
+  const h = {
+    id: 'h',
+    name: 'Read',
+    icon: '📚',
+    days: [0, 1, 2, 3, 4, 5, 6],
+    created: '2027-01-01',
+    archived: false,
+  };
+  it('forgives one missed day a week', async () => {
+    const { currentStreak, restPassUsed } = await import('./streaks');
+    // Mon 4 to Fri 8 Jan 2027, Wednesday missed
+    const log = {
+      '2027-01-04': ['h'],
+      '2027-01-05': ['h'],
+      '2027-01-07': ['h'],
+      '2027-01-08': ['h'],
+    };
+    expect(currentStreak(h, log, '2027-01-08')).toBe(2);
+    expect(currentStreak(h, log, '2027-01-08', true)).toBe(4);
+    expect(restPassUsed(h, log, '2027-01-08')).toBe(true);
+    // two misses in the same week break it
+    const log2 = { '2027-01-04': ['h'], '2027-01-06': ['h'], '2027-01-08': ['h'] };
+    expect(currentStreak(h, log2, '2027-01-08', true)).toBe(2);
+  });
+});

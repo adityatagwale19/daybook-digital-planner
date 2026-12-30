@@ -9,20 +9,32 @@ export const isPlanned = (h: Habit, day: string) =>
 
 export const isDone = (log: HabitLog, h: Habit, day: string) => (log[day] ?? []).includes(h.id);
 
+/** Monday of the week a day falls in, used to give one rest pass per week. */
+const weekOf = (d: string) => addDays(d, -((dayOfWeek(d) + 6) % 7));
+
 /**
  * Planned days in a row that were done, counting back from today.
  * If today is planned but not done yet, the streak is still alive and counts from yesterday.
+ * With `forgive`, one missed planned day per week is skipped instead of ending the streak
+ * (a "rest pass"). It does not add to the count.
  */
-export function currentStreak(h: Habit, log: HabitLog, day = today()): number {
+export function currentStreak(h: Habit, log: HabitLog, day = today(), forgive = false): number {
   let d = day;
   if (isPlanned(h, d) && !isDone(log, h, d)) d = addDays(d, -1);
   let n = 0;
+  const used = new Set<string>();
   for (let k = 0; k < MAX_DAYS && d >= h.created; k++, d = addDays(d, -1)) {
     if (!h.days.includes(dayOfWeek(d))) continue;
     if (isDone(log, h, d)) n++;
+    else if (forgive && n > 0 && !used.has(weekOf(d))) used.add(weekOf(d));
     else break;
   }
   return n;
+}
+
+/** True when a rest pass is keeping this habit's streak alive this week. */
+export function restPassUsed(h: Habit, log: HabitLog, day = today()): boolean {
+  return currentStreak(h, log, day, true) > currentStreak(h, log, day, false);
 }
 
 export function bestStreak(h: Habit, log: HabitLog, day = today()): number {

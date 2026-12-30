@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { BreakFreeToday } from '@/features/breakfree/BreakFreeToday';
 import { Link } from 'react-router';
-import { Clock, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { Card } from '@/components/Card';
-import { PageHeader } from '@/components/PageHeader';
-import { ProgressRing } from '@/components/ProgressRing';
 import { HabitsToday } from '@/features/habits/HabitsToday';
+import { useHabitsStore } from '@/features/habits/habitsStore';
+import { isDone, isPlanned } from '@/features/habits/streaks';
+import { CheckInCard, WaterCard } from '@/features/wellbeing/WellbeingToday';
+import { LateTasks } from './LateTasks';
+import { TodayHero } from './TodayHero';
 import { MoneyToday } from '@/features/money/MoneyToday';
 import { tasksForDay } from '@/features/tasks/selectors';
 import { useTasksStore } from '@/features/tasks/tasksStore';
@@ -13,7 +16,7 @@ import { TOP_LIMIT, type Task } from '@/features/tasks/types';
 import { TaskEditor } from '@/features/todo/TaskEditor';
 import { QuickAdd } from '@/features/todo/QuickAdd';
 import { TaskItem } from '@/features/todo/TaskItem';
-import { formatTime, today } from '@/lib/date';
+import { today } from '@/lib/date';
 import { useAppStore } from '@/store';
 import './TodayPage.css';
 
@@ -35,6 +38,8 @@ export function TodayPage() {
   const name = useAppStore((s) => s.profile.name);
   const tasks = useTasksStore((s) => s.tasks);
   const toggleTop = useTasksStore((s) => s.toggleTop);
+  const habits = useHabitsStore((s) => s.habits);
+  const habitLog = useHabitsStore((s) => s.log);
 
   const [editing, setEditing] = useState<Task | null>(null);
   const [notice, setNotice] = useState('');
@@ -47,6 +52,11 @@ export function TodayPage() {
     .filter((t) => !t.done && t.time && t.time >= nowHm)
     .sort((a, b) => a.time!.localeCompare(b.time!))[0];
 
+  const planned = habits.filter((h) => !h.archived && isPlanned(h, day));
+  const habitsDone = planned.filter((h) => isDone(habitLog, h, day)).length;
+  const allDone = doneToday + habitsDone;
+  const allTotal = total + planned.length;
+
   const onToggleTop = (task: Task) => {
     const ok = toggleTop(task.id);
     setNotice(ok ? '' : `Top 3 is full. Remove one first.`);
@@ -54,30 +64,18 @@ export function TodayPage() {
 
   return (
     <>
-      <PageHeader
-        title={`${greeting(now.getHours())}${name ? `, ${name}` : ''}`}
-        subtitle={now.toLocaleDateString('en-IN', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-        })}
+      <TodayHero
+        greeting={`${greeting(now.getHours())}${name ? `, ${name}` : ''}`}
+        day={day}
+        done={allDone}
+        total={allTotal}
+        habitsPlanned={planned.length}
+        habitsDone={habitsDone}
+        cheer={cheer(allDone, allTotal)}
+        upNext={upNext ? { title: upNext.title, time: upNext.time! } : undefined}
       />
 
-      <section className="today-hero">
-        <ProgressRing value={total ? doneToday / total : 0} label="Tasks done today">
-          <span className="today-count">
-            <b>{doneToday}</b>/{total}
-          </span>
-        </ProgressRing>
-        <div>
-          <p className="today-cheer">{cheer(doneToday, total)}</p>
-          {upNext && (
-            <p className="today-next">
-              <Clock size={14} aria-hidden /> Up next: {upNext.title} at {formatTime(upNext.time!)}
-            </p>
-          )}
-        </div>
-      </section>
+      <LateTasks day={day} />
 
       <Card title={`Top ${TOP_LIMIT}`}>
         {top.length === 0 ? (
@@ -128,6 +126,10 @@ export function TodayPage() {
       </Card>
 
       <HabitsToday />
+      <div className="today-pair">
+        <WaterCard day={day} />
+        <CheckInCard day={day} />
+      </div>
       <MoneyToday />
       <BreakFreeToday />
 

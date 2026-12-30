@@ -10,6 +10,7 @@ import { useWealthStore } from '@/features/money/wealthStore';
 import { useHabitsStore } from '@/features/habits/habitsStore';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { useAppStore } from './appStore';
+import { useWellbeing } from '@/features/wellbeing/wellbeingStore';
 
 /** Every store that saves to IndexedDB. */
 const STORES = [
@@ -24,6 +25,7 @@ const STORES = [
   useVisionStore,
   useMoneyStore,
   useWealthStore,
+  useWellbeing,
 ];
 
 const allHydrated = () => STORES.every((s) => s.persist.hasHydrated());
