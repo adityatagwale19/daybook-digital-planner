@@ -7,17 +7,24 @@ import type { AppState } from '@/store/types';
 import {
   BackupError,
   decryptLegacyBackup,
-  exportBackup,
   legacyToAppState,
   parseBackup,
   summarise,
 } from './importBackup';
 import type { EncryptedV1 } from './backupFormat';
+import {
+  exportFullBackup,
+  parseFullBackup,
+  restoreFullBackup,
+  summariseFull,
+  type FullBackup,
+} from './fullBackup';
 
 type Step =
   | { name: 'idle' }
   | { name: 'password'; backup: EncryptedV1 }
-  | { name: 'confirm'; state: AppState; exported: number };
+  | { name: 'confirm'; state: AppState; exported: number }
+  | { name: 'full'; backup: FullBackup };
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -42,7 +49,19 @@ export function BackupCard() {
     setMessage('');
 
     try {
-      const parsed = parseBackup(await file.text());
+      const text = await file.text();
+      const full = (() => {
+        try {
+          return parseFullBackup(JSON.parse(text));
+        } catch {
+          return null;
+        }
+      })();
+      if (full) {
+        setStep({ name: 'full', backup: full });
+        return;
+      }
+      const parsed = parseBackup(text);
       if (parsed.kind === 'encrypted') setStep({ name: 'password', backup: parsed.backup });
       else if (parsed.kind === 'legacy')
         setStep({
@@ -84,9 +103,10 @@ export function BackupCard() {
     else setMessage('Backup restored.');
   };
 
-  const saveBackup = () => {
+  const saveBackup = async () => {
     const date = new Date().toISOString().slice(0, 10);
-    download(`daybook-backup-${date}.json`, exportBackup(useAppStore.getState()));
+    download(`daybook-backup-${date}.json`, await exportFullBackup());
+    setMessage('Backup downloaded. It has everything except photos and voice notes.');
   };
 
   const summary = step.name === 'confirm' ? summarise(step.state, step.exported) : null;
@@ -99,7 +119,7 @@ export function BackupCard() {
       </p>
 
       <div className="row">
-        <button type="button" className="btn" onClick={saveBackup}>
+        <button type="button" className="btn" onClick={() => void saveBackup()}>
           <Download size={18} aria-hidden />
           Download backup
         </button>
@@ -157,6 +177,34 @@ export function BackupCard() {
           </p>
           <div className="row">
             <button type="button" className="btn" onClick={restore}>
+              Restore
+            </button>
+            <button type="button" className="btn ghost" onClick={() => setStep({ name: 'idle' })}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {step.name === 'full' && (
+        <div className="restore-box" role="region" aria-label="Restore this backup">
+          <p>
+            <b>Restore this backup?</b> From{' '}
+            {new Date(step.backup.exported).toLocaleString('en-IN', {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            })}
+            : {summariseFull(step.backup)}.
+          </p>
+          <p className="settings-note">
+            It replaces everything on this device. The app reloads afterwards.
+          </p>
+          <div className="row">
+            <button
+              type="button"
+              className="btn"
+              onClick={() => void restoreFullBackup(step.backup)}
+            >
               Restore
             </button>
             <button type="button" className="btn ghost" onClick={() => setStep({ name: 'idle' })}>
