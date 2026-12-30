@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { create, type StoreApi, type UseBoundStore } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { idbStorage } from './idbStorage';
@@ -61,11 +61,9 @@ type PersistedStore = UseBoundStore<StoreApi<unknown>> & {
  * so nobody can edit (and then lose) data before it has arrived.
  */
 export function useStoreReady(store: PersistedStore): boolean {
-  const [ready, setReady] = useState(() => store.persist.hasHydrated());
-  useEffect(() => {
-    if (ready) return;
-    return store.persist.onFinishHydration(() => setReady(true));
-  }, [ready, store]);
-  // Covers hydration that finished between the first render and the effect.
-  return ready || store.persist.hasHydrated();
+  // Subscribing this way never misses the moment saved data finishes loading.
+  return useSyncExternalStore(
+    (onChange) => store.persist.onFinishHydration(onChange),
+    () => store.persist.hasHydrated(),
+  );
 }

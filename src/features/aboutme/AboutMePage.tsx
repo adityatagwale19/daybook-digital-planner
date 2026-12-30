@@ -3,7 +3,7 @@ import { ArrowRight, Check, Trash2 } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { PageHeader } from '@/components/PageHeader';
 import { useStoreReady } from '@/lib/storage/createCollection';
-import { useAboutMe, VALUE_IDEAS } from './aboutMeStore';
+import { CURRENTLY, useAboutMe, VALUE_IDEAS } from './aboutMeStore';
 
 export function AboutMePage() {
   const ready = useStoreReady(useAboutMe);
@@ -44,6 +44,23 @@ export function AboutMePage() {
         <p className="settings-note">
           Habits stick better when they come from who you want to be, not just what you want to get.
         </p>
+      </Card>
+
+      <Card title="Currently">
+        <div className="currently">
+          {CURRENTLY.map(({ key, label }) => (
+            <label key={key} className="field">
+              <span>{label}</span>
+              <input
+                value={me.currently?.[key] ?? ''}
+                maxLength={80}
+                onChange={(e) =>
+                  me.update({ currently: { ...me.currently, [key]: e.target.value } })
+                }
+              />
+            </label>
+          ))}
+        </div>
       </Card>
 
       <Card title="What matters most to me">

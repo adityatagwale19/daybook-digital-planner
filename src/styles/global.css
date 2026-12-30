@@ -708,3 +708,9 @@ textarea {
 .change.is-done .change-to {
   color: var(--good);
 }
+
+.currently {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0 var(--space-3);
+}

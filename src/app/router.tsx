@@ -31,6 +31,7 @@ const BreakFreePage = page(() => import('@/features/breakfree/BreakFreePage'), '
 const CreatorPage = page(() => import('@/features/creator/CreatorPage'), 'CreatorPage');
 const LeadPage = page(() => import('@/features/lead/LeadPage'), 'LeadPage');
 const AboutMePage = page(() => import('@/features/aboutme/AboutMePage'), 'AboutMePage');
+const YearPage = page(() => import('@/features/year/YearPage'), 'YearPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -54,6 +55,7 @@ const BUILT: Record<string, React.ReactNode> = {
   creator: <CreatorPage />,
   lead: <LeadPage />,
   'about-me': <AboutMePage />,
+  year: <YearPage />,
   settings: <SettingsPage />,
 };
 
