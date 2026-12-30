@@ -260,3 +260,36 @@ textarea {
   background: var(--area, var(--acc));
   transition: width 0.5s ease;
 }
+
+/* Round tick box used by tasks and lists */
+.task-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  color: #fff;
+  transition:
+    background var(--dur),
+    border-color var(--dur),
+    transform 0.15s;
+}
+
+.task-check:active {
+  transform: scale(0.88);
+}
+
+.task-check.pri-1 {
+  border-color: var(--bad);
+}
+
+.task-check.pri-2 {
+  border-color: var(--acc);
+}
+
+.task-check[aria-checked='true'] {
+  background: var(--good);
+  border-color: var(--good);
+}
