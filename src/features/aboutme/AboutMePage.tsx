@@ -64,7 +64,7 @@ export function AboutMePage() {
       </Card>
 
       <Card title="What matters most to me">
-        <div className="tag-filter" role="group" aria-label="Values">
+        <div className="tag-filter wrap" role="group" aria-label="Values">
           {[...new Set([...VALUE_IDEAS, ...me.values])].map((v) => (
             <button
               key={v}
