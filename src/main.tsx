@@ -14,3 +14,11 @@ createRoot(root).render(
 );
 
 registerServiceWorker();
+
+// Coming back from a sign-in or password-reset email: open Settings, where the account card finishes it.
+if (
+  /[?&](code|error_description)=/.test(location.search) &&
+  !location.hash.startsWith('#/settings')
+) {
+  location.hash = '#/settings';
+}

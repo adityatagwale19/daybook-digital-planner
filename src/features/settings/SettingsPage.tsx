@@ -6,6 +6,7 @@ import { BackupCard } from '@/features/backup/BackupCard';
 import { SecurityCard } from './SecurityCard';
 import { PagesCard } from './PagesCard';
 import { InstallCard } from './InstallCard';
+import { AccountCard } from '@/features/account/AccountCard';
 import './SettingsPage.css';
 
 const MODES: { id: ColorMode; label: string }[] = [
@@ -54,6 +55,7 @@ export function SettingsPage() {
       <InstallCard />
       <PagesCard />
       <SecurityCard />
+      <AccountCard />
       <BackupCard />
     </>
   );
