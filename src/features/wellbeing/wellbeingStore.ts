@@ -21,9 +21,11 @@ interface WellbeingState {
   sceneMode: SceneMode;
   /** "Forgive a missed day": one missed habit day a week doesn't break a streak. */
   restPasses: boolean;
+  /** Books to finish this year. */
+  readingGoal: number;
   updateDay: (day: string, change: Partial<DayLog>) => void;
   setPrefs: (
-    change: Partial<Pick<WellbeingState, 'waterGoal' | 'sceneMode' | 'restPasses'>>,
+    change: Partial<Pick<WellbeingState, 'waterGoal' | 'sceneMode' | 'restPasses' | 'readingGoal'>>,
   ) => void;
 }
 
@@ -36,6 +38,7 @@ export const useWellbeing = create<WellbeingState>()(
       waterGoal: 8,
       sceneMode: 'auto',
       restPasses: true,
+      readingGoal: 12,
       updateDay: (day, change) =>
         set((s) => ({ days: { ...s.days, [day]: { ...emptyDay(), ...s.days[day], ...change } } })),
       setPrefs: (change) => set(change),
@@ -44,11 +47,13 @@ export const useWellbeing = create<WellbeingState>()(
       name: 'daybook.wellbeing',
       version: 1,
       storage: createJSONStorage(() => idbStorage),
-      partialize: ({ days, waterGoal, sceneMode, restPasses }) => ({
+      merge: (persisted, current) => ({ ...current, ...(persisted as object) }),
+      partialize: ({ days, waterGoal, sceneMode, restPasses, readingGoal }) => ({
         days,
         waterGoal,
         sceneMode,
         restPasses,
+        readingGoal,
       }),
     },
   ),

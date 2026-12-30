@@ -1,0 +1,83 @@
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+  border-bottom: 4px solid var(--line);
+  margin-bottom: var(--space-3);
+}
+
+.spine {
+  width: 14px;
+  border-radius: 3px 3px 0 0;
+  background: var(--sunk);
+  border: 1px dashed var(--line);
+}
+
+.spine.on {
+  border: 0;
+}
+
+.goal-row,
+.page-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.goal-row input,
+.page-row input {
+  width: 72px;
+}
+
+.book-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.book {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--r-card);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.book-cover {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 74px;
+  border-radius: 4px 8px 8px 4px;
+  color: #fff;
+  font-family: var(--f-head);
+  font-size: 1.6rem;
+  box-shadow: inset 4px 0 0 rgb(0 0 0 / 18%);
+}
+
+.book-body {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.book-body small {
+  color: var(--muted);
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  color: #e0a526;
+}
+
+.stars button {
+  color: inherit;
+  padding: 2px;
+}

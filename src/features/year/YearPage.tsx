@@ -15,9 +15,18 @@ import {
   RESET_PROMPTS,
   useYearStore,
 } from './yearStore';
+import { Countdowns, TimeCapsule } from '@/features/moments/Moments';
 import './YearPage.css';
 
-const TABS = ['Pixels', 'Reset', 'Bingo', 'Life wheel', 'Brain dump'] as const;
+const TABS = [
+  'Pixels',
+  'Reset',
+  'Bingo',
+  'Countdowns',
+  'Time capsule',
+  'Life wheel',
+  'Brain dump',
+] as const;
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
 /** Year-level pages people love on Instagram: Year in Pixels, a new-year reset, bingo, life wheel and a brain dump. */
@@ -76,6 +85,8 @@ export function YearPage() {
       {tab === 'Pixels' && <Pixels year={year} />}
       {tab === 'Reset' && <Reset year={year} />}
       {tab === 'Bingo' && <Bingo year={year} />}
+      {tab === 'Countdowns' && <Countdowns />}
+      {tab === 'Time capsule' && <TimeCapsule />}
       {tab === 'Life wheel' && <Wheel year={year} />}
       {tab === 'Brain dump' && <BrainDump />}
     </>

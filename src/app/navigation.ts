@@ -1,6 +1,7 @@
 import {
   BookHeart,
   BookOpen,
+  Library,
   Bot,
   Briefcase,
   CalendarDays,
@@ -48,6 +49,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: 'work', label: 'Work', icon: Briefcase, group: 'life', day: 7 },
   { path: 'study', label: 'Study', icon: GraduationCap, group: 'life', day: 7 },
   { path: 'fitness', label: 'Fitness', icon: Dumbbell, group: 'life', day: 7 },
+  { path: 'books', label: 'Bookshelf', icon: Library, group: 'life', day: 9 },
   { path: 'diary', label: 'Diary', icon: BookHeart, group: 'life', day: 5 },
   { path: 'creator', label: 'Creator studio', icon: Clapperboard, group: 'life', day: 8 },
   { path: 'lead', label: 'Lead', icon: Users, group: 'life', day: 8 },

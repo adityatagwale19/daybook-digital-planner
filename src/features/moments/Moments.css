@@ -1,0 +1,103 @@
+.countdowns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.countdown {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-3);
+  border-radius: var(--r-card);
+  background: var(--acc-soft);
+  text-align: center;
+}
+
+.cd-emoji {
+  font-size: 1.6rem;
+}
+
+.cd-days {
+  font-family: var(--f-head);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.countdown small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.cd-title {
+  font-weight: 600;
+}
+
+.cd-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.cd-form {
+  display: grid;
+  gap: 8px;
+}
+
+.cd-emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cd-emojis button {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.cd-emojis button[aria-pressed='true'] {
+  background: var(--acc-soft);
+  outline: 2px solid var(--acc);
+}
+
+.capsules {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.capsule {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+}
+
+.capsule > div {
+  display: grid;
+  flex: 1;
+}
+
+.capsule small {
+  color: var(--muted);
+}
+
+.capsule-icon {
+  font-size: 1.6rem;
+}
+
+.capsule.is-open {
+  background: var(--acc-soft);
+}
+
+.capsule-letter {
+  white-space: pre-wrap;
+  margin: var(--space-2) 0 0;
+  font-family: Georgia, serif;
+  line-height: 1.6;
+}

@@ -3,6 +3,7 @@ import { Clock, Moon, Sparkles, Sun, Sunrise, Sunset } from 'lucide-react';
 import { ProgressRing } from '@/components/ProgressRing';
 import { formatTime } from '@/lib/date';
 import { dayLog, useWellbeing, type SceneMode } from '@/features/wellbeing/wellbeingStore';
+import { NextCountdown } from '@/features/moments/NextCountdown';
 import { Scene } from './Scene';
 import { phaseOf, yearProgress, type Phase } from './scene';
 
@@ -98,6 +99,7 @@ export function TodayHero({
                 🌸 {habitsDone} of {habitsPlanned} habits in bloom
               </p>
             )}
+            <NextCountdown />
             {upNext && (
               <p className="hero-small">
                 <Clock size={13} aria-hidden /> Up next: {upNext.title} at {formatTime(upNext.time)}
