@@ -31,8 +31,17 @@ export const useAppStore = create<AppState & Actions>()(
     }),
     {
       name: 'daybook.state',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => idbStorage),
+      // v2: the joyful Mela look replaced the old default (Studio with orange).
+      // People still on that old default move to the new one; anyone who picked a look keeps it.
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<AppState>;
+        if (version < 2 && p.settings?.theme === 'studio' && p.settings?.accent === 'orange') {
+          return { ...p, settings: { ...p.settings, theme: 'mela', accent: 'rani' } };
+        }
+        return p;
+      },
       // Only data is saved, never the action functions.
       // New settings added in later versions get their defaults instead of undefined.
       merge: (persisted, current) => {

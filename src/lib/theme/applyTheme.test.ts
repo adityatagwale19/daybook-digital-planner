@@ -20,9 +20,9 @@ describe('themeVariables', () => {
     expect(vars['--acc']).toBe('#14808A');
   });
 
-  it('always uses Graphite in dark mode', () => {
+  it('always uses the Night surface in dark mode', () => {
     const vars = themeVariables({ mode: 'dark', theme: 'paper', accent: 'teal' }, true);
-    expect(vars['--bg']).toBe('#0F1012');
+    expect(vars['--bg']).toBe('#15132B');
     expect(vars['--acc']).toBe('#4CC1CB');
   });
 });

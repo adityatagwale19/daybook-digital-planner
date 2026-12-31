@@ -25,9 +25,16 @@ export function Sidebar({ onCreate }: Props) {
           <p className="sidebar-label">{group.label}</p>
           {items
             .filter((item) => item.group === group.id)
-            .map(({ path, label, icon: Icon }) => (
-              <NavLink key={path} to={`/${path}`} className="sidebar-link">
-                <Icon size={18} aria-hidden />
+            .map(({ path, label, icon: Icon, color }) => (
+              <NavLink
+                key={path}
+                to={`/${path}`}
+                className="sidebar-link"
+                style={{ '--item': color } as React.CSSProperties}
+              >
+                <span className="nav-icon">
+                  <Icon size={16} aria-hidden />
+                </span>
                 {label}
               </NavLink>
             ))}

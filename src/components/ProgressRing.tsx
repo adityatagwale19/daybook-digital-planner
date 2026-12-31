@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 interface Props {
   /** 0 to 1 */
   value: number;
@@ -12,6 +14,7 @@ export function ProgressRing({ value, size = 88, stroke = 8, label, children }: 
   const r = (size - stroke) / 2;
   const circumference = 2 * Math.PI * r;
   const clamped = Math.min(1, Math.max(0, value));
+  const grad = `ring-${useId().replace(/:/g, '')}`;
 
   return (
     <div
@@ -23,6 +26,12 @@ export function ProgressRing({ value, size = 88, stroke = 8, label, children }: 
       style={{ position: 'relative', width: size, height: size, flex: 'none' }}
     >
       <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }} aria-hidden>
+        <defs>
+          <linearGradient id={grad} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="var(--marigold)" />
+            <stop offset="1" stopColor="var(--acc)" />
+          </linearGradient>
+        </defs>
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -36,7 +45,7 @@ export function ProgressRing({ value, size = 88, stroke = 8, label, children }: 
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--acc)"
+          stroke={`url(#${grad})`}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}

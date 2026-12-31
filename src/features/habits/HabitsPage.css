@@ -174,35 +174,6 @@
   }
 }
 
-.habit-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.habit-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--sunk);
-  border: 1px solid var(--line);
-  font-size: 0.9rem;
-}
-
-.habit-chip small {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--muted);
-}
-
-.habit-chip.is-done {
-  background: color-mix(in srgb, var(--good) 15%, var(--card));
-  border-color: var(--good);
-}
-
 .rest-toggle {
   display: flex;
   align-items: flex-start;
@@ -251,4 +222,10 @@
   color: #1d2433;
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .habit-garden {
+    height: 240px;
+  }
 }

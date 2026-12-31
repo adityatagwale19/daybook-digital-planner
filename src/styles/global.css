@@ -1,5 +1,5 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/baloo-2';
 @import './tokens.css';
 
 *,
@@ -31,7 +31,8 @@ h1,
 h2,
 h3 {
   font-family: var(--f-head);
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.15;
   margin: 0;
 }
 
@@ -75,22 +76,48 @@ button {
 }
 
 /* ---------- Shared controls ---------- */
+/* Buttons are tactile: a raised edge underneath that sinks when pressed. */
 .btn {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-radius: var(--r-ctl);
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 600;
+  background: var(--acc);
+  color: #fff;
+  font-weight: 650;
+  box-shadow: 0 3px 0 var(--acc-edge);
+  transform: translateY(0);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    filter var(--dur);
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--acc-edge);
 }
 
 .btn.ghost {
-  background: var(--sunk);
+  background: var(--card);
   color: var(--ink);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+}
+
+.btn.ghost:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--line);
+}
+
+.btn.danger {
+  color: var(--bad);
 }
 
 .btn:disabled {
@@ -108,10 +135,31 @@ input:not([type='checkbox'], [type='radio'], [type='file']),
 select,
 textarea {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
   border-radius: var(--r-ctl);
   background: var(--card);
+  transition:
+    border-color var(--dur),
+    box-shadow var(--dur);
+}
+
+input:not([type='checkbox'], [type='radio'], [type='file'], [type='range']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--acc);
+  box-shadow: 0 0 0 4px var(--acc-soft);
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--acc);
+}
+
+::selection {
+  background: var(--acc-soft);
 }
 
 .icon-btn {
@@ -280,6 +328,19 @@ textarea {
 
 .task-check:active {
   transform: scale(0.88);
+}
+
+.task-check[aria-checked='true'] {
+  animation: tick-pop 0.45s var(--spring);
+}
+
+@keyframes tick-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.25);
+  }
 }
 
 .task-check.pri-1 {
@@ -476,7 +537,9 @@ textarea {
 }
 
 .today-count b {
-  font-size: 1.4rem;
+  font-family: var(--f-head);
+  font-size: 1.7rem;
+  font-weight: 800;
   color: var(--ink);
 }
 
@@ -745,4 +808,49 @@ textarea {
 
 .card {
   min-width: 0;
+}
+
+/* Habit chips on Today: tap to tick, they turn into a little celebration */
+.habit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.habit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 2px 0 var(--line);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.15s var(--spring);
+}
+
+.habit-chip:active {
+  transform: scale(0.94);
+}
+
+.habit-chip small {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.habit-chip.is-done {
+  background: linear-gradient(135deg, #3ddc8a, #1e9e5a);
+  border-color: transparent;
+  box-shadow: 0 2px 0 #167444;
+  color: #fff;
+  animation: tick-pop 0.45s var(--spring);
+}
+
+.habit-chip.is-done small {
+  color: #fff;
 }

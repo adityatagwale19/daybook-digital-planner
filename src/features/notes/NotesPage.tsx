@@ -4,6 +4,7 @@ import { Pin, Plus, Search } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
 import { Sheet } from '@/components/Sheet';
 import { filterNotes, NOTE_COLORS, useNotesStore, type Note } from './notesStore';
+import { Empty } from '@/components/Empty';
 import './NotesPage.css';
 
 export function NotesPage() {
@@ -42,9 +43,13 @@ export function NotesPage() {
       )}
 
       {notes.length === 0 && (
-        <p className="empty">Ideas, lists, things to remember. Tap New to write your first note.</p>
+        <Empty sticker="bulb">
+          Ideas, lists, things to remember. Tap New to write your first note.
+        </Empty>
       )}
-      {notes.length > 0 && list.length === 0 && <p className="empty">No notes match “{query}”.</p>}
+      {notes.length > 0 && list.length === 0 && (
+        <Empty sticker="bulb">No notes match “{query}”.</Empty>
+      )}
 
       <div className="notes-grid">
         {list.map((n) => (

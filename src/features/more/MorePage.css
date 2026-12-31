@@ -1,32 +1,44 @@
 .more-group h2 {
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: var(--muted);
   margin: var(--space-4) 0 var(--space-2);
 }
 
 .more-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: var(--space-2);
 }
 
 .more-tile {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: 4px;
   padding: var(--space-3) var(--space-2);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--item) 10%, var(--card)),
+    var(--card) 70%
+  );
+  border: 1px solid color-mix(in srgb, var(--item) 18%, var(--line));
   border-radius: var(--r-card);
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   text-align: center;
+  transition: transform 0.15s var(--spring);
 }
 
-.more-tile svg {
-  color: var(--acc);
+.more-tile:active {
+  transform: scale(0.95);
+}
+
+.more-tile .sticker {
+  transition: transform 0.3s var(--spring);
+}
+
+.more-tile:hover .sticker {
+  transform: rotate(-8deg) scale(1.08);
 }

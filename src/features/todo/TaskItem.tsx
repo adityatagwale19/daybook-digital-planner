@@ -5,6 +5,7 @@ import { useTasksStore } from '@/features/tasks/tasksStore';
 import { today } from '@/lib/date';
 import type { Task } from '@/features/tasks/types';
 import './TaskItem.css';
+import { celebrateTask } from '@/features/celebrate/cheers';
 
 interface Props {
   task: Task;
@@ -28,7 +29,11 @@ export function TaskItem({ task, onOpen, hideDate, onToggleTop }: Props) {
         aria-checked={task.done}
         aria-label={`Mark "${task.title}" as ${task.done ? 'not done' : 'done'}`}
         className={`task-check pri-${task.priority}`}
-        onClick={() => toggleTask(task.id)}
+        onClick={(e) => {
+          const el = e.currentTarget;
+          toggleTask(task.id);
+          if (!task.done) celebrateTask(el);
+        }}
       >
         {task.done && <Check size={14} strokeWidth={3} aria-hidden />}
       </button>

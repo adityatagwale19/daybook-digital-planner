@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Sheet } from '@/components/Sheet';
 import { relativeDay, today } from '@/lib/date';
 import { useStoreReady } from '@/lib/storage/createCollection';
+import { Empty } from '@/components/Empty';
 import {
   PLATFORMS,
   STAGES,
@@ -36,9 +37,9 @@ export function CreatorPage() {
         }
       />
       {items.length === 0 && (
-        <p className="empty">
+        <Empty sticker="camera">
           Capture every content idea here, then move it from script to posted.
-        </p>
+        </Empty>
       )}
       <div className="board">
         {STAGES.map((stage, si) => {

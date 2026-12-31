@@ -6,6 +6,7 @@ import { daysBetween, parseYmd, today } from '@/lib/date';
 import { useStoreReady } from '@/lib/storage/createCollection';
 import { partsFromLines, perDay, trackerProgress, type Tracker } from './trackers';
 import type { useSubjects } from './trackers';
+import { Empty } from '@/components/Empty';
 import './TrackerPage.css';
 
 interface Props {
@@ -45,7 +46,7 @@ export function TrackerPage(props: Props) {
           </button>
         }
       />
-      {items.length === 0 && <p className="empty">{props.empty}</p>}
+      {items.length === 0 && <Empty sticker="rocket">{props.empty}</Empty>}
 
       <div className="goal-grid">
         {sorted.map((t) => {

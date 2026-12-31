@@ -238,3 +238,39 @@
   justify-self: start;
   width: min(62%, 320px);
 }
+
+.hero-thought {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-ctl);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--marigold) 18%, var(--card)),
+    color-mix(in srgb, var(--rani) 10%, var(--card))
+  );
+  font-family: var(--f-head);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero-thought .sticker {
+  flex: none;
+}
+
+/* The scene decides the intention box colours, not light or dark mode */
+.hero-scene .hero-intention.hero-intention {
+  border: 0;
+  background: rgb(255 255 255 / 62%);
+  color: #23214f;
+  box-shadow: none;
+}
+
+.hero-dusk .hero-scene .hero-intention.hero-intention,
+.hero-night .hero-scene .hero-intention.hero-intention {
+  background: rgb(10 8 40 / 35%);
+  color: #fff;
+}

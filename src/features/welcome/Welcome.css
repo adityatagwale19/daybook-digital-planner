@@ -62,8 +62,8 @@
 
 .day-dial {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 250px;
+  height: 250px;
   margin-bottom: var(--space-3);
 }
 
@@ -92,7 +92,8 @@
 }
 
 .dial-moment {
-  font-size: 22px;
+  position: absolute;
+  translate: -50% -50%;
   opacity: 0;
   animation: dial-pop 6s ease-in-out infinite;
 }
@@ -103,8 +104,9 @@
   display: grid;
   place-items: center;
   font-family: var(--f-head);
-  font-size: 1.9rem;
-  font-weight: 700;
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--acc);
   animation: welcome-in 0.5s ease;
 }
 
@@ -203,14 +205,17 @@
 
 @keyframes dial-pop {
   0%,
-  10% {
+  8% {
     opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
   }
-  25%,
+  20%,
   85% {
     opacity: 1;
+    transform: scale(1) rotate(0deg);
   }
   100% {
     opacity: 0;
+    transform: scale(0.8);
   }
 }

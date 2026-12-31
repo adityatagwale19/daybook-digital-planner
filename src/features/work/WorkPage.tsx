@@ -16,6 +16,7 @@ import {
   useWorkLog,
   type Meeting,
 } from './workStore';
+import { Empty } from '@/components/Empty';
 import './WorkPage.css';
 
 export function WorkPage() {
@@ -202,7 +203,11 @@ function MeetingsTab() {
         <Plus size={18} aria-hidden /> New meeting
       </button>
       <Card title="Coming up">
-        {upcoming.length ? upcoming.map(row) : <p className="empty">No meetings planned.</p>}
+        {upcoming.length ? (
+          upcoming.map(row)
+        ) : (
+          <Empty sticker="briefcase">No meetings planned.</Empty>
+        )}
       </Card>
       {past.length > 0 && <Card title="Past meetings">{past.slice(0, 20).map(row)}</Card>}
       <Sheet

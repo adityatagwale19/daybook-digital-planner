@@ -6,6 +6,7 @@ import { AREAS } from '@/features/goals/goalsStore';
 import { shrinkImage } from '@/lib/images/imageStore';
 import { useImageUrl } from '@/lib/images/useImageUrl';
 import { useVisionStore, type VisionTile } from './visionStore';
+import { Empty } from '@/components/Empty';
 import './VisionPage.css';
 
 export function VisionPage() {
@@ -93,10 +94,10 @@ export function VisionPage() {
       )}
 
       {tiles.length === 0 && (
-        <p className="empty">
+        <Empty sticker="star">
           Add photos of places, things and people that stand for your goals, and words that remind
           you why. Photos stay on this device.
-        </p>
+        </Empty>
       )}
 
       <div className="vision-grid">

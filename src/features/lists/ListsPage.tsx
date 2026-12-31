@@ -4,6 +4,7 @@ import { Card } from '@/components/Card';
 import { PageHeader } from '@/components/PageHeader';
 import { useStoreReady } from '@/lib/storage/createCollection';
 import { LIST_TEMPLATES, newItem, parseItem, useListsStore, type List } from './listsStore';
+import { Empty } from '@/components/Empty';
 import './ListsPage.css';
 
 export function ListsPage() {
@@ -133,7 +134,7 @@ function ListDetail({ list, onBack }: { list: List; onBack: () => void }) {
       </form>
 
       <Card>
-        {list.items.length === 0 && <p className="empty">Nothing on this list yet.</p>}
+        {list.items.length === 0 && <Empty sticker="check">Nothing on this list yet.</Empty>}
         <ul className="check-list">
           {[...open, ...done].map((i) => (
             <li key={i.id} className={i.done ? 'is-done' : ''}>

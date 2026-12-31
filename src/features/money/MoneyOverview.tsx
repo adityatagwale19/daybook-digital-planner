@@ -15,6 +15,7 @@ import {
   shiftMonth,
   spendByCategory,
 } from './selectors';
+import { Empty } from '@/components/Empty';
 import { TxEditor } from './TxEditor';
 
 /** "Today", "Yesterday" or "Mon, 21 Dec". */
@@ -144,7 +145,7 @@ export function MoneyOverview({ month, setMonth, newType, onCloseNew }: Props) {
       </div>
 
       <Card title="Where it went">
-        {rows.length === 0 && <p className="empty">No spending this month yet.</p>}
+        {rows.length === 0 && <Empty sticker="piggy">No spending this month yet.</Empty>}
         {rows.map(({ category, spent: s }) => {
           const over = category.limit > 0 && s > category.limit;
           const max = category.limit || Math.max(...rows.map((r) => r.spent));
@@ -204,7 +205,9 @@ export function MoneyOverview({ month, setMonth, newType, onCloseNew }: Props) {
       </Card>
 
       <Card title={`Entries · ${monthTx.length}`}>
-        {monthTx.length === 0 && <p className="empty">Nothing logged for {monthLabel(month)}.</p>}
+        {monthTx.length === 0 && (
+          <Empty sticker="coin">Nothing logged for {monthLabel(month)}.</Empty>
+        )}
         {Object.entries(byDay).map(([d, list]) => (
           <div key={d} className="tx-day">
             <p className="tx-day-head">{dayLabel(d)}</p>

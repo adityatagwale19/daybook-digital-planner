@@ -4,6 +4,7 @@ import { BottomNav } from './BottomNav';
 import { QuickCreate } from './QuickCreate';
 import { Sidebar } from './Sidebar';
 import './AppShell.css';
+import { Cheers } from '@/features/celebrate/Cheers';
 
 /** Layout for every page: sidebar on laptops, bottom bar on phones. */
 export function AppShell() {
@@ -24,6 +25,7 @@ export function AppShell() {
       </main>
       <BottomNav onCreate={open} />
       <QuickCreate open={creating} onClose={close} />
+      <Cheers />
     </div>
   );
 }

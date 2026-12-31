@@ -5,10 +5,13 @@ import { ACCENTS, type AccentId, type ColorMode } from '@/lib/theme';
 import { useLockStore } from '@/features/lock/lockStore';
 import { useAppStore } from '@/store';
 import { hiddenFor, ROLES } from './roles';
+import { Sticker, type StickerName } from '@/components/Sticker';
 import './Welcome.css';
 
 const HELLOS = ['Hello', 'नमस्कार', 'नमस्ते', 'வணக்கம்', 'নমস্কার', 'નમસ્તે', 'ನಮಸ್ಕಾರ'];
 const STEPS = 5;
+/** A day, from morning tea to a good night's sleep. */
+const DIAL: StickerName[] = ['sun', 'briefcase', 'coin', 'dumbbell', 'notebook', 'moon'];
 
 /** First-run flow: a short welcome, name, what fills your days, look, and an optional PIN. */
 export function Welcome() {
@@ -54,22 +57,23 @@ export function Welcome() {
             <svg viewBox="0 0 200 200">
               <circle cx="100" cy="100" r="88" className="dial-track" />
               <circle cx="100" cy="100" r="88" className="dial-sweep" />
-              {['☕', '💼', '🍱', '🏃', '🎙️', '🌙'].map((e, i) => {
-                const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
-                return (
-                  <text
-                    key={e}
-                    x={100 + Math.cos(a) * 88}
-                    y={100 + Math.sin(a) * 88 + 6}
-                    textAnchor="middle"
-                    className="dial-moment"
-                    style={{ animationDelay: `${i * 0.35}s` }}
-                  >
-                    {e}
-                  </text>
-                );
-              })}
             </svg>
+            {DIAL.map((name, i) => {
+              const a = (i / DIAL.length) * Math.PI * 2 - Math.PI / 2;
+              return (
+                <span
+                  key={name}
+                  className="dial-moment"
+                  style={{
+                    left: `${50 + Math.cos(a) * 40}%`,
+                    top: `${50 + Math.sin(a) * 40}%`,
+                    animationDelay: `${i * 0.35}s`,
+                  }}
+                >
+                  <Sticker name={name} size={46} />
+                </span>
+              );
+            })}
             <span key={hello} className="dial-hello">
               {HELLOS[hello]}
             </span>

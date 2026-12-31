@@ -10,6 +10,15 @@ export interface Surface {
 }
 
 export const LIGHT_THEMES = {
+  mela: {
+    name: 'Mela',
+    bg: '#F7F5FF',
+    card: '#FFFFFF',
+    sunk: '#EFECFA',
+    line: '#E3DFF3',
+    ink: '#23214F',
+    muted: '#6B6890',
+  },
   studio: {
     name: 'Studio',
     bg: '#F6F5F2',
@@ -40,13 +49,13 @@ export const LIGHT_THEMES = {
 } satisfies Record<string, Surface>;
 
 export const DARK_THEME: Surface = {
-  name: 'Graphite',
-  bg: '#0F1012',
-  card: '#17181B',
-  sunk: '#1F2024',
-  line: '#2A2C31',
-  ink: '#EDEDED',
-  muted: '#9A9DA3',
+  name: 'Night',
+  bg: '#15132B',
+  card: '#1F1C3D',
+  sunk: '#29254F',
+  line: '#353066',
+  ink: '#F3F1FF',
+  muted: '#A9A5D6',
 };
 
 /** Accent colours: [fill, text-safe ink, soft background] for light and dark. */
@@ -59,6 +68,31 @@ export interface Accent {
 }
 
 export const ACCENTS = {
+  rani: {
+    name: 'Rani pink',
+    light: ['#E62E6E', '#B81E55', '#FDE6EF'],
+    dark: ['#FF5C93', '#FF8DB4', '#3A1A36'],
+  },
+  saffron: {
+    name: 'Saffron',
+    light: ['#F2780C', '#B85608', '#FFEEDC'],
+    dark: ['#FF9A3D', '#FFB877', '#3A2620'],
+  },
+  peacock: {
+    name: 'Peacock',
+    light: ['#0A8F94', '#086C70', '#DDF5F5'],
+    dark: ['#2CCBD0', '#71DEE1', '#14334A'],
+  },
+  leaf: {
+    name: 'Leaf',
+    light: ['#1E9E5A', '#167444', '#DFF6E9'],
+    dark: ['#3DDC8A', '#7FE9B1', '#163A33'],
+  },
+  sky: {
+    name: 'Sky',
+    light: ['#3A6DF0', '#2850B8', '#E4ECFF'],
+    dark: ['#7095FF', '#9DB6FF', '#1C2552'],
+  },
   orange: {
     name: 'Orange',
     light: ['#E0652B', '#B4491A', '#FBEDE4'],

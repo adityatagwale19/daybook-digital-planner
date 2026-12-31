@@ -6,6 +6,7 @@ import { today } from '@/lib/date';
 import { parseAmount } from '@/lib/money';
 import { Amount } from './Amount';
 import { monthsLeft } from './finance';
+import { Empty } from '@/components/Empty';
 import {
   ASSET_CLASSES,
   ASSET_TYPES,
@@ -70,7 +71,7 @@ export function NetWorthTab() {
 
       <Card title="What you own">
         {assets.length === 0 && (
-          <p className="empty">Add savings, FDs, mutual funds, PF, gold or property.</p>
+          <Empty sticker="coin">Add savings, FDs, mutual funds, PF, gold or property.</Empty>
         )}
         {assets.map((a) => {
           const t = ASSET_TYPES.find((x) => x.id === a.type) ?? ASSET_TYPES[ASSET_TYPES.length - 1];
@@ -101,7 +102,7 @@ export function NetWorthTab() {
       </Card>
 
       <Card title="Loans">
-        {loans.length === 0 && <p className="empty">No loans. Nice.</p>}
+        {loans.length === 0 && <Empty sticker="trophy">No loans. Nice.</Empty>}
         {loans.map((l) => {
           const t = LOAN_TYPES.find((x) => x.id === l.type) ?? LOAN_TYPES[LOAN_TYPES.length - 1];
           const months = l.emi ? monthsLeft(l.outstanding, l.rate, l.emi) : Infinity;

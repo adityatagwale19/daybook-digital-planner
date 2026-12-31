@@ -4,7 +4,9 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { formatTime } from '@/lib/date';
 import { dayLog, useWellbeing, type SceneMode } from '@/features/wellbeing/wellbeingStore';
 import { NextCountdown } from '@/features/moments/NextCountdown';
+import { Sticker } from '@/components/Sticker';
 import { Scene } from './Scene';
+import { thoughtFor } from './thoughts';
 import { phaseOf, yearProgress, type Phase } from './scene';
 
 const MODES: { id: SceneMode; label: string; icon: typeof Sun }[] = [
@@ -107,6 +109,10 @@ export function TodayHero({
             )}
           </div>
         </div>
+        <p className="hero-thought">
+          <Sticker name="sparkle" size={26} />
+          {thoughtFor(now)}
+        </p>
         <div className="hero-year" title={`${yt - yd} days left in ${now.getFullYear()}`}>
           <span>
             Day {yd} of {yt}

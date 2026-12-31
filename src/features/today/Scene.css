@@ -7,28 +7,28 @@
 
 /* Sky colours per time of day */
 .scene-dawn .sky-top {
-  stop-color: #f6b7a6;
+  stop-color: #ff8fa3;
 }
 .scene-dawn .sky-bottom {
-  stop-color: #fde3c2;
+  stop-color: #ffd6a0;
 }
 .scene-day .sky-top {
-  stop-color: #8ec5ee;
+  stop-color: #4fa8ff;
 }
 .scene-day .sky-bottom {
-  stop-color: #dff0fb;
+  stop-color: #cdebff;
 }
 .scene-dusk .sky-top {
-  stop-color: #6c5ba8;
+  stop-color: #5b3fc4;
 }
 .scene-dusk .sky-bottom {
-  stop-color: #f5a272;
+  stop-color: #ff7e5f;
 }
 .scene-night .sky-top {
-  stop-color: #0f1838;
+  stop-color: #120e3a;
 }
 .scene-night .sky-bottom {
-  stop-color: #2b3566;
+  stop-color: #3b2c7a;
 }
 
 /* Sun or moon moves across the sky */
@@ -81,22 +81,22 @@
 
 /* Land: slightly different tints by time of day */
 .hill-far {
-  fill: #a9cfa3;
+  fill: #7fd08a;
 }
 .hill-mid {
-  fill: #7fb67c;
+  fill: #43b868;
 }
 .ground {
-  fill: #9fd08f;
+  fill: #7ed66f;
 }
 .lake-top {
-  stop-color: #8cc7e6;
+  stop-color: #38b6f2;
 }
 .lake-bottom {
-  stop-color: #bfe2f2;
+  stop-color: #a6e3ff;
 }
 .tree path {
-  fill: #4f8f5a;
+  fill: #2e9e57;
 }
 .trunk {
   fill: #7a5a3c;
@@ -205,10 +205,10 @@
 }
 @keyframes drift {
   from {
-    transform: translateX(-120px);
+    transform: translateX(-520px);
   }
   to {
-    transform: translateX(460px);
+    transform: translateX(760px);
   }
 }
 @keyframes bob {

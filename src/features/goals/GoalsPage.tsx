@@ -14,6 +14,7 @@ import {
   type Area,
   type Goal,
 } from './goalsStore';
+import { Empty } from '@/components/Empty';
 import './GoalsPage.css';
 
 function dueLabel(due: string | null): string {
@@ -86,9 +87,9 @@ export function GoalsPage() {
       )}
 
       {goals.length === 0 && (
-        <p className="empty">
+        <Empty sticker="mountain">
           What do you want to make happen this year? Add a goal and break it into small steps.
-        </p>
+        </Empty>
       )}
 
       <div className="goal-grid">

@@ -12,6 +12,7 @@ import { QuickAdd } from './QuickAdd';
 import { MatrixView } from './MatrixView';
 import { TaskEditor } from './TaskEditor';
 import { TaskItem } from './TaskItem';
+import { Empty } from '@/components/Empty';
 import './TodoPage.css';
 
 /** How many finished tasks to show before "Show all". */
@@ -105,7 +106,7 @@ export function TodoPage() {
 
       {view === 'list' && sections.length === 0 && (
         <Card>
-          <p className="empty">Nothing here yet. Add your first task above.</p>
+          <Empty sticker="list">Nothing here yet. Add your first task above.</Empty>
         </Card>
       )}
 

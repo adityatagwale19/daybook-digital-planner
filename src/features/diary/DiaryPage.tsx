@@ -16,6 +16,7 @@ import {
 } from './diaryStore';
 import { useRecorder } from './useRecorder';
 import { VoicePlayer } from './VoicePlayer';
+import { Empty } from '@/components/Empty';
 import './DiaryPage.css';
 
 const isYmd = (v: string | null): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -206,7 +207,7 @@ export function DiaryPage() {
           {past.map((d) => (
             <PastEntry key={d} label={relativeDay(d)} entry={entries[d]} onOpen={() => goTo(d)} />
           ))}
-          {past.length === 0 && <p className="empty">No entries match.</p>}
+          {past.length === 0 && <Empty sticker="notebook">No entries match.</Empty>}
         </Card>
       )}
     </>

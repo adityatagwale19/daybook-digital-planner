@@ -1,6 +1,15 @@
 import type { Phase } from './scene';
 import './Scene.css';
 
+/** A gentle wave from far left to far right, so the land fills wide screens too. */
+function wave(y: number, amp: number, period: number, shift = 0): string {
+  let d = `M-420 ${y} `;
+  for (let x = -420 + shift, up = true; x < 820; x += period / 2, up = !up) {
+    d += `Q${x + period / 4} ${y + (up ? -amp : amp)} ${x + period / 2} ${y} `;
+  }
+  return `${d}V180 H-420Z`;
+}
+
 const FLOWER_COLORS = [
   '#F28AA6',
   '#F6C453',
@@ -27,7 +36,7 @@ export function Scene({ phase, buds, blooms }: { phase: Phase; buds: number; blo
   return (
     <svg
       className={`scene scene-${phase}`}
-      viewBox="0 -80 400 260"
+      viewBox="-420 -80 1240 260"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden
     >
@@ -45,7 +54,7 @@ export function Scene({ phase, buds, blooms }: { phase: Phase; buds: number; blo
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect y="-80" width="400" height="260" fill="url(#sky)" />
+      <rect x="-420" y="-80" width="1240" height="260" fill="url(#sky)" />
 
       {phase === 'night' &&
         stars.map((s, i) => (
@@ -78,9 +87,9 @@ export function Scene({ phase, buds, blooms }: { phase: Phase; buds: number; blo
         </g>
       )}
 
-      <path className="hill-far" d="M0 104 Q60 70 130 96 T260 88 T400 92 V180 H0Z" />
-      <path className="hill-mid" d="M0 118 Q80 92 170 112 T330 104 T400 110 V180 H0Z" />
-      <rect className="lake" x="0" y="122" width="400" height="22" fill="url(#lake)" />
+      <path className="hill-far" d={wave(98, 16, 260, 30)} />
+      <path className="hill-mid" d={wave(112, 10, 200, -60)} />
+      <rect className="lake" x="-420" y="122" width="1240" height="22" fill="url(#lake)" />
       <path className="shine" d="M150 130 h40 M210 136 h26 M120 139 h18" />
       <g className="boat">
         <path d="M228 128 h18 l-3 4 h-12z" />
@@ -95,14 +104,14 @@ export function Scene({ phase, buds, blooms }: { phase: Phase; buds: number; blo
           <rect x="331" y="100" width="4" height="4" className="window-lit" />
         )}
       </g>
-      {[30, 46, 360, 376].map((x, i) => (
+      {[-260, -240, -120, 30, 46, 360, 376, 520, 540, 660].map((x, i) => (
         <g key={x} className="tree">
           <rect x={x - 1} y={104 - (i % 2) * 4} width="2" height="10" className="trunk" />
           <path d={`M${x} ${86 - (i % 2) * 4} l8 20 h-16z`} />
         </g>
       ))}
 
-      <path className="ground" d="M0 144 Q100 136 200 142 T400 140 V180 H0Z" />
+      <path className="ground" d={wave(142, 4, 240, 0)} />
 
       {Array.from({ length: count }, (_, i) => {
         const x = count === 1 ? 200 : 60 + (i * 280) / (count - 1);

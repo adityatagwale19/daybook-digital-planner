@@ -12,6 +12,7 @@ import { MonthView } from './MonthView';
 import { WeekView } from './WeekView';
 import type { CalendarEvent } from './types';
 import { useDayItems } from './useDayItems';
+import { Empty } from '@/components/Empty';
 import './CalendarPage.css';
 
 const VIEWS = [
@@ -163,7 +164,7 @@ function DayAgenda({
 
   return (
     <Card title={title}>
-      {events.length + tasks.length === 0 && <p className="empty">Nothing planned.</p>}
+      {events.length + tasks.length === 0 && <Empty sticker="calendar">Nothing planned.</Empty>}
       <ul className="agenda">
         {events.map((e) => (
           <li key={e.id}>

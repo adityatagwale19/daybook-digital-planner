@@ -22,6 +22,7 @@ import { Scene } from '@/features/today/Scene';
 import { phaseOf } from '@/features/today/scene';
 import '@/features/today/Scene.css';
 import './HabitsPage.css';
+import { celebrateHabit } from '@/features/celebrate/cheers';
 
 export function HabitsPage() {
   const habits = useHabitsStore((s) => s.habits);
@@ -119,7 +120,16 @@ export function HabitsPage() {
                   aria-checked={done}
                   aria-label={`${h.name} today`}
                   disabled={!planned && !done}
-                  onClick={() => toggleHabit(h.id, day)}
+                  onClick={(e) => {
+                    const el = e.currentTarget;
+                    toggleHabit(h.id, day);
+                    if (!done)
+                      celebrateHabit(
+                        el,
+                        h.name,
+                        currentStreak(h, useHabitsStore.getState().log, day, restPasses),
+                      );
+                  }}
                 >
                   {done ? (
                     <Check size={22} strokeWidth={3} aria-hidden />
