@@ -24,11 +24,30 @@
   white-space: normal;
 }
 
-.diary-text {
-  min-height: 200px;
+/* A lined page with a margin, so writing feels like opening a real diary */
+.diary-text.diary-text {
+  min-height: 220px;
   resize: vertical;
-  font-size: 1rem;
-  line-height: 1.6;
+  padding: 4px 16px 12px 40px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  font-size: 1.05rem;
+  line-height: 32px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 27px,
+      color-mix(in srgb, var(--rani) 45%, transparent) 27px,
+      color-mix(in srgb, var(--rani) 45%, transparent) 29px,
+      transparent 29px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 31px,
+      color-mix(in srgb, var(--sky) 22%, transparent) 31px 32px
+    ),
+    color-mix(in srgb, var(--marigold) 7%, var(--card));
+  background-attachment: local;
 }
 
 .diary-foot {

@@ -6,6 +6,7 @@ import { useLockStore } from '@/features/lock/lockStore';
 import { useAppStore } from '@/store';
 import { hiddenFor, ROLES } from './roles';
 import { Sticker, type StickerName } from '@/components/Sticker';
+import { addSampleData } from '@/features/sample/sampleData';
 import './Welcome.css';
 
 const HELLOS = ['Hello', 'नमस्कार', 'नमस्ते', 'வணக்கம்', 'নমস্কার', 'નમસ્તે', 'ನಮಸ್ಕಾರ'];
@@ -21,6 +22,8 @@ export function Welcome() {
   const [name, setName] = useState('');
   const [roles, setRoles] = useState<string[]>([]);
   const [pin, setPin] = useState('');
+  // The demo build starts with sample data ticked, so the prototype looks lived-in.
+  const [sample, setSample] = useState(import.meta.env.VITE_DEMO === '1');
   const [busy, setBusy] = useState(false);
   const [hello, setHello] = useState(0);
 
@@ -31,6 +34,7 @@ export function Welcome() {
 
   const finish = async () => {
     setBusy(true);
+    if (sample) addSampleData();
     updateProfile({ name: name.trim() });
     updateSettings({ hiddenPages: hiddenFor(roles), onboarded: true });
     if (isValidPin(pin)) {
@@ -215,6 +219,13 @@ export function Welcome() {
             placeholder="4–6 digit PIN"
             aria-label="PIN"
           />
+          <label className="sample-toggle">
+            <input type="checkbox" checked={sample} onChange={(e) => setSample(e.target.checked)} />
+            <span>
+              <b>Fill with sample data</b>
+              <small>See every page in action. Delete it any time.</small>
+            </span>
+          </label>
           <button
             type="submit"
             className="btn welcome-cta"

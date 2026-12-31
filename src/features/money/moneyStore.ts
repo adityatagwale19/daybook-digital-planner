@@ -35,14 +35,14 @@ export interface Subscription {
 }
 
 export const DEFAULT_CATEGORIES: Category[] = [
-  { id: 'bills', name: 'Bills', color: '#5B6B82', limit: 0 },
-  { id: 'food', name: 'Food', color: '#4F7A5A', limit: 0 },
-  { id: 'shopping', name: 'Shopping', color: '#C99A3E', limit: 0 },
-  { id: 'transport', name: 'Transport', color: '#7A8FB0', limit: 0 },
-  { id: 'health', name: 'Health', color: '#A4485E', limit: 0 },
-  { id: 'fun', name: 'Fun', color: '#E0652B', limit: 0 },
-  { id: 'family', name: 'Family', color: '#6B5B95', limit: 0 },
-  { id: 'other', name: 'Other', color: '#8A8F98', limit: 0 },
+  { id: 'bills', name: 'Bills', color: '#4C7DFF', limit: 0 },
+  { id: 'food', name: 'Food', color: '#2FBF71', limit: 0 },
+  { id: 'shopping', name: 'Shopping', color: '#FFB020', limit: 0 },
+  { id: 'transport', name: 'Transport', color: '#0AA3A8', limit: 0 },
+  { id: 'health', name: 'Health', color: '#F2367A', limit: 0 },
+  { id: 'fun', name: 'Fun', color: '#FF8A1F', limit: 0 },
+  { id: 'family', name: 'Family', color: '#8B5CF6', limit: 0 },
+  { id: 'other', name: 'Other', color: '#8C88B8', limit: 0 },
 ];
 
 export const PAY_METHODS: { id: PayMethod; label: string }[] = [

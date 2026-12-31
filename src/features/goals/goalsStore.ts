@@ -4,12 +4,12 @@ import { z } from 'zod';
 import { idbStorage } from '@/lib/storage/idbStorage';
 
 export const AREAS = [
-  { name: 'Health', color: '#4F7A5A' },
-  { name: 'Career', color: '#3D6FB4' },
-  { name: 'Money', color: '#C99A3E' },
-  { name: 'Learning', color: '#6B5B95' },
-  { name: 'Family', color: '#A4485E' },
-  { name: 'Personal', color: '#E0652B' },
+  { name: 'Health', color: '#2FBF71' },
+  { name: 'Career', color: '#4C7DFF' },
+  { name: 'Money', color: '#F29A0C' },
+  { name: 'Learning', color: '#8B5CF6' },
+  { name: 'Family', color: '#F2367A' },
+  { name: 'Personal', color: '#FF8A1F' },
 ] as const;
 
 export type Area = (typeof AREAS)[number]['name'];

@@ -219,3 +219,29 @@
     transform: scale(0.8);
   }
 }
+
+.sample-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--r-ctl);
+  background: var(--acc-soft);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sample-toggle input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.sample-toggle span {
+  display: grid;
+}
+
+.sample-toggle small {
+  color: var(--muted);
+}

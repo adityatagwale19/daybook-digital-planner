@@ -27,16 +27,17 @@
 
 .focus-clock b {
   font-family: var(--f-head);
-  font-size: 3.2rem;
+  font-size: 3.6rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
 
 .focus-phase {
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.75rem;
-  color: var(--muted);
+  font-family: var(--f-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--acc-ink);
 }
 
 .focus-clock small {
@@ -59,14 +60,19 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
-  transition: transform 0.15s;
+  background: linear-gradient(145deg, var(--marigold), var(--acc) 70%);
+  color: #fff;
+  box-shadow:
+    0 5px 0 var(--acc-edge),
+    0 14px 28px -10px color-mix(in srgb, var(--acc) 60%, transparent);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
 }
 
 .focus-main:active {
-  transform: scale(0.94);
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--acc-edge);
 }
 
 .icon-btn:disabled {
