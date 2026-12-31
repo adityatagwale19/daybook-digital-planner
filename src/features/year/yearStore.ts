@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { idbStorage } from '@/lib/storage/idbStorage';
+import type { PlanGrid } from './planGrid';
 
 export interface BingoCell {
   text: string;
@@ -14,6 +15,8 @@ export interface YearPlan {
   bingo: BingoCell[];
   /** Life area name → score 1 to 10. */
   wheel: Record<string, number>;
+  /** The 9×9 year plan grid, once started. */
+  grid?: PlanGrid;
 }
 
 interface YearState {

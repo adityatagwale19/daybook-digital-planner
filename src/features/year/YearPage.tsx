@@ -16,9 +16,11 @@ import {
   useYearStore,
 } from './yearStore';
 import { Countdowns, TimeCapsule } from '@/features/moments/Moments';
+import { PlanGridView } from './PlanGridView';
 import './YearPage.css';
 
 const TABS = [
+  'Plan grid',
   'Pixels',
   'Reset',
   'Bingo',
@@ -29,7 +31,7 @@ const TABS = [
 ] as const;
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
-/** Year-level pages people love on Instagram: Year in Pixels, a new-year reset, bingo, life wheel and a brain dump. */
+/** Year-level pages people love on Instagram: the plan grid, Year in Pixels, a new-year reset, bingo, life wheel and a brain dump. */
 export function YearPage() {
   const ready = useStoreReady(useYearStore);
   const now = new Date();
@@ -37,7 +39,7 @@ export function YearPage() {
   const [year, setYear] = useState(
     now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear(),
   );
-  const [tab, setTab] = useState<(typeof TABS)[number]>('Pixels');
+  const [tab, setTab] = useState<(typeof TABS)[number]>('Plan grid');
   if (!ready) return null;
 
   return (
@@ -82,6 +84,7 @@ export function YearPage() {
           </button>
         ))}
       </div>
+      {tab === 'Plan grid' && <PlanGridView year={year} />}
       {tab === 'Pixels' && <Pixels year={year} />}
       {tab === 'Reset' && <Reset year={year} />}
       {tab === 'Bingo' && <Bingo year={year} />}
