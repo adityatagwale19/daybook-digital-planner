@@ -8,7 +8,7 @@ export interface ThemeSettings {
   accent: AccentId;
 }
 
-export const DEFAULT_THEME: ThemeSettings = { mode: 'auto', theme: 'glass', accent: 'indigo' };
+export const DEFAULT_THEME: ThemeSettings = { mode: 'auto', theme: 'paper', accent: 'olive' };
 
 /** Works out whether dark colours should be used right now. */
 export function isDark(mode: ColorMode, systemPrefersDark: boolean): boolean {

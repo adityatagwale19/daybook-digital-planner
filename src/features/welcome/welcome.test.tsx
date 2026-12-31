@@ -19,7 +19,7 @@ describe('welcome', () => {
     await user.click(screen.getByRole('button', { name: /continue/i }));
     await user.click(screen.getByRole('button', { name: /continue/i }));
     await user.click(screen.getByRole('button', { name: /start without a pin/i }));
-    expect(await screen.findByRole('heading', { level: 1, name: /aditya/i })).toBeInTheDocument();
+    expect(await screen.findByText(/good \w+, aditya/i)).toBeInTheDocument();
     const { settings, profile } = useAppStore.getState();
     expect(profile.name).toBe('Aditya');
     expect(settings.onboarded).toBe(true);

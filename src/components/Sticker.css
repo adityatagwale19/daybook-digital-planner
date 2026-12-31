@@ -3,27 +3,28 @@
   flex: none;
   display: inline-grid;
   place-items: center;
-  border-radius: 32%;
+  border-radius: 10px;
   overflow: hidden;
   color: var(--ink);
-  background: var(--glass-strong);
-  border: 1px solid var(--glass-line);
-  box-shadow: var(--shadow);
+  background: var(--card);
+  border: 1.5px solid var(--glass-line);
   isolation: isolate;
 }
 
-/* The colour glow behind the icon */
+/* A dab of marker behind the icon, in the page's own colour */
 .sticker::before {
   content: '';
   position: absolute;
-  inset: -20%;
+  width: 62%;
+  height: 62%;
+  left: 26%;
+  top: 22%;
   z-index: -1;
-  background:
-    radial-gradient(circle at 25% 20%, var(--s-a), transparent 60%),
-    radial-gradient(circle at 85% 90%, var(--s-b), transparent 65%);
-  opacity: 0.75;
+  border-radius: 46% 54% 40% 60%;
+  background: var(--s-b);
+  opacity: 0.35;
 }
 
 .dark .sticker::before {
-  opacity: 0.45;
+  opacity: 0.4;
 }

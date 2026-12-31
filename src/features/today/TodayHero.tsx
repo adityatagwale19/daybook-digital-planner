@@ -4,6 +4,8 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { formatTime } from '@/lib/date';
 import { dayLog, useWellbeing, type SceneMode } from '@/features/wellbeing/wellbeingStore';
 import { NextCountdown } from '@/features/moments/NextCountdown';
+import { useYearStore } from '@/features/year/yearStore';
+import { CinemaHills } from './CinemaHills';
 import { thoughtFor } from './thoughts';
 import { phaseOf, yearProgress, type Phase } from './scene';
 
@@ -24,9 +26,14 @@ interface Props {
   habitsDone: number;
   cheer: string;
   upNext?: { title: string; time: string };
+  /** The first unfinished task for today, Top 3 first. */
+  nextTask?: string;
 }
 
-/** The top of Today: the greeting, today's intention, the day ring on frosted glass and the year so far. */
+/**
+ * The top of Today, as a cinema screen: glowing hills, the year in huge letters, the one thing to
+ * do next and a line to carry through the day.
+ */
 export function TodayHero({
   greeting,
   day,
@@ -36,95 +43,94 @@ export function TodayHero({
   habitsDone,
   cheer,
   upNext,
+  nextTask,
 }: Props) {
   const { sceneMode, setPrefs, days, updateDay } = useWellbeing();
   const [now] = useState(() => new Date());
   const phase: Phase = sceneMode === 'auto' ? phaseOf(now.getHours()) : sceneMode;
   const { day: yd, total: yt } = yearProgress(now);
   const intention = dayLog(days, day).intention;
+  // In December the screen already looks ahead to the coming year.
+  const december = now.getMonth() === 11;
+  const year = december ? now.getFullYear() + 1 : now.getFullYear();
+  const word = useYearStore((s) => s.years[year]?.word?.trim());
+  const daysToGo = Math.ceil((new Date(year, 0, 1).getTime() - now.getTime()) / 86_400_000);
 
   return (
-    <section className={`hero hero-${phase}`}>
-      <div className="hero-top">
-        <div>
+    <section className={`hero cinema hero-${phase}`}>
+      <CinemaHills phase={phase} />
+      <div className="hero-inner">
+        <div className="hero-top">
           <p className="hero-date">
-            {now.toLocaleDateString('en-IN', {
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long',
-            })}
+            {now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
-          <h1>{greeting}</h1>
+          <div className="hero-modes" role="group" aria-label="Time of day look">
+            {MODES.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-label={label}
+                title={label}
+                aria-pressed={sceneMode === id}
+                onClick={() => setPrefs({ sceneMode: id })}
+              >
+                <Icon size={14} aria-hidden />
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="hero-modes frost" role="group" aria-label="Time of day look">
-          {MODES.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              aria-label={label}
-              title={label}
-              aria-pressed={sceneMode === id}
-              onClick={() => setPrefs({ sceneMode: id })}
-            >
-              <Icon size={14} aria-hidden />
-            </button>
-          ))}
+
+        <div className="hero-title">
+          <p className="hero-greeting">{greeting}</p>
+          <h1>{year} is my year</h1>
+          <p className="hero-meta">
+            {december
+              ? `${daysToGo} day${daysToGo === 1 ? '' : 's'} until your year begins`
+              : `Day ${yd} of ${yt} · ${yt - yd} to go`}
+            {word && (
+              <>
+                {' · '}Today’s word: <b>{word}</b>
+              </>
+            )}
+          </p>
         </div>
-      </div>
 
-      <input
-        className="hero-intention frost"
-        value={intention}
-        maxLength={80}
-        placeholder="Today I want to…"
-        aria-label="Today's intention"
-        onChange={(e) => updateDay(day, { intention: e.target.value })}
-      />
-
-      <div className="hero-glass frost">
-        <span className="hero-orb" aria-hidden />
-        <div className="hero-glass-main">
-          <ProgressRing value={total ? done / total : 0} size={112} stroke={12} label="Today done">
-            <span className="today-count">
-              <b>{total ? Math.round((done / total) * 100) : 0}%</b>
-              <small>of today</small>
+        <div className="hero-next">
+          <ProgressRing value={total ? done / total : 0} size={58} stroke={6} label="Today done">
+            <span className="hero-ring">
+              {done}/{total}
             </span>
           </ProgressRing>
-          <div className="hero-glass-text">
-            <p className="today-cheer">{cheer}</p>
-            {habitsPlanned > 0 && (
-              <p className="hero-small">
-                {habitsDone} of {habitsPlanned} habits done
-              </p>
-            )}
+          <div className="hero-next-text">
+            <span className="hero-kicker">{nextTask ? 'Do this next' : 'Today'}</span>
+            <b>{nextTask ?? cheer}</b>
+            <span className="hero-small">
+              {upNext ? (
+                <>
+                  <Clock size={12} aria-hidden /> {upNext.title} at {formatTime(upNext.time)}
+                </>
+              ) : habitsPlanned > 0 ? (
+                `${habitsDone} of ${habitsPlanned} habits done`
+              ) : (
+                cheer
+              )}
+            </span>
             <NextCountdown />
-            {upNext && (
-              <p className="hero-next">
-                <Clock size={13} aria-hidden /> Next: {upNext.title} at {formatTime(upNext.time)}
-              </p>
-            )}
           </div>
         </div>
-        <p className="hero-thought">
-          <Sparkles size={16} aria-hidden />
-          {thoughtFor(now)}
-        </p>
-        <div className="hero-year" title={`${yt - yd} days left in ${now.getFullYear()}`}>
-          <span>
-            Day {yd} of {yt}
-          </span>
-          <div
-            className="hero-year-bar"
-            role="progressbar"
-            aria-label="Year so far"
-            aria-valuenow={Math.round((yd / yt) * 100)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <i style={{ width: `${(yd / yt) * 100}%` }} />
-          </div>
-          <span>{yt - yd} left</span>
-        </div>
+
+        <figure className="hero-quote">
+          <blockquote>{thoughtFor(now)}</blockquote>
+        </figure>
+
+        <input
+          className="hero-intention"
+          value={intention}
+          maxLength={80}
+          placeholder="Today I want to…"
+          aria-label="Today's intention"
+          onChange={(e) => updateDay(day, { intention: e.target.value })}
+        />
       </div>
     </section>
   );

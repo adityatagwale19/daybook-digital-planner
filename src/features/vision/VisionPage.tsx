@@ -7,6 +7,7 @@ import { shrinkImage } from '@/lib/images/imageStore';
 import { useImageUrl } from '@/lib/images/useImageUrl';
 import { useVisionStore, type VisionTile } from './visionStore';
 import { Empty } from '@/components/Empty';
+import { DreamArt } from './DreamArt';
 import './VisionPage.css';
 
 export function VisionPage() {
@@ -39,8 +40,12 @@ export function VisionPage() {
     }
   };
 
+  const now = new Date();
+  const year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+  const words = cloudWords(tiles);
+
   return (
-    <>
+    <div className="cinema cinema-page">
       <PageHeader
         title="Vision board"
         subtitle="The life you’re building, in pictures and words"
@@ -125,8 +130,73 @@ export function VisionPage() {
         />
       </Sheet>
 
+      <Ticker words={words.slice(0, 6)} />
+      <section className="vision-cloud" aria-label={`Manifesting ${year}`}>
+        <h2>Manifesting {year}</h2>
+        <p className="vision-cloud-words">
+          {words.map((w, i) => (
+            <span key={`${w}-${i}`} data-size={sizeOf(w, i)} className={i % 7 === 0 ? 'lit' : ''}>
+              {w}
+            </span>
+          ))}
+        </p>
+      </section>
+
       {showing && <Slideshow tiles={visible} onClose={() => setShowing(false)} />}
-    </>
+    </div>
+  );
+}
+
+/** Feelings that belong on every board, mixed in with the person's own words. */
+const BASE_WORDS = [
+  'Money',
+  'Peace',
+  'Growth',
+  'Health',
+  'Kindness',
+  'Happiness',
+  'Gratitude',
+  'Freedom',
+  'Joy',
+  'Success',
+  'Adventure',
+  'Wealth',
+  'Faith',
+  'Courage',
+  'Focus',
+  'Discipline',
+  'Calm',
+  'Home',
+  'Memories',
+  'Consistency',
+  'Confidence',
+];
+
+function cloudWords(tiles: VisionTile[]): string[] {
+  const own = tiles
+    .flatMap((t) => [
+      t.area,
+      t.text.length <= 18 ? t.text : '',
+      t.caption.length <= 18 ? t.caption : '',
+    ])
+    .map((w) => w.trim())
+    .filter(Boolean);
+  return [...new Set([...own, ...BASE_WORDS])].slice(0, 32);
+}
+
+/** A steady but varied mix of sizes, so the cloud looks hand-set rather than random each time. */
+const sizeOf = (w: string, i: number) => (w.length * 7 + i * 3) % 4;
+
+/** A strip of big words scrolling past, like the ticker in the reel. */
+function Ticker({ words }: { words: string[] }) {
+  const line = words.map((w) => w.toUpperCase()).join(' · ');
+  return (
+    <div className="vision-ticker" aria-hidden>
+      <div className="vision-ticker-track">
+        <span>{line} · </span>
+        <span>{line} · </span>
+      </div>
+    </div>
   );
 }
 
@@ -145,7 +215,11 @@ function Tile({ tile, onOpen }: { tile: VisionTile; onOpen: () => void }) {
           <span className="vision-loading" />
         )
       ) : (
-        <span className="vision-words">{tile.text}</span>
+        <>
+          <DreamArt text={tile.text} area={tile.area} />
+          <span className="vision-area">{tile.area || 'Dream'}</span>
+          <span className="vision-words">{tile.text}</span>
+        </>
       )}
       {tile.caption && <span className="vision-caption">{tile.caption}</span>}
     </button>

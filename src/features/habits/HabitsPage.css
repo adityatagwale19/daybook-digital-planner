@@ -46,8 +46,8 @@
 }
 
 .habit-tick[aria-checked='true'] {
-  background: var(--violet);
-  border-color: var(--violet);
+  background: var(--acc);
+  border-color: var(--acc);
   color: #fff;
   animation: habit-pop 0.35s ease;
 }
@@ -108,8 +108,8 @@
 }
 
 .habit-day.is-done i {
-  background: var(--violet);
-  border-color: var(--violet);
+  background: var(--acc);
+  border-color: var(--acc);
 }
 
 .habit-day.is-off i {

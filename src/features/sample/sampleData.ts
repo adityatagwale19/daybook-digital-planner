@@ -8,6 +8,8 @@ import { useCountdowns } from '@/features/moments/momentsStore';
 import { useMoneyStore } from '@/features/money/moneyStore';
 import { useNotesStore } from '@/features/notes/notesStore';
 import { useTasksStore } from '@/features/tasks/tasksStore';
+import { useVisionStore } from '@/features/vision/visionStore';
+import { useYearStore } from '@/features/year/yearStore';
 import { useWellbeing } from '@/features/wellbeing/wellbeingStore';
 
 /**
@@ -119,4 +121,19 @@ export function addSampleData(day = today()) {
     created: Date.now(),
   });
   useCountdowns.getState().save({ id: '', title: 'Goa trip', date: addDays(day, 12), emoji: '🏖️' });
+
+  const vision = useVisionStore.getState();
+  (
+    [
+      ['Buy a piece of land', 'Money'],
+      ['Design my dream studio', 'Career'],
+      ['Host 12 dinners for people I love', 'Family'],
+      ['Publish my book', 'Personal'],
+      ['Trek to Kedarkantha', 'Health'],
+      ['Learn to play the guitar', 'Learning'],
+    ] as const
+  ).forEach(([text, area]) => vision.addWords(text, area));
+
+  const next = new Date(day).getFullYear() + (new Date(day).getMonth() === 11 ? 1 : 0);
+  useYearStore.getState().updateYear(next, { word: 'Glow' });
 }

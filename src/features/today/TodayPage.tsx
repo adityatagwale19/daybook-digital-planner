@@ -74,6 +74,7 @@ export function TodayPage() {
         habitsDone={habitsDone}
         cheer={cheer(allDone, allTotal)}
         upNext={upNext ? { title: upNext.title, time: upNext.time! } : undefined}
+        nextTask={[...top, ...due].find((t) => !t.done)?.title}
       />
 
       <LateTasks day={day} />

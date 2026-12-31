@@ -1,4 +1,4 @@
-/** Surface colours for each theme. Dark mode always uses Night glass. */
+/** Surface colours for each theme. Dark mode always uses Night journal. */
 export interface Surface {
   name: string;
   bg: string;
@@ -10,6 +10,15 @@ export interface Surface {
 }
 
 export const LIGHT_THEMES = {
+  paper: {
+    name: 'Paper',
+    bg: '#EFE8DA',
+    card: '#FBF7EE',
+    sunk: '#F1EADC',
+    line: '#D9CFBD',
+    ink: '#1F1B16',
+    muted: '#6E6558',
+  },
   glass: {
     name: 'Glass',
     bg: '#F3F4F9',
@@ -37,15 +46,6 @@ export const LIGHT_THEMES = {
     ink: '#18191C',
     muted: '#65686E',
   },
-  paper: {
-    name: 'Paper',
-    bg: '#F5F2EC',
-    card: '#FFFDF9',
-    sunk: '#EEEAE2',
-    line: '#E3DED4',
-    ink: '#1C1B18',
-    muted: '#6A665E',
-  },
   mist: {
     name: 'Mist',
     bg: '#F2F4F6',
@@ -58,13 +58,13 @@ export const LIGHT_THEMES = {
 } satisfies Record<string, Surface>;
 
 export const DARK_THEME: Surface = {
-  name: 'Night glass',
-  bg: '#0E1024',
-  card: '#1A1D38',
-  sunk: '#232747',
-  line: '#2C3154',
-  ink: '#EEF0FF',
-  muted: '#A2A6CC',
+  name: 'Night journal',
+  bg: '#15130F',
+  card: '#1F1C17',
+  sunk: '#29251F',
+  line: '#39342B',
+  ink: '#EFE7D6',
+  muted: '#A89E8B',
 };
 
 /** Accent colours: [fill, text-safe ink, soft background] for light and dark. */
@@ -77,6 +77,11 @@ export interface Accent {
 }
 
 export const ACCENTS = {
+  olive: {
+    name: 'Olive',
+    light: ['#5E7A12', '#4A6110', '#EEF5C8'],
+    dark: ['#C9E54C', '#D9F05A', '#2C3314'],
+  },
   indigo: {
     name: 'Indigo',
     light: ['#4B4BC8', '#3A3AA6', '#E8E8FB'],

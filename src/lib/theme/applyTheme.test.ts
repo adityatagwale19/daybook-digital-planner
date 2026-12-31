@@ -16,13 +16,13 @@ describe('isDark', () => {
 describe('themeVariables', () => {
   it('uses the light theme surface and accent', () => {
     const vars = themeVariables({ mode: 'light', theme: 'paper', accent: 'teal' }, false);
-    expect(vars['--bg']).toBe('#F5F2EC');
+    expect(vars['--bg']).toBe('#EFE8DA');
     expect(vars['--acc']).toBe('#14808A');
   });
 
   it('always uses the Night surface in dark mode', () => {
     const vars = themeVariables({ mode: 'dark', theme: 'paper', accent: 'teal' }, true);
-    expect(vars['--bg']).toBe('#0E1024');
+    expect(vars['--bg']).toBe('#15130F');
     expect(vars['--acc']).toBe('#4CC1CB');
   });
 });

@@ -19,7 +19,9 @@ describe('lock screen', () => {
     expect(await screen.findByText('Enter your PIN')).toBeInTheDocument();
 
     for (const d of '2580') await user.click(screen.getByRole('button', { name: d }));
-    expect(await screen.findByRole('heading', { level: 1, name: /good/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /is my year/i }),
+    ).toBeInTheDocument();
   });
 
   it('counts wrong tries', async () => {

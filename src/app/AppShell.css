@@ -38,8 +38,8 @@
   background: var(--glass-strong);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-line);
-  border-radius: 26px;
+  border: 1.5px solid var(--glass-line);
+  border-radius: 16px;
   box-shadow: var(--shadow-lift);
 }
 
@@ -59,12 +59,14 @@
 }
 
 .tab.active {
-  color: var(--acc-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 
 .tab.active svg {
-  color: var(--acc);
+  color: var(--ink);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--hl) 70%, transparent);
   transform: translateY(-2px) scale(1.12);
 }
 
@@ -75,9 +77,9 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: linear-gradient(140deg, var(--acc), var(--acc-2));
-  color: #fff;
-  box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--acc) 60%, transparent);
+  background: var(--ink);
+  color: var(--hl);
+  box-shadow: 3px 3px 0 var(--acc-2);
   transform: translateY(-6px);
   transition:
     transform 0.08s,
@@ -169,14 +171,12 @@
 }
 
 .sidebar-link.active {
-  background: var(--glass-strong);
-  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--hl) 55%, transparent);
   font-weight: 700;
 }
 
 .sidebar-link.active .nav-icon {
-  background: var(--acc-soft);
-  color: var(--acc-ink);
+  color: var(--ink);
 }
 
 .sidebar-new {
@@ -188,10 +188,10 @@
   margin: 0 var(--space-3) var(--space-2);
   padding: 10px;
   border-radius: var(--r-ctl);
-  background: linear-gradient(140deg, var(--acc), var(--acc-2));
-  color: #fff;
+  background: var(--ink);
+  color: var(--card);
   font-weight: 700;
-  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--acc) 70%, transparent);
+  box-shadow: 3px 3px 0 var(--acc-2);
 }
 
 .sidebar-new:active {
@@ -201,4 +201,14 @@
 
 .page-loading {
   min-height: 60dvh;
+}
+
+/* In dark mode the ink is light, so marks on the highlighter use dark ink */
+.dark .tab-plus,
+.dark .tab.active svg {
+  color: #1f1b16;
+}
+
+.dark .sidebar-link.active {
+  background: color-mix(in srgb, var(--hl) 22%, transparent);
 }
