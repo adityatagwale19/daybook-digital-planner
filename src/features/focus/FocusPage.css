@@ -60,11 +60,9 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(145deg, var(--marigold), var(--acc) 70%);
+  background: linear-gradient(140deg, var(--acc), var(--acc-2));
   color: #fff;
-  box-shadow:
-    0 5px 0 var(--acc-edge),
-    0 14px 28px -10px color-mix(in srgb, var(--acc) 60%, transparent);
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--acc) 60%, transparent);
   transition:
     transform 0.08s,
     box-shadow 0.08s;
@@ -72,7 +70,6 @@
 
 .focus-main:active {
   transform: translateY(5px);
-  box-shadow: 0 0 0 var(--acc-edge);
 }
 
 .icon-btn:disabled {

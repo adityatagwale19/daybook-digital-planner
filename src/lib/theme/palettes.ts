@@ -1,4 +1,4 @@
-/** Surface colours for each theme. Dark mode always uses Graphite. */
+/** Surface colours for each theme. Dark mode always uses Night glass. */
 export interface Surface {
   name: string;
   bg: string;
@@ -10,6 +10,15 @@ export interface Surface {
 }
 
 export const LIGHT_THEMES = {
+  glass: {
+    name: 'Glass',
+    bg: '#F3F4F9',
+    card: '#FFFFFF',
+    sunk: '#ECEEF6',
+    line: '#E1E4F0',
+    ink: '#15172E',
+    muted: '#5C6080',
+  },
   mela: {
     name: 'Mela',
     bg: '#F7F5FF',
@@ -49,13 +58,13 @@ export const LIGHT_THEMES = {
 } satisfies Record<string, Surface>;
 
 export const DARK_THEME: Surface = {
-  name: 'Night',
-  bg: '#15132B',
-  card: '#1F1C3D',
-  sunk: '#29254F',
-  line: '#353066',
-  ink: '#F3F1FF',
-  muted: '#A9A5D6',
+  name: 'Night glass',
+  bg: '#0E1024',
+  card: '#1A1D38',
+  sunk: '#232747',
+  line: '#2C3154',
+  ink: '#EEF0FF',
+  muted: '#A2A6CC',
 };
 
 /** Accent colours: [fill, text-safe ink, soft background] for light and dark. */
@@ -68,6 +77,11 @@ export interface Accent {
 }
 
 export const ACCENTS = {
+  indigo: {
+    name: 'Indigo',
+    light: ['#4B4BC8', '#3A3AA6', '#E8E8FB'],
+    dark: ['#8C8CF5', '#B0B0FA', '#25265A'],
+  },
   rani: {
     name: 'Rani pink',
     light: ['#E62E6E', '#B81E55', '#FDE6EF'],

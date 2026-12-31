@@ -44,37 +44,11 @@
   filter: blur(7px);
 }
 
+/* ---------- Hero: greeting, intention and the day on glass ---------- */
 .hero {
-  margin: 0 calc(var(--space-4) * -1) var(--space-4);
-}
-
-.hero-scene {
-  position: relative;
-  overflow: hidden;
-  height: clamp(300px, 34vw, 380px);
-  border-radius: 0 0 28px 28px;
-  color: #1d2433;
-}
-
-@media (min-width: 900px) {
-  .hero {
-    margin: 0 0 var(--space-4);
-  }
-  .hero-scene {
-    border-radius: 28px;
-  }
-}
-
-.hero-dusk .hero-scene,
-.hero-night .hero-scene {
-  color: #fff;
-}
-
-.hero-content {
-  position: relative;
   display: grid;
   gap: var(--space-3);
-  padding: calc(var(--safe-t) + var(--space-4)) var(--space-4) var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .hero-top {
@@ -82,96 +56,127 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-3);
+  padding-top: var(--space-2);
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
-  text-shadow: 0 1px 12px rgb(255 255 255 / 40%);
-}
-
-.hero-dusk h1,
-.hero-night h1 {
-  text-shadow: 0 1px 12px rgb(0 0 0 / 35%);
+  font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+  letter-spacing: -0.03em;
 }
 
 .hero-date {
-  margin: 2px 0 0;
-  font-size: 0.9rem;
-  opacity: 0.85;
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .hero-modes {
-  display: flex;
+  display: none;
   flex: none;
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 45%);
-  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 560px) {
+  .hero-modes {
+    display: flex;
+  }
 }
 
 .hero-modes button {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  color: #1d2433;
+  color: var(--muted);
 }
 
 .hero-modes button[aria-pressed='true'] {
-  background: #fff;
+  background: var(--card);
+  color: var(--acc-ink);
+  box-shadow: var(--shadow);
 }
 
-.hero-intention {
-  width: min(62%, 320px);
-  padding: 6px 14px;
-  border: 0;
+.hero .hero-intention.frost {
+  justify-self: start;
+  width: min(100%, 360px);
+  padding: 8px 16px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 50%);
-  backdrop-filter: blur(8px);
-  color: inherit;
-  font-style: italic;
-}
-
-.hero-dusk .hero-intention,
-.hero-night .hero-intention {
-  background: rgb(0 0 0 / 22%);
-}
-
-.hero-intention::placeholder {
-  color: inherit;
-  opacity: 0.75;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  font-weight: 500;
 }
 
 .hero-glass {
   position: relative;
+  overflow: hidden;
   display: grid;
   gap: var(--space-3);
-  margin: -20px var(--space-4) 0;
-  padding: var(--space-3) var(--space-4);
-  border-radius: 20px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 8%);
+  padding: var(--space-4) calc(var(--space-4) + 2px);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lift);
 }
 
-@media (min-width: 900px) {
-  .hero-glass {
-    margin: -36px var(--space-5) 0;
-  }
+/* A warm sun glowing in the corner, brighter in the morning */
+.hero-orb {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: -52px;
+  right: -44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d6, #ffc38a 45%, #ff9f9f 75%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hero-dusk .hero-orb {
+  background: radial-gradient(circle at 35% 35%, #ffe0c2, #ff9a8a 45%, #b07ae8 80%);
+}
+
+.hero-night .hero-orb {
+  background: radial-gradient(circle at 35% 35%, #f4f2ff, #c9c3ff 40%, #6f6fd8 80%);
+  opacity: 0.6;
+}
+
+.dark .hero-orb {
+  opacity: 0.45;
 }
 
 .hero-glass-main {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .hero-glass-text {
   display: grid;
-  gap: 2px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.today-count {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.today-count b {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.today-count small {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .hero-small {
@@ -183,7 +188,41 @@
   color: var(--muted);
 }
 
+.hero-next {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--acc-soft);
+  color: var(--acc-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hero-thought {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hero-thought svg {
+  flex: none;
+  color: var(--acc);
+}
+
 .hero-year {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -196,14 +235,15 @@
   flex: 1;
   height: 6px;
   border-radius: 3px;
-  background: var(--sunk);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
   overflow: hidden;
 }
 
 .hero-year-bar i {
   display: block;
   height: 100%;
-  background: var(--acc);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--acc), var(--acc-2));
 }
 
 .late-list {
@@ -232,45 +272,4 @@
   .today-pair > .card {
     margin: 0;
   }
-}
-
-.hero .hero-intention {
-  justify-self: start;
-  width: min(62%, 320px);
-}
-
-.hero-thought {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 8px 12px;
-  border-radius: var(--r-ctl);
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--marigold) 18%, var(--card)),
-    color-mix(in srgb, var(--rani) 10%, var(--card))
-  );
-  font-family: var(--f-head);
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.hero-thought .sticker {
-  flex: none;
-}
-
-/* The scene decides the intention box colours, not light or dark mode */
-.hero-scene .hero-intention.hero-intention {
-  border: 0;
-  background: rgb(255 255 255 / 62%);
-  color: #23214f;
-  box-shadow: none;
-}
-
-.hero-dusk .hero-scene .hero-intention.hero-intention,
-.hero-night .hero-scene .hero-intention.hero-intention {
-  background: rgb(10 8 40 / 35%);
-  color: #fff;
 }

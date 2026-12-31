@@ -28,8 +28,8 @@ export function ProgressRing({ value, size = 88, stroke = 8, label, children }: 
       <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }} aria-hidden>
         <defs>
           <linearGradient id={grad} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--marigold)" />
-            <stop offset="1" stopColor="var(--acc)" />
+            <stop offset="0" stopColor="var(--acc)" />
+            <stop offset="1" stopColor="var(--acc-2)" />
           </linearGradient>
         </defs>
         <circle
@@ -37,7 +37,7 @@ export function ProgressRing({ value, size = 88, stroke = 8, label, children }: 
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--sunk)"
+          stroke="color-mix(in srgb, var(--ink) 8%, transparent)"
           strokeWidth={stroke}
         />
         <circle

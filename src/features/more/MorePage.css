@@ -16,12 +16,10 @@
   justify-items: center;
   gap: 4px;
   padding: var(--space-3) var(--space-2);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--item) 10%, var(--card)),
-    var(--card) 70%
-  );
-  border: 1px solid color-mix(in srgb, var(--item) 18%, var(--line));
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   border-radius: var(--r-card);
   color: var(--ink);
   text-decoration: none;
@@ -40,5 +38,5 @@
 }
 
 .more-tile:hover .sticker {
-  transform: rotate(-8deg) scale(1.08);
+  transform: translateY(-2px);
 }

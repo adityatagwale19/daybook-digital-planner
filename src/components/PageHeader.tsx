@@ -24,7 +24,7 @@ export function PageHeader({ title, subtitle, actions, sticker }: Props) {
   return (
     <header className="page-header">
       <div className="page-header-title">
-        {name && <Sticker name={name} size={52} />}
+        {name && <Sticker name={name} size={48} />}
         <div>
           <h1>{title}</h1>
           {subtitle && <p>{subtitle}</p>}

@@ -22,8 +22,10 @@
 
 /* ---------- Day ---------- */
 .dayview {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-card);
   overflow: hidden;
 }
@@ -147,8 +149,10 @@
   display: flex;
   gap: var(--space-3);
   padding: var(--space-3);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-card);
   text-align: left;
 }
@@ -243,8 +247,10 @@
   gap: 4px;
   margin-bottom: var(--space-4);
   padding: var(--space-3);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-card);
 }
 

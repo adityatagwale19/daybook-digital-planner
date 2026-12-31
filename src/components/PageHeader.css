@@ -14,9 +14,9 @@
 }
 
 .page-header h1 {
-  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  font-size: clamp(1.8rem, 5.5vw, 2.3rem);
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   line-height: 1.05;
 }
 
@@ -26,15 +26,6 @@
 }
 
 .page-header .sticker {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  animation: sticker-in 0.5s var(--spring);
-}
-
-@keyframes sticker-in {
-  from {
-    transform: scale(0.4) rotate(-20deg);
-    opacity: 0;
-  }
+  width: 48px;
+  height: 48px;
 }

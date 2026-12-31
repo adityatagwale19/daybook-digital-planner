@@ -12,8 +12,10 @@
 
 .habit {
   padding: var(--space-4);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-card);
   box-shadow: var(--shadow);
 }
@@ -44,8 +46,8 @@
 }
 
 .habit-tick[aria-checked='true'] {
-  background: var(--good);
-  border-color: var(--good);
+  background: var(--violet);
+  border-color: var(--violet);
   color: #fff;
   animation: habit-pop 0.35s ease;
 }
@@ -106,8 +108,8 @@
 }
 
 .habit-day.is-done i {
-  background: var(--good);
-  border-color: var(--good);
+  background: var(--violet);
+  border-color: var(--violet);
 }
 
 .habit-day.is-off i {

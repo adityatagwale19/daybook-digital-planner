@@ -35,10 +35,10 @@
   align-items: center;
   height: 68px;
   padding: 0 6px;
-  background: color-mix(in srgb, var(--card) 90%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-radius: 26px;
   box-shadow: var(--shadow-lift);
 }
@@ -75,11 +75,9 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: linear-gradient(145deg, var(--marigold), var(--acc) 70%);
+  background: linear-gradient(140deg, var(--acc), var(--acc-2));
   color: #fff;
-  box-shadow:
-    0 4px 0 var(--acc-edge),
-    0 10px 22px -6px color-mix(in srgb, var(--acc) 60%, transparent);
+  box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--acc) 60%, transparent);
   transform: translateY(-6px);
   transition:
     transform 0.08s,
@@ -87,8 +85,7 @@
 }
 
 .tab-plus:active {
-  transform: translateY(-2px);
-  box-shadow: 0 0 0 var(--acc-edge);
+  transform: translateY(-4px) scale(0.96);
 }
 
 /* ---------- Laptop: sidebar ---------- */
@@ -119,8 +116,10 @@
     height: 100dvh;
     overflow-y: auto;
     padding: var(--space-5) var(--space-3);
-    border-right: 1px solid var(--line);
-    background: var(--card);
+    border-right: 1px solid var(--glass-line);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
   }
 }
 
@@ -154,39 +153,30 @@
   font-weight: 500;
 }
 
-/* Every page keeps its own colour in the menu */
+/* Menu icons are quiet; only the open page lights up */
 .nav-icon {
   display: grid;
   place-items: center;
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--item) 14%, transparent);
-  color: var(--item);
-  transition: transform 0.3s var(--spring);
-}
-
-.dark .nav-icon {
-  background: color-mix(in srgb, var(--item) 26%, transparent);
-  color: color-mix(in srgb, var(--item) 55%, #fff);
+  color: var(--muted);
+  transition: color var(--dur);
 }
 
 .sidebar-link:hover {
-  background: var(--sunk);
-}
-
-.sidebar-link:hover .nav-icon {
-  transform: rotate(-8deg) scale(1.08);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
 .sidebar-link.active {
-  background: color-mix(in srgb, var(--item) 12%, var(--card));
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
   font-weight: 700;
 }
 
 .sidebar-link.active .nav-icon {
-  background: var(--item);
-  color: #fff;
+  background: var(--acc-soft);
+  color: var(--acc-ink);
 }
 
 .sidebar-new {
@@ -198,10 +188,10 @@
   margin: 0 var(--space-3) var(--space-2);
   padding: 10px;
   border-radius: var(--r-ctl);
-  background: linear-gradient(145deg, var(--marigold), var(--acc) 70%);
+  background: linear-gradient(140deg, var(--acc), var(--acc-2));
   color: #fff;
   font-weight: 700;
-  box-shadow: 0 3px 0 var(--acc-edge);
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--acc) 70%, transparent);
 }
 
 .sidebar-new:active {

@@ -31,14 +31,19 @@ export const useAppStore = create<AppState & Actions>()(
     }),
     {
       name: 'daybook.state',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => idbStorage),
-      // v2: the joyful Mela look replaced the old default (Studio with orange).
-      // People still on that old default move to the new one; anyone who picked a look keeps it.
+      // v2 and v3 changed the default look (Studio + orange, then Mela + rani, now Glass + indigo).
+      // People still on an old default move to the new one; anyone who picked a look keeps it.
       migrate: (persisted, version) => {
         const p = (persisted ?? {}) as Partial<AppState>;
-        if (version < 2 && p.settings?.theme === 'studio' && p.settings?.accent === 'orange') {
-          return { ...p, settings: { ...p.settings, theme: 'mela', accent: 'rani' } };
+        const t = p.settings?.theme;
+        const a = p.settings?.accent;
+        const oldDefault =
+          (version < 2 && t === 'studio' && a === 'orange') ||
+          (version < 3 && t === 'mela' && a === 'rani');
+        if (oldDefault) {
+          return { ...p, settings: { ...p.settings!, theme: 'glass', accent: 'indigo' } };
         }
         return p;
       },

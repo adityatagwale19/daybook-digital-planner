@@ -1,44 +1,58 @@
 /*
- * Design tokens: the Mela look, a festival of small wins.
+ * Design tokens: Glass and light.
+ * Soft aurora colours glow behind frosted glass panels. Calm, clear and quietly cheerful.
  * Colours are set at runtime by src/lib/theme (light/dark + accent).
- * These defaults match the Mela light theme with rani pink, so the first paint looks right.
+ * These defaults match the Glass light theme with indigo, so the first paint looks right.
  */
 :root {
   /* Surfaces and text */
-  --bg: #f7f5ff;
+  --bg: #f3f4f9;
   --card: #ffffff;
-  --sunk: #efecfa;
-  --line: #e3dff3;
-  --ink: #23214f;
-  --muted: #6b6890;
+  --sunk: #eceef6;
+  --line: #e1e4f0;
+  --ink: #15172e;
+  --muted: #5c6080;
 
   /* Accent: fill, text-safe ink, soft background */
-  --acc: #e62e6e;
-  --acc-ink: #b81e55;
-  --acc-soft: #fde6ef;
-  /* The darker edge under raised buttons */
-  --acc-edge: color-mix(in srgb, var(--acc) 72%, #23214f);
+  --acc: #4b4bc8;
+  --acc-ink: #3a3aa6;
+  --acc-soft: #e8e8fb;
+  /* A second colour that pairs with every accent: gradients run from accent to teal */
+  --acc-2: #4cc9c0;
 
-  /* Festival colours, used for sections and stickers (fixed in light and dark) */
-  --marigold: #ffb020;
-  --saffron: #ff8a1f;
-  --rani: #f2367a;
-  --peacock: #0aa3a8;
-  --leaf: #2fbf71;
-  --violet: #8b5cf6;
-  --sky: #4c7dff;
+  /* Frosted glass panels */
+  --glass: rgb(255 255 255 / 0.58);
+  --glass-strong: rgb(255 255 255 / 0.78);
+  --glass-line: rgb(255 255 255 / 0.9);
+  --blur: blur(22px) saturate(1.4);
+
+  /* The aurora behind everything */
+  --aura-1: #c9b8ff;
+  --aura-2: #9fe7e0;
+  --aura-3: #ffd6bf;
+  --aura-4: #bfd2ff;
+  --aura-opacity: 0.85;
+
+  /* Section colours for charts, habits and categories (fixed in light and dark) */
+  --marigold: #f5b13d;
+  --saffron: #f28a4b;
+  --rani: #e8678f;
+  --peacock: #2bb3aa;
+  --leaf: #44b77b;
+  --violet: #7c7cf0;
+  --sky: #5b8def;
 
   /* Status */
-  --good: #1e9e5a;
-  --bad: #d92d4b;
+  --good: #1f9d68;
+  --bad: #e0664f;
 
-  /* Type */
-  --f-head: 'Baloo 2 Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Type: one family, weight does the work */
+  --f-head: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fs: 16px;
 
   /* Shape and spacing: big surfaces are rounder than small controls */
-  --r-card: 22px;
+  --r-card: 26px;
   --r-ctl: 14px;
   --r-chip: 999px;
   --space-1: 4px;
@@ -48,9 +62,9 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  /* Elevation (indigo-tinted, never plain grey) and motion */
-  --shadow: 0 1px 0 rgb(35 33 79 / 0.04), 0 10px 28px -14px rgb(35 33 79 / 0.22);
-  --shadow-lift: 0 2px 0 rgb(35 33 79 / 0.05), 0 18px 40px -16px rgb(35 33 79 / 0.3);
+  /* Elevation: a long, soft indigo shadow under glass */
+  --shadow: 0 18px 40px -26px rgb(40 40 110 / 0.35);
+  --shadow-lift: 0 24px 50px -24px rgb(40 40 110 / 0.45);
   --dur: 0.2s;
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -60,9 +74,17 @@
 }
 
 :root.dark {
-  --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 12px 30px -14px rgb(0 0 0 / 0.6);
-  --shadow-lift: 0 2px 0 rgb(0 0 0 / 0.25), 0 20px 44px -16px rgb(0 0 0 / 0.7);
-  --acc-edge: color-mix(in srgb, var(--acc) 60%, #000);
-  --good: #3ddc8a;
-  --bad: #ff5c7a;
+  --glass: rgb(30 33 66 / 0.55);
+  --glass-strong: rgb(30 33 66 / 0.8);
+  --glass-line: rgb(255 255 255 / 0.09);
+  --aura-1: #5b3fd6;
+  --aura-2: #0f8f88;
+  --aura-3: #8a3f5a;
+  --aura-4: #2f4fb0;
+  --aura-opacity: 0.38;
+  --acc-2: #3fd6cb;
+  --shadow: 0 18px 40px -24px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 24px 50px -22px rgb(0 0 0 / 0.8);
+  --good: #4fd69a;
+  --bad: #ff8a73;
 }

@@ -1,0 +1,29 @@
+.sticker {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 32%;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+/* The colour glow behind the icon */
+.sticker::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 25% 20%, var(--s-a), transparent 60%),
+    radial-gradient(circle at 85% 90%, var(--s-b), transparent 65%);
+  opacity: 0.75;
+}
+
+.dark .sticker::before {
+  opacity: 0.45;
+}

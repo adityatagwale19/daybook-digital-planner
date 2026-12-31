@@ -313,8 +313,10 @@
   display: grid;
   gap: 4px;
   padding: var(--space-4);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-card);
 }
 

@@ -4,8 +4,6 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { formatTime } from '@/lib/date';
 import { dayLog, useWellbeing, type SceneMode } from '@/features/wellbeing/wellbeingStore';
 import { NextCountdown } from '@/features/moments/NextCountdown';
-import { Sticker } from '@/components/Sticker';
-import { Scene } from './Scene';
 import { thoughtFor } from './thoughts';
 import { phaseOf, yearProgress, type Phase } from './scene';
 
@@ -28,7 +26,7 @@ interface Props {
   upNext?: { title: string; time: string };
 }
 
-/** The top of Today: a living scene, the greeting, today's intention, the day ring and the year so far. */
+/** The top of Today: the greeting, today's intention, the day ring on frosted glass and the year so far. */
 export function TodayHero({
   greeting,
   day,
@@ -47,70 +45,68 @@ export function TodayHero({
 
   return (
     <section className={`hero hero-${phase}`}>
-      <div className="hero-scene">
-        <Scene phase={phase} buds={habitsPlanned} blooms={habitsDone} />
-        <div className="hero-content">
-          <div className="hero-top">
-            <div>
-              <h1>{greeting}</h1>
-              <p className="hero-date">
-                {now.toLocaleDateString('en-IN', {
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long',
-                })}
-              </p>
-            </div>
-            <div className="hero-modes" role="group" aria-label="Scene">
-              {MODES.map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-label={label}
-                  title={label}
-                  aria-pressed={sceneMode === id}
-                  onClick={() => setPrefs({ sceneMode: id })}
-                >
-                  <Icon size={14} aria-hidden />
-                </button>
-              ))}
-            </div>
-          </div>
-          <input
-            className="hero-intention"
-            value={intention}
-            maxLength={80}
-            placeholder="Today I want to…"
-            aria-label="Today's intention"
-            onChange={(e) => updateDay(day, { intention: e.target.value })}
-          />
+      <div className="hero-top">
+        <div>
+          <p className="hero-date">
+            {now.toLocaleDateString('en-IN', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+            })}
+          </p>
+          <h1>{greeting}</h1>
+        </div>
+        <div className="hero-modes frost" role="group" aria-label="Time of day look">
+          {MODES.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-label={label}
+              title={label}
+              aria-pressed={sceneMode === id}
+              onClick={() => setPrefs({ sceneMode: id })}
+            >
+              <Icon size={14} aria-hidden />
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="hero-glass">
+      <input
+        className="hero-intention frost"
+        value={intention}
+        maxLength={80}
+        placeholder="Today I want to…"
+        aria-label="Today's intention"
+        onChange={(e) => updateDay(day, { intention: e.target.value })}
+      />
+
+      <div className="hero-glass frost">
+        <span className="hero-orb" aria-hidden />
         <div className="hero-glass-main">
-          <ProgressRing value={total ? done / total : 0} label="Today done">
+          <ProgressRing value={total ? done / total : 0} size={112} stroke={12} label="Today done">
             <span className="today-count">
-              <b>{total ? Math.round((done / total) * 100) : 0}</b>%
+              <b>{total ? Math.round((done / total) * 100) : 0}%</b>
+              <small>of today</small>
             </span>
           </ProgressRing>
           <div className="hero-glass-text">
             <p className="today-cheer">{cheer}</p>
             {habitsPlanned > 0 && (
               <p className="hero-small">
-                🌸 {habitsDone} of {habitsPlanned} habits in bloom
+                {habitsDone} of {habitsPlanned} habits done
               </p>
             )}
             <NextCountdown />
             {upNext && (
-              <p className="hero-small">
-                <Clock size={13} aria-hidden /> Up next: {upNext.title} at {formatTime(upNext.time)}
+              <p className="hero-next">
+                <Clock size={13} aria-hidden /> Next: {upNext.title} at {formatTime(upNext.time)}
               </p>
             )}
           </div>
         </div>
         <p className="hero-thought">
-          <Sticker name="sparkle" size={26} />
+          <Sparkles size={16} aria-hidden />
           {thoughtFor(now)}
         </p>
         <div className="hero-year" title={`${yt - yd} days left in ${now.getFullYear()}`}>

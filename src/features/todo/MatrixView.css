@@ -6,8 +6,10 @@
 .matrix-box {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--r-card);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-top: 4px solid var(--line);
 }
 

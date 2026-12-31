@@ -69,8 +69,10 @@
   gap: 8px;
   padding: 8px;
   border-radius: var(--r-card);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
 }
 
 .chat-input input {

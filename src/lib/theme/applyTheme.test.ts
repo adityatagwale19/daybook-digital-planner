@@ -22,7 +22,7 @@ describe('themeVariables', () => {
 
   it('always uses the Night surface in dark mode', () => {
     const vars = themeVariables({ mode: 'dark', theme: 'paper', accent: 'teal' }, true);
-    expect(vars['--bg']).toBe('#15132B');
+    expect(vars['--bg']).toBe('#0E1024');
     expect(vars['--acc']).toBe('#4CC1CB');
   });
 });

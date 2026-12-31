@@ -1,5 +1,4 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/baloo-2';
+@import '@fontsource-variable/plus-jakarta-sans';
 @import './tokens.css';
 
 *,
@@ -27,11 +26,36 @@ body {
     color var(--dur);
 }
 
+/* The aurora: four soft colour clouds that sit behind every page and stay still while it scrolls. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -10vmax;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--aura-opacity);
+  background:
+    radial-gradient(44vmax 44vmax at 6% 4%, var(--aura-1), transparent 70%),
+    radial-gradient(40vmax 40vmax at 98% 16%, var(--aura-2), transparent 70%),
+    radial-gradient(40vmax 40vmax at 4% 80%, var(--aura-3), transparent 70%),
+    radial-gradient(38vmax 38vmax at 96% 96%, var(--aura-4), transparent 70%);
+  filter: blur(20px);
+}
+
+/* Frosted glass (class "frost"), for any panel that floats over the aurora */
+.frost {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
 h1,
 h2,
 h3 {
   font-family: var(--f-head);
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0;
 }
@@ -76,7 +100,7 @@ button {
 }
 
 /* ---------- Shared controls ---------- */
-/* Buttons are tactile: a raised edge underneath that sinks when pressed. */
+/* Buttons are solid ink-on-accent pills with a soft glow; they settle slightly when pressed. */
 .btn {
   text-decoration: none;
   display: inline-flex;
@@ -87,33 +111,29 @@ button {
   border-radius: var(--r-ctl);
   background: var(--acc);
   color: #fff;
-  font-weight: 650;
-  box-shadow: 0 3px 0 var(--acc-edge);
-  transform: translateY(0);
+  font-weight: 700;
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--acc) 80%, transparent);
   transition:
-    transform 0.08s,
-    box-shadow 0.08s,
+    transform 0.12s,
+    box-shadow var(--dur),
     filter var(--dur);
 }
 
 .btn:hover:not(:disabled) {
-  filter: brightness(1.05);
+  filter: brightness(1.07);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--acc-edge);
+  transform: scale(0.97);
 }
 
 .btn.ghost {
-  background: var(--card);
+  background: var(--glass-strong);
   color: var(--ink);
-  border: 1.5px solid var(--line);
-  box-shadow: 0 3px 0 var(--line);
-}
-
-.btn.ghost:active:not(:disabled) {
-  box-shadow: 0 0 0 var(--line);
+  border: 1px solid var(--glass-line);
+  box-shadow: none;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
 }
 
 .btn.danger {
@@ -136,7 +156,7 @@ select,
 textarea {
   width: 100%;
   padding: 11px 14px;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--r-ctl);
   background: var(--card);
   transition:
@@ -192,7 +212,7 @@ input[type='range'] {
 
 .segmented {
   display: inline-flex;
-  background: var(--sunk);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
   border-radius: var(--r-ctl);
   padding: 3px;
 }
@@ -216,7 +236,7 @@ input[type='range'] {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--sunk);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
   color: var(--muted);
   font-size: 0.82rem;
   white-space: nowrap;
@@ -298,7 +318,7 @@ input[type='range'] {
   height: 8px;
   margin-top: var(--space-3);
   border-radius: 999px;
-  background: var(--sunk);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
   overflow: hidden;
 }
 
@@ -317,8 +337,8 @@ input[type='range'] {
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--muted);
+  border-radius: 7px;
+  border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent);
   color: #fff;
   transition:
     background var(--dur),
@@ -352,8 +372,8 @@ input[type='range'] {
 }
 
 .task-check[aria-checked='true'] {
-  background: var(--good);
-  border-color: var(--good);
+  background: var(--acc-2);
+  border-color: var(--acc-2);
 }
 
 .mood {
@@ -362,7 +382,7 @@ input[type='range'] {
   gap: 2px;
   padding: 8px 0;
   border-radius: var(--r-ctl);
-  background: var(--sunk);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
   color: var(--muted);
   font-size: 0.8rem;
 }
@@ -440,8 +460,10 @@ input[type='range'] {
 
 .goal {
   padding: var(--space-4);
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
   border-top: 4px solid var(--area);
   border-radius: var(--r-card);
   box-shadow: var(--shadow);
@@ -546,8 +568,9 @@ input[type='range'] {
 .today-cheer {
   margin: 0;
   font-family: var(--f-head);
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .today-next {

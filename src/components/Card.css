@@ -1,15 +1,18 @@
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-card);
   box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   padding: var(--space-4) calc(var(--space-4) + 2px);
   margin-bottom: var(--space-4);
 }
 
 .card-title {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--ink);
   margin-bottom: var(--space-3);
 }
