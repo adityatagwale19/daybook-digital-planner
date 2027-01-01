@@ -1,0 +1,53 @@
+.renew-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 90px minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .renew-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .renew-form input:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.renew-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.renew-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 0 10px 10px;
+  border-bottom: 1px dashed var(--line);
+  border-left: 3px solid transparent;
+}
+
+.renew-list li > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.renew-list small {
+  color: var(--muted);
+}
+
+.renew-list li.is-soon {
+  border-left-color: var(--hl);
+}
+
+.renew-list li.is-late {
+  border-left-color: var(--bad);
+}
+
+.renew-list li.is-late small {
+  color: var(--bad);
+}

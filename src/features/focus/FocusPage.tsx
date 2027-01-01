@@ -7,6 +7,7 @@ import { useTasksStore } from '@/features/tasks/tasksStore';
 import { addDays, parseYmd, today } from '@/lib/date';
 import { playChime } from './chime';
 import { minutesOn, remainingMs, useFocusStore } from './focusStore';
+import { playSound, setVolume, SOUNDS, type SoundId } from './sounds';
 import { TechniquesCard } from './techniques/TechniquesCard';
 import './FocusPage.css';
 
@@ -159,6 +160,8 @@ export function FocusPage() {
           />
           Chime when time is up
         </label>
+
+        <FocusSounds />
       </Card>
 
       <Card title="This week">
@@ -196,5 +199,46 @@ export function FocusPage() {
         </Card>
       )}
     </>
+  );
+}
+
+/** Rain, waterfall or white noise while you work. Stops when you leave the page. */
+function FocusSounds() {
+  const [sound, setSound] = useState<SoundId>('off');
+  const [volume, setVol] = useState(0.5);
+  useEffect(() => () => playSound('off', 0), []);
+  return (
+    <div className="field">
+      Background sound
+      <div className="segmented" role="group" aria-label="Background sound">
+        {SOUNDS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-pressed={sound === s.id}
+            onClick={() => {
+              setSound(s.id);
+              playSound(s.id, volume);
+            }}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      {sound !== 'off' && (
+        <input
+          type="range"
+          min={0.05}
+          max={1}
+          step={0.05}
+          value={volume}
+          aria-label="Volume"
+          onChange={(e) => {
+            setVol(Number(e.target.value));
+            setVolume(Number(e.target.value));
+          }}
+        />
+      )}
+    </div>
   );
 }

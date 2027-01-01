@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { today } from '@/lib/date';
 import { CalculatorsTab } from './CalculatorsTab';
 import { MoneyOverview } from './MoneyOverview';
+import { RenewalsTab } from './renewals/RenewalsTab';
 import { SavingsTab } from './savings/SavingsTab';
 import { NetWorthTab } from './NetWorthTab';
 import { SalaryTab } from './SalaryTab';
@@ -18,6 +19,7 @@ import './MoneyPage.css';
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'savings', label: 'Savings challenge' },
+  { id: 'renewals', label: 'Renewals' },
   { id: 'networth', label: 'Net worth' },
   { id: 'salary', label: 'Salary split' },
   { id: 'calc', label: 'Calculators' },
@@ -109,6 +111,7 @@ export function MoneyPage() {
         />
       )}
       {tab === 'savings' && <SavingsTab />}
+      {tab === 'renewals' && <RenewalsTab />}
       {tab === 'networth' && <NetWorthTab />}
       {tab === 'salary' && <SalaryTab />}
       {tab === 'calc' && <CalculatorsTab />}
