@@ -15,6 +15,7 @@ import {
   House,
   Image,
   Lightbulb,
+  GalleryHorizontal,
   Orbit,
   Flower2,
   ScrollText,
@@ -202,6 +203,16 @@ export const NAV_ITEMS: NavItem[] = [
     blurb: 'Content ideas to posted',
   },
   {
+    path: 'carousel',
+    label: 'Carousel maker',
+    icon: GalleryHorizontal,
+    group: 'life',
+    day: 11,
+    sticker: 'camera',
+    color: '#C8557A',
+    blurb: 'Turn your week or dreams into Instagram slides',
+  },
+  {
     path: 'lead',
     label: 'Lead',
     icon: Users,
@@ -365,3 +376,6 @@ export function visibleItems(hidden: string[]): NavItem[] {
     (item) => ALWAYS_SHOWN.includes(item.path) || !hidden.includes(item.path),
   );
 }
+
+/** The three phone tabs people start with. "More" always sits last. */
+export const DEFAULT_TABS = ['today', 'todo', 'calendar'];

@@ -1,3 +1,4 @@
+import { offerUndo } from '@/features/undo/undoStore';
 import { useState, type FormEvent } from 'react';
 import { Sheet } from '@/components/Sheet';
 import { useTasksStore } from '@/features/tasks/tasksStore';
@@ -69,7 +70,13 @@ function TaskForm({
   };
 
   const remove = () => {
-    if (task) removeTask(task.id);
+    if (task) {
+      const copy = task;
+      removeTask(task.id);
+      offerUndo(`Deleted “${copy.title}”`, () =>
+        useTasksStore.setState((s) => ({ tasks: [...s.tasks, copy] })),
+      );
+    }
     onDone();
   };
 

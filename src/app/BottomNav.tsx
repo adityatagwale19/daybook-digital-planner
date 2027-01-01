@@ -1,21 +1,31 @@
 import { NavLink } from 'react-router';
-import { CalendarDays, CheckSquare, House, LayoutGrid, Plus } from 'lucide-react';
+import { LayoutGrid, Plus, type LucideIcon } from 'lucide-react';
+import { useAppStore } from '@/store';
+import { DEFAULT_TABS, navItem } from './navigation';
 
-const TABS = [
-  { path: 'today', label: 'Today', icon: House },
-  { path: 'todo', label: 'To-do', icon: CheckSquare },
-  { path: 'calendar', label: 'Calendar', icon: CalendarDays },
-  { path: 'more', label: 'More', icon: LayoutGrid },
-];
+interface Tab {
+  path: string;
+  label: string;
+  icon: LucideIcon;
+}
 
 interface Props {
   onCreate: () => void;
 }
 
 export function BottomNav({ onCreate }: Props) {
-  const [left, right] = [TABS.slice(0, 2), TABS.slice(2)];
+  const chosen = useAppStore((s) => s.settings.tabs) ?? DEFAULT_TABS;
+  const tabs: Tab[] = [
+    ...chosen
+      .map(navItem)
+      .filter((i) => i !== undefined)
+      .slice(0, 3)
+      .map((i) => ({ path: i.path, label: i.label.split(' ')[0], icon: i.icon })),
+    { path: 'more', label: 'More', icon: LayoutGrid },
+  ];
+  const [left, right] = [tabs.slice(0, 2), tabs.slice(2)];
 
-  const tab = ({ path, label, icon: Icon }: (typeof TABS)[number]) => (
+  const tab = ({ path, label, icon: Icon }: Tab) => (
     <NavLink key={path} to={`/${path}`} className="tab">
       <Icon size={20} aria-hidden />
       <span>{label}</span>

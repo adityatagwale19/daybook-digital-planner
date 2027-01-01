@@ -1,0 +1,62 @@
+.search-hits {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-hits button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 10px 4px;
+  border-bottom: 1px dashed var(--line);
+  text-align: left;
+}
+
+.search-hits button:hover {
+  background: color-mix(in srgb, var(--hl) 30%, transparent);
+}
+
+.search-hits .chip {
+  flex: none;
+  min-width: 56px;
+  justify-content: center;
+}
+
+.search-text {
+  display: grid;
+  min-width: 0;
+}
+
+.search-text small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.shortcuts dt {
+  font-weight: 700;
+}
+
+.shortcuts kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--ink);
+  font-family: var(--f-body);
+  font-size: 0.8rem;
+  text-align: center;
+}

@@ -40,6 +40,7 @@ const RulesPage = page(() => import('@/features/rules/RulesPage'), 'RulesPage');
 const ManifestPage = page(() => import('@/features/manifest/ManifestPage'), 'ManifestPage');
 const IdeasPage = page(() => import('@/features/ideas/IdeasPage'), 'IdeasPage');
 const TimelinePage = page(() => import('@/features/timeline/TimelinePage'), 'TimelinePage');
+const CarouselPage = page(() => import('@/features/carousel/CarouselPage'), 'CarouselPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -72,6 +73,7 @@ const BUILT: Record<string, React.ReactNode> = {
   manifest: <ManifestPage />,
   ideas: <IdeasPage />,
   timeline: <TimelinePage />,
+  carousel: <CarouselPage />,
   settings: <SettingsPage />,
 };
 

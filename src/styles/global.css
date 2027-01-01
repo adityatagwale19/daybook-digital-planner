@@ -963,3 +963,50 @@ textarea.lined {
   background: var(--bad);
   color: #fff;
 }
+
+/* ---------- Printing: just the page, on plain paper ---------- */
+@media print {
+  .sidebar,
+  .bottom-nav,
+  .tab-plus,
+  .undo-bar,
+  .page-header .icon-btn,
+  .skip-link {
+    display: none !important;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .shell-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .hero,
+  .cinema-page {
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Text size from Settings */
+:root[data-text='small'] {
+  font-size: 14.5px;
+}
+
+:root[data-text='large'] {
+  font-size: 18px;
+}

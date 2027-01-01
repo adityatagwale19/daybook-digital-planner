@@ -1,3 +1,4 @@
+import { offerUndo } from '@/features/undo/undoStore';
 import { useState, type FormEvent } from 'react';
 import { Check, Pin, PinOff, X } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -94,7 +95,12 @@ export function RulesPage() {
                       type="button"
                       className="icon-btn"
                       aria-label={`Remove ${r.text}`}
-                      onClick={() => removeRule(r.id)}
+                      onClick={() => {
+                        removeRule(r.id);
+                        offerUndo('Rule deleted', () =>
+                          useRules.setState((st) => ({ rules: [...st.rules, r] })),
+                        );
+                      }}
                     >
                       <X size={16} />
                     </button>

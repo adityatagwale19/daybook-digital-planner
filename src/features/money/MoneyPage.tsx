@@ -8,7 +8,8 @@ import { NetWorthTab } from './NetWorthTab';
 import { SalaryTab } from './SalaryTab';
 import { TipsTab } from './TipsTab';
 import { tipOfTheDay } from './tips';
-import { Lightbulb } from 'lucide-react';
+import { Download, Lightbulb } from 'lucide-react';
+import { downloadCsv } from './csv';
 import { useMoneyPrivacy } from './privacy';
 import { monthOf } from './selectors';
 import './MoneyPage.css';
@@ -46,15 +47,26 @@ export function MoneyPage() {
       <PageHeader
         title="Money"
         actions={
-          <button
-            type="button"
-            className="icon-btn"
-            aria-pressed={hidden}
-            aria-label={hidden ? 'Show amounts' : 'Hide amounts'}
-            onClick={toggle}
-          >
-            {hidden ? <EyeOff size={20} aria-hidden /> : <Eye size={20} aria-hidden />}
-          </button>
+          <>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Download as CSV for Excel"
+              title="Download as CSV"
+              onClick={downloadCsv}
+            >
+              <Download size={20} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-pressed={hidden}
+              aria-label={hidden ? 'Show amounts' : 'Hide amounts'}
+              onClick={toggle}
+            >
+              {hidden ? <EyeOff size={20} aria-hidden /> : <Eye size={20} aria-hidden />}
+            </button>
+          </>
         }
       />
 

@@ -1,14 +1,15 @@
 import { NavLink } from 'react-router';
 import { NAV_GROUPS, visibleItems } from './navigation';
 import { useAppStore } from '@/store';
-import { Plus } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 
 interface Props {
   onCreate: () => void;
+  onSearch: () => void;
 }
 
-export function Sidebar({ onCreate }: Props) {
+export function Sidebar({ onCreate, onSearch }: Props) {
   const items = visibleItems(useAppStore((s) => s.settings.hiddenPages));
   return (
     <nav className="sidebar" aria-label="Main">
@@ -19,6 +20,11 @@ export function Sidebar({ onCreate }: Props) {
       <button type="button" className="sidebar-new" onClick={onCreate}>
         <Plus size={18} aria-hidden />
         New
+      </button>
+      <button type="button" className="sidebar-search" onClick={onSearch}>
+        <Search size={16} aria-hidden />
+        Search
+        <kbd>/</kbd>
       </button>
       {NAV_GROUPS.filter((g) => items.some((i) => i.group === g.id)).map((group) => (
         <div key={group.id} className="sidebar-group">

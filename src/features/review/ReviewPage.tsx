@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Printer } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { PageHeader } from '@/components/PageHeader';
 import { addDays, parseYmd, today } from '@/lib/date';
@@ -63,6 +63,15 @@ export function ReviewPage() {
         subtitle={`${label(monday)} – ${label(addDays(monday, 6))}`}
         actions={
           <div className="year-switch">
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Print or save as PDF"
+              title="Print or save as PDF"
+              onClick={() => window.print()}
+            >
+              <Printer size={18} />
+            </button>
             <button
               type="button"
               className="icon-btn"

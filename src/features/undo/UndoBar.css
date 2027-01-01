@@ -1,0 +1,42 @@
+.undo-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + var(--safe-b));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(100vw - 32px);
+  padding: 10px 10px 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: #1f1b16;
+  color: #fbf7ee;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--acc-2);
+  animation: undo-in 0.25s var(--spring);
+}
+
+.undo-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--hl);
+  color: #1f1b16;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .undo-bar {
+    bottom: 28px;
+  }
+}
+
+@keyframes undo-in {
+  from {
+    transform: translate(-50%, 20px);
+    opacity: 0;
+  }
+}

@@ -1,3 +1,4 @@
+import { offerUndo } from '@/features/undo/undoStore';
 import { useState, type FormEvent } from 'react';
 import { CheckSquare, Flag, Pin, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
@@ -169,7 +170,10 @@ export function IdeasPage() {
                 type="button"
                 className="icon-btn"
                 aria-label="Delete idea"
-                onClick={() => remove(i.id)}
+                onClick={() => {
+                  remove(i.id);
+                  offerUndo('Idea deleted', () => useIdeas.getState().addMany([i]));
+                }}
               >
                 <Trash2 size={15} />
               </button>
