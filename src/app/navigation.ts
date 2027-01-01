@@ -1,5 +1,6 @@
 import {
   Bell,
+  ChartNoAxesColumn,
   Route,
   BookHeart,
   BookOpen,
@@ -354,6 +355,16 @@ export const NAV_ITEMS: NavItem[] = [
     sticker: 'sun',
     color: '#E2723B',
     blurb: 'Notifications for water, habits and anything else',
+  },
+  {
+    path: 'insights',
+    label: 'Insights',
+    icon: ChartNoAxesColumn,
+    group: 'plan',
+    day: 11,
+    sticker: 'star',
+    color: '#3D6FB4',
+    blurb: 'What goes with your good days, best focus hours, trends',
   },
   {
     path: 'clarity',
