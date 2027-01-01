@@ -13,7 +13,7 @@ import { useYearStore } from '@/features/year/yearStore';
 import { useWellbeing } from '@/features/wellbeing/wellbeingStore';
 
 /**
- * Fills Daybook with a believable two weeks of life, so a new person can see what every page
+ * Fills Daycraft with a believable two weeks of life, so a new person can see what every page
  * looks like before typing anything. Everything can be deleted like normal data.
  */
 export function addSampleData(day = today()) {

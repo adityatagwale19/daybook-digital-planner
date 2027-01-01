@@ -29,7 +29,7 @@ export function parseBackup(text: string): ParsedBackup {
   try {
     json = JSON.parse(text);
   } catch {
-    throw new BackupError('That file isn’t a Daybook backup.');
+    throw new BackupError('That file isn’t a Daycraft backup.');
   }
 
   const encrypted = encryptedV1Schema.safeParse(json);
@@ -53,7 +53,7 @@ export function parseBackup(text: string): ParsedBackup {
     };
   }
 
-  throw new BackupError('That file isn’t a Daybook backup.');
+  throw new BackupError('That file isn’t a Daycraft backup.');
 }
 
 const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));

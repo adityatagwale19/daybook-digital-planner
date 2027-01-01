@@ -28,7 +28,7 @@ export const exportJson = (list: Roadmap[], name: string) =>
     'application/json',
   );
 
-/** Reads roadmaps from a Daybook JSON export, or one roadmap from a Markdown or text outline. */
+/** Reads roadmaps from a Daycraft JSON export, or one roadmap from a Markdown or text outline. */
 export function readRoadmaps(text: string, fileName: string): Omit<Roadmap, 'id'>[] {
   const t = text.trim();
   if (t.startsWith('{') || t.startsWith('[')) {

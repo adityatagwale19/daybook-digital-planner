@@ -1,4 +1,4 @@
--- Daybook cloud sync. Run this once in the Supabase SQL editor.
+-- Daycraft cloud sync. Run this once in the Supabase SQL editor.
 -- Each account has one row holding an end-to-end encrypted copy of its planner.
 -- The server never sees the sync passphrase, so it cannot read the data.
 

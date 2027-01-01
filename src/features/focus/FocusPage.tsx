@@ -57,7 +57,7 @@ export function FocusPage() {
     if (!run) return;
     document.title = `${clock(left)} · ${run.phase === 'work' ? 'Focus' : 'Break'}`;
     return () => {
-      document.title = 'Daybook';
+      document.title = 'Daycraft';
     };
   }, [left, run]);
 

@@ -7,7 +7,7 @@ import { useAppStore } from '@/store';
 
 const NONE: string[] = [];
 
-/** Pick what you do, and Daybook shows the pages, tabs and Today cards that fit. */
+/** Pick what you do, and Daycraft shows the pages, tabs and Today cards that fit. */
 export function RolesCard() {
   const saved = useAppStore((s) => s.settings.roles) ?? NONE;
   const update = useAppStore((s) => s.updateSettings);
@@ -17,10 +17,10 @@ export function RolesCard() {
 
   return (
     <>
-      <Card title="What do you use Daybook for?">
+      <Card title="What do you use Daycraft for?">
         <p className="settings-note">
-          Pick one or more. Daybook shows the pages, bottom tabs and Today cards that fit, and hides
-          the rest. Hidden pages keep their data, and you can still turn any page on below.
+          Pick one or more. Daycraft shows the pages, bottom tabs and Today cards that fit, and
+          hides the rest. Hidden pages keep their data, and you can still turn any page on below.
         </p>
         <div className="role-grid">
           {(Object.keys(ROLES) as RoleId[]).map((id) => {

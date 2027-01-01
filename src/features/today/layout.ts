@@ -24,7 +24,7 @@ export function cardOrder(saved: string[] | undefined): TodayCardId[] {
 export type Density = 'compact' | 'normal' | 'comfy';
 
 /**
- * Roles: pick what you do and Daybook shows the pages, bottom tabs and Today cards for it.
+ * Roles: pick what you do and Daycraft shows the pages, bottom tabs and Today cards for it.
  * Pages from every chosen role are shown; the first role picks the tabs.
  */
 export const ROLES = {

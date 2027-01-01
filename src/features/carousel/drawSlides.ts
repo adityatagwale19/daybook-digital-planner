@@ -151,7 +151,7 @@ export async function drawSlide(
   ctx.fillStyle = paper ? 'rgba(31,27,22,0.55)' : 'rgba(242,245,230,0.6)';
   ctx.fillText(`${index + 1} / ${total}`, left, h - 80);
   ctx.textAlign = 'right';
-  ctx.fillText('Made with Daybook', w - 90, h - 80);
+  ctx.fillText('Made with Daycraft', w - 90, h - 80);
   ctx.textAlign = 'left';
   return canvas;
 }

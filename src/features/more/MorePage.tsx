@@ -21,7 +21,7 @@ const GROUP_NOTES: Record<string, string> = {
 };
 
 /**
- * Every page in Daybook, laid out like the contents page of a notebook: starred pages on top
+ * Every page in Daycraft, laid out like the contents page of a notebook: starred pages on top
  * as index cards, then each section with a short note, a live number and a star to pin it.
  */
 export function MorePage() {
@@ -49,7 +49,7 @@ export function MorePage() {
     <>
       <PageHeader
         title="Everything"
-        subtitle={`All ${items.length + 1} pages of your Daybook`}
+        subtitle={`All ${items.length + 1} pages of your Daycraft`}
         sticker="notebook"
       />
 

@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Daybook
+about: Suggest an idea for Daycraft
 labels: enhancement
 ---
 

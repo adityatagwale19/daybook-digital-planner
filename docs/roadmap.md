@@ -15,7 +15,7 @@ v1.0 shipped on 30 December 2026, ahead of the planned 15 working days.
 | Welcome flow, roles, choose your pages, full backup                                         | Done   |
 | My year: Year in Pixels, reset, bingo, life wheel, brain dump                               | Done   |
 | Installable PWA with offline support                                                        | Done   |
-| Ask Daybook: AI chat with your own key                                                      | Done   |
+| Ask Daycraft: AI chat with your own key                                                     | Done   |
 | Sign up, log in, password reset and end-to-end encrypted sync (Supabase)                    | Done   |
 | Chrome new-tab extension                                                                    | Done   |
 | README, screenshots and v1.0 release                                                        | Done   |
@@ -23,7 +23,7 @@ v1.0 shipped on 30 December 2026, ahead of the planned 15 working days.
 ## Next
 
 - Automatic background sync and delete-account button
-- Daily brief and "schedule my day" actions in Ask Daybook
+- Daily brief and "schedule my day" actions in Ask Daycraft
 - Amount-based habits (for example 5 of 8 glasses) and diary stickers
 - Meal planner and a cycle tracker
 - Accessibility review and end-to-end tests with Playwright in CI

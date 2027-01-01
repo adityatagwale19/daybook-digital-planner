@@ -40,7 +40,7 @@ export function CarouselPage() {
       setFiles(
         blobs
           .filter((b) => b !== null)
-          .map((b, i) => new File([b], `daybook-slide-${i + 1}.png`, { type: 'image/png' })),
+          .map((b, i) => new File([b], `daycraft-slide-${i + 1}.png`, { type: 'image/png' })),
       );
     })();
     return () => {
@@ -51,7 +51,7 @@ export function CarouselPage() {
   const share = async () => {
     if (navigator.canShare?.({ files })) {
       try {
-        await navigator.share({ files, title: 'My Daybook' });
+        await navigator.share({ files, title: 'My Daycraft' });
         return;
       } catch {
         // cancelled: fall through to download
@@ -206,7 +206,7 @@ function useSlides(source: Source, quote: string): Slide[] {
           title: 'of focused time',
           lines: [],
         },
-        { kicker: 'Next week', title: 'Small steps, every day.', lines: ['Planned in Daybook'] },
+        { kicker: 'Next week', title: 'Small steps, every day.', lines: ['Planned in Daycraft'] },
       ];
     } else if (source === 'Quote') {
       const parts = (quote.trim() || affirmationFor(affirmations, day) || 'Keep going.').split(

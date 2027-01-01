@@ -1,4 +1,4 @@
-/** A short thought for each day. Written for Daybook; one is picked by the day of the year. */
+/** A short thought for each day. Written for Daycraft; one is picked by the day of the year. */
 export const THOUGHTS = [
   'Small steps still move you forward.',
   'You don’t have to do it all. Just the next thing.',

@@ -1,4 +1,4 @@
-# Contributing to Daybook
+# Contributing to Daycraft
 
 Thanks for taking the time to help.
 

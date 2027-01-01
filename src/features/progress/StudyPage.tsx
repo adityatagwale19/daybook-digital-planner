@@ -38,7 +38,7 @@ export function StudyPage() {
         dueLabel="Exam"
         placeholder="Physics, CA Inter Law, UPSC Polity…"
         partsPlaceholder={'Kinematics\nLaws of motion\nWork and energy'}
-        empty="Add a subject, paste its syllabus one topic per line, and set the exam date. Daybook tells you how many topics to cover each day."
+        empty="Add a subject, paste its syllabus one topic per line, and set the exam date. Daycraft tells you how many topics to cover each day."
         tabs={tabs}
       />
     );

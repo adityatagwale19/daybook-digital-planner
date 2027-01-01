@@ -80,7 +80,7 @@ export function RemindersPage() {
         <FileActions
           exports={[
             {
-              label: 'Add to phone calendar (.ics), rings even when Daybook is closed',
+              label: 'Add to phone calendar (.ics), rings even when Daycraft is closed',
               run: exportReminders,
             },
           ]}
@@ -94,7 +94,7 @@ export function RemindersPage() {
             <p>
               {perm === 'denied' && canNotify
                 ? 'Notifications are blocked for this site. Allow them in your browser settings to get reminders outside the app.'
-                : 'Allow notifications so reminders reach you even when Daybook is in the background.'}
+                : 'Allow notifications so reminders reach you even when Daycraft is in the background.'}
             </p>
             {canNotify && perm === 'default' && (
               <button
@@ -242,7 +242,7 @@ export function RemindersPage() {
             })}
           </ul>
           <p className="settings-note">
-            Reminders arrive while Daybook is open in a tab or installed on your phone. Closing it
+            Reminders arrive while Daycraft is open in a tab or installed on your phone. Closing it
             fully stops them until you open it again.
           </p>
         </Card>

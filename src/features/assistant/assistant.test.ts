@@ -7,7 +7,7 @@ import { loadApiKey, saveApiKey } from './secretStore';
 
 const msg = [{ role: 'user' as const, text: 'Hi' }];
 
-describe('Ask Daybook', () => {
+describe('Ask Daycraft', () => {
   it('builds a request for each provider', () => {
     const a = buildRequest({
       provider: 'anthropic',

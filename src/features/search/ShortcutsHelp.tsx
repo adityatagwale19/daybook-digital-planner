@@ -17,7 +17,7 @@ export function ShortcutsHelp({ open, onClose }: { open: boolean; onClose: () =>
         <dt>
           <kbd>L</kbd>
         </dt>
-        <dd>Lock Daybook (when you have a PIN)</dd>
+        <dd>Lock Daycraft (when you have a PIN)</dd>
         <dt>
           <kbd>?</kbd>
         </dt>

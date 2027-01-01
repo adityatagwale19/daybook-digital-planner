@@ -1,9 +1,11 @@
-# Daybook
+# Daycraft
 
 [![CI](https://github.com/adityatagwale19/daybook-digital-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/adityatagwale19/daybook-digital-planner/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**An all-in-one life planner and journal that lives on your device.**
+**Craft the life you envision.** Plan intentionally. Grow consistently. Live fully. One day at a time.
+
+An all-in-one life planner and journal that lives on your device.
 Tasks, calendar, habits, money, diary, goals and an AI helper in one place. It works offline, needs no account, and if you do sign in, your data is encrypted before it leaves your phone.
 
 **Live app:** https://adityatagwale19.github.io/daybook-digital-planner/
@@ -15,9 +17,9 @@ Tasks, calendar, habits, money, diary, goals and an AI helper in one place. It w
   <img src="docs/screenshots/break-free.png" width="200" alt="Break free page">
 </p>
 
-## Why Daybook
+## Why Daycraft
 
-Most people juggle a to-do app, a habit tracker, a budget sheet, a notes app and a journal. Daybook puts the whole day in one place: the morning plan, the spending, the workout and the evening diary.
+Most people juggle a to-do app, a habit tracker, a budget sheet, a notes app and a journal. Daycraft puts the whole day in one place: the morning plan, the spending, the workout and the evening diary.
 
 - **Private by default.** Data stays in the browser on your device. No ads, no trackers, no account needed.
 - **Works offline.** Install it on your phone or laptop and it opens without a connection.
@@ -39,7 +41,7 @@ Most people juggle a to-do app, a habit tracker, a budget sheet, a notes app and
 | Dream          | Goals with steps, vision board, Who I'm becoming (identity, values, affirmations, "Currently")                     |
 | My year        | Year in Pixels, new-year reset with a word of the year, year bingo, life wheel, brain dump                         |
 | Break free     | A private space to quit a habit: streaks, urge SOS with breathing, quit plan, learn section, Indian helplines      |
-| Ask Daybook    | AI chat with your own key (Claude, OpenAI or Gemini) about your day, week, habits, goals and spending              |
+| Ask Daycraft   | AI chat with your own key (Claude, OpenAI or Gemini) about your day, week, habits, goals and spending              |
 | Everywhere     | Installable app (PWA), Chrome new-tab extension, light and dark themes, 9 accent colours, choose your pages        |
 
 ## Privacy and security
@@ -48,7 +50,7 @@ Most people juggle a to-do app, a habit tracker, a budget sheet, a notes app and
 - **Private pages.** Break free asks for the PIN again and is never sent to AI.
 - **AI key.** Encrypted with a non-exportable browser key and never put in backups.
 - **Cloud sync.** End-to-end encrypted (PBKDF2 → AES-256-GCM) with a passphrase that never leaves the device. Row level security on the server.
-- **Backups.** One file with everything, which you can restore on any device. Older Daybook backups, including encrypted ones, can be restored too.
+- **Backups.** One file with everything, which you can restore on any device. Older Daycraft backups, including encrypted ones, can be restored too.
 
 More in [SECURITY.md](SECURITY.md) and [docs/supabase-setup.md](docs/supabase-setup.md).
 
@@ -83,7 +85,7 @@ Open http://localhost:5173.
 
 **Chrome extension:** run `npm run build:extension`, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick the `dist-extension` folder.
 
-**Accounts (optional):** follow [docs/supabase-setup.md](docs/supabase-setup.md). Without it, Daybook works fully on the device.
+**Accounts (optional):** follow [docs/supabase-setup.md](docs/supabase-setup.md). Without it, Daycraft works fully on the device.
 
 ## Project structure
 

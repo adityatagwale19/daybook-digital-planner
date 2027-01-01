@@ -18,7 +18,7 @@ const STARTERS = [
   'Break my biggest goal into small steps',
 ];
 
-/** Ask Daybook: chat with your own AI key about your plans. Diary and Break free are never sent. */
+/** Ask Daycraft: chat with your own AI key about your plans. Diary and Break free are never sent. */
 export function AssistantPage() {
   const ready = useStoreReady(useAssistantStore);
   const hasKey = useAssistantStore((s) => s.hasKey);
@@ -28,7 +28,7 @@ export function AssistantPage() {
 
   return (
     <>
-      <PageHeader title="Ask Daybook" subtitle="Your planner, with an AI helper you control" />
+      <PageHeader title="Ask Daycraft" subtitle="Your planner, with an AI helper you control" />
       <div className="segmented assist-tabs" role="tablist" aria-label="Assistant">
         <button
           type="button"
@@ -86,8 +86,8 @@ function Setup({ onDone }: { onDone: () => void }) {
     <form onSubmit={(e) => void save(e)}>
       <Card title="Connect an AI">
         <p className="settings-note">
-          Use your own API key. Daybook talks straight to the AI company from this device; there is
-          no Daybook server in between. You pay the AI company for what you use.
+          Use your own API key. Daycraft talks straight to the AI company from this device; there is
+          no Daycraft server in between. You pay the AI company for what you use.
         </p>
         <div className="segmented" role="group" aria-label="AI provider">
           {(Object.keys(PROVIDERS) as ProviderId[]).map((id) => (
@@ -139,7 +139,7 @@ function Setup({ onDone }: { onDone: () => void }) {
         </p>
       </Card>
 
-      <Card title="What Ask Daybook can see">
+      <Card title="What Ask Daycraft can see">
         <div className="check-list">
           {SHAREABLE.map(({ id, label }) => (
             <label key={id} className="check-list-row share-row">

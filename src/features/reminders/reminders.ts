@@ -2,7 +2,7 @@ import { createCollection } from '@/lib/storage/createCollection';
 
 /*
  * Reminders: a message at a time of day, on chosen days, once on a date, or every few
- * hours between two times (drink water, stretch). Checked each minute while Daybook is open.
+ * hours between two times (drink water, stretch). Checked each minute while Daycraft is open.
  */
 
 export type RepeatKind = 'daily' | 'weekdays' | 'days' | 'once' | 'interval';

@@ -83,13 +83,13 @@ export function SecurityCard() {
 
   const removePin = () => {
     updateSecurity({ pin: null });
-    setMessage('PIN removed. Daybook opens without a PIN now.');
+    setMessage('PIN removed. Daycraft opens without a PIN now.');
   };
 
   return (
     <Card title="Security">
       <p className="settings-note">
-        Your PIN is never saved. Daybook keeps only a salted PBKDF2 hash of it.
+        Your PIN is never saved. Daycraft keeps only a salted PBKDF2 hash of it.
       </p>
 
       {editing ? (

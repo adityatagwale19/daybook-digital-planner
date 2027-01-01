@@ -1,5 +1,5 @@
 /*
- * Daybook offline support. Kept small on purpose:
+ * Daycraft offline support. Kept small on purpose:
  * - Opening the app tries the network first, and uses the saved copy when offline.
  * - Built files (their names change on every release) are saved the first time they load.
  * Only this site's own files are cached. Nothing from other sites, and no user data.

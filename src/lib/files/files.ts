@@ -1,5 +1,5 @@
 /*
- * Small helpers for moving data in and out of Daybook as files people can open elsewhere:
+ * Small helpers for moving data in and out of Daycraft as files people can open elsewhere:
  * CSV for Excel or Google Sheets, .ics for phone calendars, Markdown or text for notes.
  */
 
@@ -140,12 +140,12 @@ function nextDay(date: string) {
 }
 
 /** A calendar file phones and Google Calendar can import. Times are local (floating). */
-export function buildIcs(events: IcsEvent[], name = 'Daybook') {
+export function buildIcs(events: IcsEvent[], name = 'Daycraft') {
   const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Daybook//Planner//EN',
+    'PRODID:-//Daycraft//Planner//EN',
     `X-WR-CALNAME:${esc(name)}`,
   ];
   for (const e of events) {

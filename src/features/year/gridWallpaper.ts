@@ -186,7 +186,7 @@ export async function drawWallpaper(grid: PlanGrid, shape: WallpaperShape, dark:
   ctx.strokeRect(pad, top, size, size);
 
   if (shape === 'phone') {
-    drawText(ctx, 'Made with Daybook', W / 2, H - 130, W, 26, 600, muted);
+    drawText(ctx, 'Made with Daycraft', W / 2, H - 130, W, 26, 600, muted);
   }
   return canvas;
 }
@@ -196,7 +196,7 @@ export async function shareWallpaper(grid: PlanGrid, shape: WallpaperShape, dark
   const canvas = await drawWallpaper(grid, shape, dark);
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
   if (!blob) return;
-  const name = `daybook-plan-${shape}.png`;
+  const name = `daycraft-plan-${shape}.png`;
   const file = new File([blob], name, { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try {

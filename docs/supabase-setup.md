@@ -1,6 +1,6 @@
 # Turning on accounts and cloud sync
 
-Daybook works fully offline without an account. Accounts add an **end-to-end encrypted** cloud copy so you can move between devices. The server only stores encrypted text; the sync passphrase never leaves the device.
+Daycraft works fully offline without an account. Accounts add an **end-to-end encrypted** cloud copy so you can move between devices. The server only stores encrypted text; the sync passphrase never leaves the device.
 
 ## 1. Create the project
 

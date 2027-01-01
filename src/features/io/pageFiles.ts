@@ -80,8 +80,8 @@ export function exportCalendar() {
   const events = useEventsStore.getState().events.map(eventToIcs);
   const bdays = useBirthdays.getState().items.map(birthdayToIcs);
   return saveText(
-    `daybook-calendar-${stamp()}.ics`,
-    buildIcs([...events, ...bdays], 'Daybook'),
+    `daycraft-calendar-${stamp()}.ics`,
+    buildIcs([...events, ...bdays], 'Daycraft'),
     'text/calendar',
   );
 }
@@ -202,13 +202,13 @@ export function reminderToIcs(r: Reminder): IcsEvent[] {
 
 export const exportReminders = () =>
   saveText(
-    `daybook-reminders-${stamp()}.ics`,
+    `daycraft-reminders-${stamp()}.ics`,
     buildIcs(
       useReminders
         .getState()
         .items.filter((r) => r.on)
         .flatMap(reminderToIcs),
-      'Daybook reminders',
+      'Daycraft reminders',
     ),
     'text/calendar',
   );
@@ -235,7 +235,7 @@ export function exportTimetable() {
     alarm: 10,
   }));
   return saveText(
-    `daybook-timetable-${stamp()}.ics`,
+    `daycraft-timetable-${stamp()}.ics`,
     buildIcs(events, 'Timetable'),
     'text/calendar',
   );
@@ -290,7 +290,7 @@ export function habitsCsv(days = 90) {
 }
 
 export const exportHabits = () =>
-  saveText(`daybook-habits-${stamp()}.csv`, habitsCsv(), 'text/csv');
+  saveText(`daycraft-habits-${stamp()}.csv`, habitsCsv(), 'text/csv');
 
 /* ---------- Tasks ---------- */
 
@@ -306,7 +306,7 @@ export function exportTasks() {
     t.notes,
   ]);
   return saveText(
-    `daybook-tasks-${stamp()}.csv`,
+    `daycraft-tasks-${stamp()}.csv`,
     toCsv([['Title', 'Due', 'Time', 'Tag', 'Priority', 'Done', 'Notes'], ...rows]),
     'text/csv',
   );
@@ -367,11 +367,11 @@ export function diaryMarkdown() {
 }
 
 export const exportDiary = () =>
-  saveText(`daybook-diary-${stamp()}.md`, diaryMarkdown(), 'text/markdown');
+  saveText(`daycraft-diary-${stamp()}.md`, diaryMarkdown(), 'text/markdown');
 
 export const exportNotes = () =>
   saveText(
-    `daybook-notes-${stamp()}.md`,
+    `daycraft-notes-${stamp()}.md`,
     useNotesStore
       .getState()
       .notes.map((n) => `# ${n.title || 'Untitled'}\n\n${n.body.trim()}`)
@@ -401,7 +401,7 @@ export function importNotes(text: string, fileName: string) {
 
 export const exportGoals = () =>
   saveText(
-    `daybook-goals-${stamp()}.md`,
+    `daycraft-goals-${stamp()}.md`,
     '# My goals\n\n' +
       useGoalsStore
         .getState()
@@ -427,7 +427,7 @@ export function readItems(text: string) {
     text.includes(',') && !/^\s*[-*•[]/m.test(text)
       ? parseCsv(text).map((r) => r[0] ?? '')
       : text.split('\n');
-  // Daybook's own export starts with the list's name and a blank line
+  // Daycraft's own export starts with the list's name and a blank line
   const bullet = /^\s*([-*•]|\d+[.)]|\[)/;
   if (
     lines.length > 2 &&
@@ -466,7 +466,7 @@ export function importListFile(text: string, fileName: string) {
 
 export const exportBooks = () =>
   saveText(
-    `daybook-books-${stamp()}.csv`,
+    `daycraft-books-${stamp()}.csv`,
     toCsv([
       ['Title', 'Author', 'Status', 'Pages', 'Rating', 'Finished', 'Note'],
       ...useBooks
@@ -484,7 +484,7 @@ export const exportBooks = () =>
     'text/csv',
   );
 
-/** Books from a CSV: Daybook's own export, or a Goodreads library export. */
+/** Books from a CSV: Daycraft's own export, or a Goodreads library export. */
 export function importBooks(text: string) {
   const rows = parseCsv(text);
   const h = header(rows[0] ?? []);
@@ -527,7 +527,7 @@ export function importBooks(text: string) {
 
 /* ---------- Money ---------- */
 
-/** Transactions from Daybook's CSV or a simple bank statement (date, description, amount or debit/credit). */
+/** Transactions from Daycraft's CSV or a simple bank statement (date, description, amount or debit/credit). */
 export function importTransactions(text: string) {
   const rows = parseCsv(text);
   const h = header(rows[0] ?? []);

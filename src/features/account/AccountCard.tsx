@@ -19,7 +19,7 @@ export function AccountCard() {
     return (
       <Card title="Account and sync">
         <p className="settings-note">
-          Daybook works fully without an account. Sign-in and cloud sync turn on when this copy of
+          Daycraft works fully without an account. Sign-in and cloud sync turn on when this copy of
           the app is connected to a sync server.
         </p>
       </Card>
@@ -79,7 +79,7 @@ function SignIn() {
   return (
     <form onSubmit={(e) => void submit(e)}>
       <p className="settings-note">
-        Sign in to back up to the cloud and use Daybook on more than one device. Optional.
+        Sign in to back up to the cloud and use Daycraft on more than one device. Optional.
       </p>
       <div className="segmented" role="group" aria-label="Account">
         {(

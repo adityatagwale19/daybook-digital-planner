@@ -46,7 +46,7 @@ export function Welcome() {
   const next = () => setStep((s) => s + 1);
 
   return (
-    <div className="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Daybook">
+    <div className="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Daycraft">
       {step > 0 && (
         <div className="welcome-dots" aria-label={`Step ${step} of ${STEPS - 1}`}>
           {Array.from({ length: STEPS - 1 }, (_, i) => (
@@ -82,8 +82,8 @@ export function Welcome() {
               {HELLOS[hello]}
             </span>
           </div>
-          <h1>Plan the day. Live it. Remember it.</h1>
-          <p>Tasks, habits, money, diary and goals in one private place.</p>
+          <h1>Craft the life you envision.</h1>
+          <p>Plan intentionally. Grow consistently. Live fully. One day at a time.</p>
           <button type="button" className="btn welcome-cta" onClick={next}>
             Begin my day <ArrowRight size={18} aria-hidden />
           </button>
@@ -120,7 +120,7 @@ export function Welcome() {
       {step === 2 && (
         <div className="welcome-step">
           <h2>What fills your days?</h2>
-          <p>Pick any. Daybook shows the pages you need. You can change this later in Settings.</p>
+          <p>Pick any. Daycraft shows the pages you need. You can change this later in Settings.</p>
           <div className="role-grid">
             {ROLES.map((r) => (
               <button

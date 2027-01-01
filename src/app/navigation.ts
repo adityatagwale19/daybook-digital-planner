@@ -278,7 +278,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     path: 'assistant',
-    label: 'Ask Daybook',
+    label: 'Ask Daycraft',
     icon: Bot,
     group: 'assist',
     day: 10,

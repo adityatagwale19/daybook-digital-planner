@@ -31,7 +31,7 @@ export function downloadCsv() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `daybook-money-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `daycraft-money-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }

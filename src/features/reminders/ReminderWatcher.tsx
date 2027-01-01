@@ -10,11 +10,11 @@ async function notify(text: string) {
   const options = { body: text, icon: './icon-192.png', tag: `daybook-${text}` };
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) return void (await reg.showNotification('Daybook', options));
+    if (reg) return void (await reg.showNotification('Daycraft', options));
   } catch {
     // fall through to a plain notification
   }
-  new Notification('Daybook', options);
+  new Notification('Daycraft', options);
 }
 
 /** Adds a one-off copy of a reminder ten minutes from now. */

@@ -260,3 +260,15 @@
 .sidebar-label svg {
   vertical-align: -1px;
 }
+
+/* The daycraft. wordmark */
+.wordmark {
+  font-family: var(--f-head);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.wordmark i {
+  font-style: normal;
+  color: var(--acc);
+}

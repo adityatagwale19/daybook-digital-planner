@@ -60,7 +60,7 @@ async function encryptLikeOldApp(obj: unknown, password: string) {
 }
 
 describe('parseBackup', () => {
-  it('rejects files that are not Daybook backups', () => {
+  it('rejects files that are not Daycraft backups', () => {
     expect(() => parseBackup('not json')).toThrow(BackupError);
     expect(() => parseBackup('{"hello":1}')).toThrow(BackupError);
   });

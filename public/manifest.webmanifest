@@ -1,18 +1,26 @@
 {
-  "name": "Daybook – Life Planner & Journal",
-  "short_name": "Daybook",
-  "description": "Plan your day, track habits and money, keep a diary and reach your goals. Private and offline.",
+  "name": "Daycraft – Life Planner & Journal",
+  "short_name": "Daycraft",
+  "description": "Craft the life you envision. Plan intentionally, grow consistently, live fully, one day at a time. Private and offline.",
   "id": "./",
   "start_url": "./#/today",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F3F4F9",
-  "theme_color": "#F3F4F9",
+  "background_color": "#EFE8DA",
+  "theme_color": "#EFE8DA",
   "categories": ["productivity", "lifestyle"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
     {
       "src": "icon-maskable-512.png",
       "sizes": "512x512",
@@ -24,12 +32,22 @@
     {
       "name": "Add a task",
       "url": "./#/todo?new=task",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Write in diary",
       "url": "./#/diary",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

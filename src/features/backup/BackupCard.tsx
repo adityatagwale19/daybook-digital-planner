@@ -105,7 +105,7 @@ export function BackupCard() {
 
   const saveBackup = async () => {
     const date = new Date().toISOString().slice(0, 10);
-    download(`daybook-backup-${date}.json`, await exportFullBackup());
+    download(`daycraft-backup-${date}.json`, await exportFullBackup());
     setMessage('Backup downloaded. It has everything except photos and voice notes.');
   };
 

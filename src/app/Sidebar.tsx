@@ -37,7 +37,9 @@ export function Sidebar({ onCreate, onSearch }: Props) {
     <nav className="sidebar" aria-label="Main">
       <div className="sidebar-brand">
         <Logo />
-        <span>Daybook</span>
+        <span className="wordmark">
+          daycraft<i>.</i>
+        </span>
       </div>
       <button type="button" className="sidebar-new" onClick={onCreate}>
         <Plus size={18} aria-hidden />

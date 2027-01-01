@@ -4,7 +4,7 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 /**
- * Accounts are optional. Without these two settings Daybook works fully on this device,
+ * Accounts are optional. Without these two settings Daycraft works fully on this device,
  * and the account card explains that sign-in is not set up.
  */
 export const supabase: SupabaseClient | null =

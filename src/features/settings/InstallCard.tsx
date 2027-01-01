@@ -2,7 +2,7 @@ import { Download } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { useInstallPrompt } from '@/lib/pwa/useInstallPrompt';
 
-/** Install Daybook as an app. Shows the right steps for browsers without an install button. */
+/** Install Daycraft as an app. Shows the right steps for browsers without an install button. */
 export function InstallCard() {
   const { canInstall, installed, install } = useInstallPrompt();
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -11,15 +11,15 @@ export function InstallCard() {
     <Card title="App">
       {installed ? (
         <p className="settings-note">
-          Daybook is installed. It opens from your home screen and works offline.
+          Daycraft is installed. It opens from your home screen and works offline.
         </p>
       ) : canInstall ? (
         <>
           <p className="settings-note">
-            Install Daybook to open it like an app, full screen and offline.
+            Install Daycraft to open it like an app, full screen and offline.
           </p>
           <button type="button" className="btn" onClick={() => void install()}>
-            <Download size={18} aria-hidden /> Install Daybook
+            <Download size={18} aria-hidden /> Install Daycraft
           </button>
         </>
       ) : (

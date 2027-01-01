@@ -280,7 +280,7 @@ export function BoardCanvas() {
         style: { transform: 'none' },
       });
       const blob = await (await fetch(url)).blob();
-      const f = new File([blob], `daybook-vision-${p.orient}.png`, { type: 'image/png' });
+      const f = new File([blob], `daycraft-vision-${p.orient}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [f] })) {
         try {
           await navigator.share({ files: [f], title: p.name });

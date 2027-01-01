@@ -1,6 +1,6 @@
 # Security policy
 
-Daybook stores personal data (diary entries, money, health notes), so we take security reports seriously.
+Daycraft stores personal data (diary entries, money, health notes), so we take security reports seriously.
 
 ## Reporting a vulnerability
 
@@ -13,7 +13,7 @@ Include steps to reproduce, the impact, and any suggested fix. You will get a re
 
 Only the latest release receives security fixes.
 
-## How Daybook protects data
+## How Daycraft protects data
 
 - The PIN is never stored. Only a salted PBKDF2 hash is kept.
 - API keys are encrypted with a key derived from the PIN.

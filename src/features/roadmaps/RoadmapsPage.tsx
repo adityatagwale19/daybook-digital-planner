@@ -99,7 +99,7 @@ export function RoadmapsPage() {
               ? [
                   {
                     label: 'Export all roadmaps (.json)',
-                    run: () => exportJson(list, 'daybook-roadmaps'),
+                    run: () => exportJson(list, 'daycraft-roadmaps'),
                   },
                 ]
               : []
@@ -261,7 +261,7 @@ function NewRoadmap({ onMade }: { onMade: (id: string) => void }) {
             label="Import a file"
             imports={[
               {
-                label: 'Markdown, text or Daybook JSON',
+                label: 'Markdown, text or Daycraft JSON',
                 accept: '.md,.markdown,.txt,.json',
                 read: (text, name) => {
                   const msg = importRoadmaps(text, name);
@@ -313,7 +313,7 @@ function Path({ r, onBack }: { r: Roadmap; onBack: () => void }) {
             exports={[
               { label: 'Markdown checklist (.md)', run: () => exportMarkdown(r) },
               {
-                label: 'Daybook file (.json)',
+                label: 'Daycraft file (.json)',
                 run: () => exportJson([r], r.title.toLowerCase().replace(/\W+/g, '-')),
               },
             ]}
