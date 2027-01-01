@@ -139,6 +139,13 @@ function SearchBody({ onClose }: { onClose: () => void }) {
           placeholder="Tasks, notes, diary, ideas, goals…"
           aria-label="Search everything"
           onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            // Escape closes search in one press, even with text typed
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              onClose();
+            }
+          }}
         />
       </label>
       {q.trim().length >= 2 && hits.length === 0 && (

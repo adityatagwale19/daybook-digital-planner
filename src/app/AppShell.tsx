@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/store';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { BottomNav } from './BottomNav';
 import { QuickCreate } from './QuickCreate';
 import { Sidebar } from './Sidebar';
@@ -29,6 +29,15 @@ export function AppShell() {
     [],
   );
   useShortcuts(actions);
+  // Going to another page closes search, quick create and the shortcuts list
+  const { pathname } = useLocation();
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setSearching(false);
+    setCreating(false);
+    setHelping(false);
+  }
   const textSize = useAppStore((s) => s.settings.textSize ?? 'normal');
   const density = useAppStore((s) => s.settings.density ?? 'normal');
   useEffect(() => {
