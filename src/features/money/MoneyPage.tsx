@@ -89,7 +89,6 @@ export function MoneyPage() {
               role="tab"
               aria-selected={tab === t.id}
               className="chip"
-              aria-pressed={tab === t.id}
               onClick={() => update({ tab: t.id === 'overview' ? null : t.id })}
             >
               {t.label}

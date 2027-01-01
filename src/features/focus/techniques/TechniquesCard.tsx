@@ -27,7 +27,6 @@ export function TechniquesCard() {
             role="tab"
             aria-selected={x.id === pick}
             className="chip"
-            aria-pressed={x.id === pick}
             onClick={() => setPick(x.id)}
           >
             {x.name}

@@ -12,7 +12,7 @@
   --sunk: #f1eadc;
   --line: #d9cfbd;
   --ink: #1f1b16;
-  --muted: #6e6558;
+  --muted: #635a4e;
 
   /* Accent: fill, text-safe ink, soft background */
   --acc: #5e7a12;
@@ -39,7 +39,7 @@
 
   /* Status */
   --good: #3f8a3a;
-  --bad: #c4513b;
+  --bad: #b3432f;
 
   /* Type: serif headings, a clean sans for reading, a hand for notes, a poster face for the cinema */
   --f-head: 'Fraunces Variable', Georgia, 'Times New Roman', serif;

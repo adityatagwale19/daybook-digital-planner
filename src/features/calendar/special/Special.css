@@ -86,8 +86,8 @@
   padding: 0 3px;
   overflow: hidden;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--sp) 16%, transparent);
-  color: var(--sp);
+  background: color-mix(in srgb, var(--sp) 18%, transparent);
+  color: color-mix(in srgb, var(--sp) 55%, var(--ink));
   font-size: 0.6rem;
   font-weight: 700;
   line-height: 1.35;
@@ -106,7 +106,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 0;
-  color: var(--sp);
+  color: var(--ink);
   font-weight: 700;
 }
 

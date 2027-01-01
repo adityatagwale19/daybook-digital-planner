@@ -87,9 +87,19 @@ function useInsightData(): InsightData {
   }, [entries, wb, workouts, sessions, habits, log, tx, tasks]);
 }
 
-function Change({ value, goodWhenUp = true }: { value: number | null; goodWhenUp?: boolean }) {
-  if (value === null || !Number.isFinite(value) || Math.abs(value) < 0.01)
-    return <small>same as last week</small>;
+function Change({
+  value,
+  goodWhenUp = true,
+  fresh = false,
+}: {
+  value: number | null;
+  goodWhenUp?: boolean;
+  /** Something this week, nothing last week. */
+  fresh?: boolean;
+}) {
+  if (value === null || !Number.isFinite(value))
+    return <small>{fresh ? 'nothing last week' : 'no data yet'}</small>;
+  if (Math.abs(value) < 0.01) return <small>same as last week</small>;
   const up = value > 0;
   return (
     <small className={up === goodWhenUp ? 'ins-good' : 'ins-bad'}>
@@ -172,12 +182,12 @@ export function InsightsPage() {
         <div>
           <b>{tasksWeek.now}</b>
           <span>tasks done</span>
-          <Change value={tasksWeek.change} />
+          <Change value={tasksWeek.change} fresh={tasksWeek.now > 0} />
         </div>
         <div>
           <b>{Math.round(focusWeek.now / 6) / 10} h</b>
           <span>focused</span>
-          <Change value={focusWeek.change} />
+          <Change value={focusWeek.change} fresh={focusWeek.now > 0} />
         </div>
         <div>
           <b>{habitPct === null ? '–' : `${Math.round(habitPct * 100)}%`}</b>
@@ -193,7 +203,7 @@ export function InsightsPage() {
         <div>
           <b>{inr(spendWeek.now)}</b>
           <span>spent</span>
-          <Change value={spendWeek.change} goodWhenUp={false} />
+          <Change value={spendWeek.change} goodWhenUp={false} fresh={spendWeek.now > 0} />
         </div>
       </section>
 

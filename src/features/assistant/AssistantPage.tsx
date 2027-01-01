@@ -34,7 +34,6 @@ export function AssistantPage() {
           type="button"
           role="tab"
           aria-selected={tab === 'chat'}
-          aria-pressed={tab === 'chat'}
           onClick={() => setTab('chat')}
         >
           Chat
@@ -43,7 +42,6 @@ export function AssistantPage() {
           type="button"
           role="tab"
           aria-selected={tab === 'write'}
-          aria-pressed={tab === 'write'}
           onClick={() => setTab('write')}
         >
           Writing tools

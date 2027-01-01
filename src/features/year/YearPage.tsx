@@ -76,7 +76,6 @@ export function YearPage() {
             type="button"
             role="tab"
             aria-selected={tab === t}
-            aria-pressed={tab === t}
             className="chip"
             onClick={() => setTab(t)}
           >

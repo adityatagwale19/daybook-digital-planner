@@ -13,6 +13,8 @@ export interface Settings extends ThemeSettings {
   hiddenPages: string[];
   /** Pages starred on the Everything page, shown first. */
   pinnedPages?: string[];
+  /** Sidebar groups folded away on laptops. */
+  closedGroups?: string[];
   /** Pages that ask for the PIN each time they're opened in a session. */
   lockedPages?: string[];
   /** Text size: 'small' | 'normal' | 'large'. */

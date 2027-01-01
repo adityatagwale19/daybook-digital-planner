@@ -19,7 +19,6 @@ export function StudyPage() {
           role="tab"
           className="chip"
           aria-selected={tab === t}
-          aria-pressed={tab === t}
           onClick={() => setTab(t)}
         >
           {t}

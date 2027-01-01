@@ -24,7 +24,6 @@ export function ManifestPage() {
             type="button"
             role="tab"
             aria-selected={t === tab}
-            aria-pressed={t === tab}
             onClick={() => setTab(t)}
           >
             {t}

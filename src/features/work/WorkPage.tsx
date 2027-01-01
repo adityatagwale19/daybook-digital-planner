@@ -33,7 +33,6 @@ export function WorkPage() {
             type="button"
             role="tab"
             aria-selected={tab === t}
-            aria-pressed={tab === t}
             className="chip"
             onClick={() => setParams(t === 'day' ? {} : { tab: t }, { replace: true })}
           >

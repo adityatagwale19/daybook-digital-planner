@@ -17,7 +17,7 @@ export const LIGHT_THEMES = {
     sunk: '#F1EADC',
     line: '#D9CFBD',
     ink: '#1F1B16',
-    muted: '#6E6558',
+    muted: '#5F564A',
   },
   glass: {
     name: 'Glass',

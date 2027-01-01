@@ -92,7 +92,6 @@ export function BooksPage() {
             type="button"
             role="tab"
             aria-selected={tab === t.id}
-            aria-pressed={tab === t.id}
             className="chip"
             onClick={() => setTab(t.id)}
           >

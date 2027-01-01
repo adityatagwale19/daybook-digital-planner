@@ -19,7 +19,6 @@ export function VisionPage() {
         type="button"
         role="tab"
         aria-selected={view === 'board'}
-        aria-pressed={view === 'board'}
         onClick={() => setView('board')}
       >
         My board
@@ -28,7 +27,6 @@ export function VisionPage() {
         type="button"
         role="tab"
         aria-selected={view === 'dreams'}
-        aria-pressed={view === 'dreams'}
         onClick={() => setView('dreams')}
       >
         Dream cards
