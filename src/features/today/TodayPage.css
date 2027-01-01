@@ -460,3 +460,26 @@
     display: none;
   }
 }
+
+.from-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line);
+}
+
+.from-plan .hand {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.from-plan small {
+  color: var(--muted);
+}
+
+.from-plan .chip {
+  margin-left: auto;
+}

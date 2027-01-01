@@ -12,6 +12,7 @@ import { tasksForDay } from '@/features/tasks/selectors';
 import { useTasksStore } from '@/features/tasks/tasksStore';
 import { dayLog, useWellbeing } from '@/features/wellbeing/wellbeingStore';
 import { addDays } from '@/lib/date';
+import { useYearStore } from '@/features/year/yearStore';
 
 /*
  * Two short guided moments: a 2-minute morning plan (sleep, Top 3, intention) and an
@@ -54,6 +55,7 @@ export function RitualCard({ day }: { day: string }) {
             </span>
           </button>
         </div>
+        <FromPlan day={day} />
         {pinned.length > 0 && (
           <Link to="/rules" className="today-rules">
             <span className="hand">My rules</span>
@@ -229,5 +231,37 @@ function Evening({ day, onDone }: { day: string; onDone: () => void }) {
         Close the day <Moon size={16} />
       </button>
     </div>
+  );
+}
+
+/** One unfinished square from this year's plan grid, a new one each day. */
+function FromPlan({ day }: { day: string }) {
+  const year = Number(day.slice(0, 4));
+  const grid = useYearStore((s) => s.years[year]?.grid);
+  const addTask = useTasksStore((s) => s.addTask);
+  const [added, setAdded] = useState(false);
+  if (!grid) return null;
+  const open = grid.areas.flatMap((a) =>
+    a.actions.filter((x) => x.text.trim() && !x.done).map((x) => ({ area: a.name, text: x.text })),
+  );
+  if (open.length === 0) return null;
+  const pick = open[Number(day.replaceAll('-', '')) % open.length];
+  return (
+    <p className="from-plan">
+      <span className="hand">From your {year} plan</span>
+      <b>{pick.text}</b>
+      <small>{pick.area}</small>
+      <button
+        type="button"
+        className="chip"
+        disabled={added}
+        onClick={() => {
+          addTask({ title: pick.text, due: day, tag: pick.area.toLowerCase() });
+          setAdded(true);
+        }}
+      >
+        {added ? 'Added to today' : 'Do it today'}
+      </button>
+    </p>
   );
 }
