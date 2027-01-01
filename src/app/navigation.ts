@@ -1,4 +1,5 @@
 import {
+  Bell,
   BookHeart,
   BookOpen,
   Library,
@@ -332,6 +333,16 @@ export const NAV_ITEMS: NavItem[] = [
     sticker: 'shield',
     color: '#5E7A12',
     blurb: 'Rules you live by, checked each night',
+  },
+  {
+    path: 'reminders',
+    label: 'Reminders',
+    icon: Bell,
+    group: 'plan',
+    day: 11,
+    sticker: 'sun',
+    color: '#E2723B',
+    blurb: 'Notifications for water, habits and anything else',
   },
   {
     path: 'clarity',

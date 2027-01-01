@@ -38,6 +38,7 @@ const ReviewPage = page(() => import('@/features/review/ReviewPage'), 'ReviewPag
 const SelfCarePage = page(() => import('@/features/selfcare/SelfCarePage'), 'SelfCarePage');
 const RulesPage = page(() => import('@/features/rules/RulesPage'), 'RulesPage');
 const ManifestPage = page(() => import('@/features/manifest/ManifestPage'), 'ManifestPage');
+const RemindersPage = page(() => import('@/features/reminders/RemindersPage'), 'RemindersPage');
 const ClarityPage = page(() => import('@/features/clarity/ClarityPage'), 'ClarityPage');
 const IdeasPage = page(() => import('@/features/ideas/IdeasPage'), 'IdeasPage');
 const TimelinePage = page(() => import('@/features/timeline/TimelinePage'), 'TimelinePage');
@@ -74,6 +75,7 @@ const BUILT: Record<string, React.ReactNode> = {
   manifest: <ManifestPage />,
   ideas: <IdeasPage />,
   clarity: <ClarityPage />,
+  reminders: <RemindersPage />,
   timeline: <TimelinePage />,
   carousel: <CarouselPage />,
   settings: <SettingsPage />,

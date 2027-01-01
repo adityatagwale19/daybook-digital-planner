@@ -10,6 +10,7 @@ import { SearchSheet } from '@/features/search/SearchSheet';
 import { ShortcutsHelp } from '@/features/search/ShortcutsHelp';
 import { useShortcuts } from '@/features/search/useShortcuts';
 import { UndoBar } from '@/features/undo/UndoBar';
+import { ReminderWatcher } from '@/features/reminders/ReminderWatcher';
 import { PageGate } from '@/features/lock/PageGate';
 
 /** Layout for every page: sidebar on laptops, bottom bar on phones. */
@@ -50,6 +51,7 @@ export function AppShell() {
       <QuickCreate open={creating} onClose={close} />
       <Cheers />
       <UndoBar />
+      <ReminderWatcher />
       <SearchSheet open={searching} onClose={() => setSearching(false)} />
       <ShortcutsHelp open={helping} onClose={() => setHelping(false)} />
     </div>
