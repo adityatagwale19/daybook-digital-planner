@@ -8,9 +8,49 @@ import { useImageUrl } from '@/lib/images/useImageUrl';
 import { useVisionStore, type VisionTile } from './visionStore';
 import { Empty } from '@/components/Empty';
 import { DreamArt } from './DreamArt';
+import { BoardCanvas } from './board/BoardCanvas';
+
+/** Two ways to see your dreams: a free board you design, and a cinema wall of dream cards. */
+export function VisionPage() {
+  const [view, setView] = useState<'board' | 'dreams'>('board');
+  const tabs = (
+    <div className="segmented vision-tabs" role="tablist" aria-label="Vision board view">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'board'}
+        aria-pressed={view === 'board'}
+        onClick={() => setView('board')}
+      >
+        My board
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'dreams'}
+        aria-pressed={view === 'dreams'}
+        onClick={() => setView('dreams')}
+      >
+        Dream cards
+      </button>
+    </div>
+  );
+  if (view === 'dreams') return <DreamsView tabs={tabs} />;
+  return (
+    <>
+      <PageHeader
+        title="Vision board"
+        subtitle="Design the life you want, then make it your wallpaper"
+        sticker="sparkle"
+      />
+      {tabs}
+      <BoardCanvas />
+    </>
+  );
+}
 import './VisionPage.css';
 
-export function VisionPage() {
+function DreamsView({ tabs }: { tabs: React.ReactNode }) {
   const tiles = useVisionStore((s) => s.tiles);
   const addPhoto = useVisionStore((s) => s.addPhoto);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -57,6 +97,7 @@ export function VisionPage() {
           )
         }
       />
+      {tabs}
 
       <div className="row vision-actions">
         <button

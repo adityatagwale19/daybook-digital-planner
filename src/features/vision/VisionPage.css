@@ -306,3 +306,7 @@
     transform: scale(1.04);
   }
 }
+
+.vision-tabs {
+  margin-bottom: var(--space-3);
+}
