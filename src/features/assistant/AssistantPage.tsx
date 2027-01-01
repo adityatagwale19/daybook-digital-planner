@@ -7,6 +7,7 @@ import { useAssistantStore } from './assistantStore';
 import { buildContext, SHAREABLE, SYSTEM_PROMPT } from './context';
 import { PROVIDERS, sendChat, type ChatMessage, type ProviderId } from './providers';
 import { forgetApiKey, loadApiKey, saveApiKey } from './secretStore';
+import { WritingTools } from './WritingTools';
 import './AssistantPage.css';
 
 const STARTERS = [
@@ -22,13 +23,36 @@ export function AssistantPage() {
   const ready = useStoreReady(useAssistantStore);
   const hasKey = useAssistantStore((s) => s.hasKey);
   const [editing, setEditing] = useState(false);
+  const [tab, setTab] = useState<'chat' | 'write'>('chat');
   if (!ready) return null;
 
   return (
     <>
       <PageHeader title="Ask Daybook" subtitle="Your planner, with an AI helper you control" />
-      {!hasKey || editing ? (
+      <div className="segmented assist-tabs" role="tablist" aria-label="Assistant">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'chat'}
+          aria-pressed={tab === 'chat'}
+          onClick={() => setTab('chat')}
+        >
+          Chat
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'write'}
+          aria-pressed={tab === 'write'}
+          onClick={() => setTab('write')}
+        >
+          Writing tools
+        </button>
+      </div>
+      {editing || (tab === 'chat' && !hasKey) ? (
         <Setup onDone={() => setEditing(false)} />
+      ) : tab === 'write' ? (
+        <WritingTools onConnect={() => setEditing(true)} />
       ) : (
         <Chat onSettings={() => setEditing(true)} />
       )}
