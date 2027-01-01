@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportTasks, importTasks } from '@/features/io/pageFiles';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Plus } from 'lucide-react';
@@ -59,6 +61,14 @@ export function TodoPage() {
           </button>
         }
       />
+      <div className="page-files">
+        <FileActions
+          exports={[{ label: 'All tasks (.csv)', run: exportTasks }]}
+          imports={[
+            { label: 'Tasks from .csv or a text list', accept: '.csv,.txt,.md', read: importTasks },
+          ]}
+        />
+      </div>
 
       <QuickAdd defaultTag={tag ?? ''} />
 

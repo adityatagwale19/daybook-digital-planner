@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportReminders } from '@/features/io/pageFiles';
 import { useState, type FormEvent } from 'react';
 import { BellRing, Trash2 } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -74,6 +76,16 @@ export function RemindersPage() {
   return (
     <>
       <PageHeader title="Reminders" subtitle="A nudge at the right time" />
+      <div className="page-files">
+        <FileActions
+          exports={[
+            {
+              label: 'Add to phone calendar (.ics), rings even when Daybook is closed',
+              run: exportReminders,
+            },
+          ]}
+        />
+      </div>
 
       {perm !== 'granted' && (
         <Card>

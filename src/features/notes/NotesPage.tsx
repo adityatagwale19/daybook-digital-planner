@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportNotes, importNotes } from '@/features/io/pageFiles';
 import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { Pin, Plus, Search } from 'lucide-react';
@@ -28,6 +30,14 @@ export function NotesPage() {
           </button>
         }
       />
+      <div className="page-files">
+        <FileActions
+          exports={[{ label: 'All notes (.md)', run: exportNotes }]}
+          imports={[
+            { label: 'Notes from .md or .txt', accept: '.md,.markdown,.txt', read: importNotes },
+          ]}
+        />
+      </div>
 
       {notes.length > 0 && (
         <label className="search-box">

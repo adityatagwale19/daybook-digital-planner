@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportHabits } from '@/features/io/pageFiles';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Check, Flame, Plus } from 'lucide-react';
@@ -73,6 +75,9 @@ export function HabitsPage() {
           </>
         }
       />
+      <div className="page-files">
+        <FileActions exports={[{ label: 'Last 90 days (.csv)', run: exportHabits }]} />
+      </div>
 
       {plannedToday.length > 0 && (
         <div

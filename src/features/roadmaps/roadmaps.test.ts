@@ -51,3 +51,29 @@ describe('roadmaps', () => {
     for (const t of TEMPLATES) expect(parseOutline(t.outline).length).toBeGreaterThan(5);
   });
 });
+
+import { readRoadmaps, roadmapMarkdown } from './roadmapFiles';
+
+describe('roadmap files', () => {
+  it('exports Markdown and reads it back with progress', () => {
+    const r = road('Basics:\n- Arrays\n- ! Test');
+    r.title = 'DSA';
+    r.levels[0].status = 'done';
+    const md = roadmapMarkdown(r);
+    expect(md).toContain('# DSA');
+    expect(md).toContain('## Basics');
+    expect(md).toContain('- [x] Arrays');
+    const [back] = readRoadmaps(md, 'x.md');
+    expect(back.title).toBe('DSA');
+    expect(back.levels.map((l) => [l.title, l.status, l.boss])).toEqual([
+      ['Arrays', 'done', false],
+      ['Test', 'todo', true],
+    ]);
+  });
+
+  it('reads a JSON export', () => {
+    const r = road('A:\n- One');
+    const [back] = readRoadmaps(JSON.stringify({ roadmaps: [r] }), 'r.json');
+    expect(back.levels[0].title).toBe('One');
+  });
+});

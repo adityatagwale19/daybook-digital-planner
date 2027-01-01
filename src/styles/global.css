@@ -1142,3 +1142,10 @@ textarea.lined {
   font-size: 0.76rem;
   line-height: 1.3;
 }
+
+/* Import / export menu under a page title */
+.page-files {
+  display: flex;
+  justify-content: flex-end;
+  margin: calc(var(--space-2) * -1) 0 var(--space-3);
+}

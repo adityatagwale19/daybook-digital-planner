@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportDeck, exportTimetable, importCards } from '@/features/io/pageFiles';
 import { useState, type FormEvent } from 'react';
 import { Check, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -126,9 +128,22 @@ export function Timetable() {
           <p className="settings-note">
             Tap an empty slot or “Add class”. Classes repeat every week.
           </p>
-          <button type="button" className="btn" onClick={() => setEdit(blank())}>
-            <Plus size={16} /> Add class
-          </button>
+          <div className="row">
+            {classes.length > 0 && (
+              <FileActions
+                label="Export"
+                exports={[
+                  {
+                    label: 'Weekly timetable for your phone calendar (.ics)',
+                    run: exportTimetable,
+                  },
+                ]}
+              />
+            )}
+            <button type="button" className="btn" onClick={() => setEdit(blank())}>
+              <Plus size={16} /> Add class
+            </button>
+          </div>
         </div>
         {times.length === 0 ? (
           <p className="settings-note">Your timetable is empty.</p>
@@ -479,6 +494,16 @@ function DeckEditor({ deck, onDelete }: { deck: Deck; onDelete: () => void }) {
           </li>
         ))}
       </ul>
+      <FileActions
+        exports={deck.cards.length ? [{ label: 'Cards (.csv)', run: () => exportDeck(deck) }] : []}
+        imports={[
+          {
+            label: 'Cards from .csv or .txt (question, answer)',
+            accept: '.csv,.txt,.tsv',
+            read: (text) => importCards(deck.id, text),
+          },
+        ]}
+      />
       <button type="button" className="btn ghost" onClick={onDelete}>
         <Trash2 size={15} /> Delete deck
       </button>

@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportBooks, importBooks } from '@/features/io/pageFiles';
 import { useState, type FormEvent } from 'react';
 import { Plus, Star, Trash2 } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -43,6 +45,14 @@ export function BooksPage() {
           </button>
         }
       />
+      <div className="page-files">
+        <FileActions
+          exports={[{ label: 'All books (.csv)', run: exportBooks }]}
+          imports={[
+            { label: 'Books from .csv (Goodreads works)', accept: '.csv', read: importBooks },
+          ]}
+        />
+      </div>
 
       <Card title={`${year} reading goal`}>
         <div className="shelf" aria-hidden>

@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportDiary } from '@/features/io/pageFiles';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight, Lock, Mic, Search, Sparkles, Square } from 'lucide-react';
@@ -71,6 +73,9 @@ export function DiaryPage() {
         title="Diary"
         subtitle={`${writingStreak(entries, now)} day writing streak · ${allDays.length} ${allDays.length === 1 ? 'entry' : 'entries'}`}
       />
+      <div className="page-files">
+        <FileActions exports={[{ label: 'Whole diary (.md)', run: exportDiary }]} />
+      </div>
 
       <div className="diary-nav">
         <button

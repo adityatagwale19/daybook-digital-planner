@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { importBirthdays } from '@/features/io/pageFiles';
 import { useState, type FormEvent } from 'react';
 import { Cake, Trash2 } from 'lucide-react';
 import { Card } from '@/components/Card';
@@ -131,6 +133,16 @@ export function SpecialCard() {
             Add birthday
           </button>
         </form>
+        <FileActions
+          label="Import birthdays"
+          imports={[
+            {
+              label: 'Birthdays from .csv (Name, Date)',
+              accept: '.csv,.txt',
+              read: importBirthdays,
+            },
+          ]}
+        />
         {birthdays.length > 0 && (
           <ul className="bday-list">
             {[...birthdays]

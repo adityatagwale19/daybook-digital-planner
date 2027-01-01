@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportCalendar, importCalendar } from '@/features/io/pageFiles';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
@@ -75,6 +77,14 @@ export function CalendarPage() {
           </button>
         }
       />
+      <div className="page-files">
+        <FileActions
+          exports={[{ label: 'Calendar file for phone or Google (.ics)', run: exportCalendar }]}
+          imports={[
+            { label: 'Calendar file (.ics)', accept: '.ics,text/calendar', read: importCalendar },
+          ]}
+        />
+      </div>
 
       <div className="cal-toolbar">
         <div className="segmented" role="group" aria-label="View">

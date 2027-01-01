@@ -1,3 +1,6 @@
+import { FileActions } from '@/components/FileActions';
+import { exportList, importListFile } from '@/features/io/pageFiles';
+import { FileDown } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import {
   ArrowDownAZ,
@@ -81,6 +84,17 @@ export function ListsPage() {
           )
         }
       />
+      <div className="page-files">
+        <FileActions
+          imports={[
+            {
+              label: 'Make a list from a .txt or .csv file',
+              accept: '.txt,.md,.csv',
+              read: importListFile,
+            },
+          ]}
+        />
+      </div>
       <form className="row-form" onSubmit={create}>
         <input
           value={name}
@@ -399,6 +413,9 @@ function ListDetail({ list, onBack }: { list: List; onBack: () => void }) {
           }}
         >
           <Copy size={16} /> Duplicate
+        </button>
+        <button type="button" className="btn ghost" onClick={() => void exportList(list)}>
+          <FileDown size={16} /> Save as text
         </button>
         <button
           type="button"

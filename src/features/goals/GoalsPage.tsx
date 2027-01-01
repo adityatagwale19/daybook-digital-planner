@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { exportGoals } from '@/features/io/pageFiles';
 import { useState, type FormEvent } from 'react';
 import { Check, ListPlus, Plus } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
@@ -66,6 +68,9 @@ export function GoalsPage() {
           </button>
         }
       />
+      <div className="page-files">
+        <FileActions exports={[{ label: 'Goals and milestones (.md)', run: exportGoals }]} />
+      </div>
 
       <div className="segmented goal-view" role="group" aria-label="View">
         <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>

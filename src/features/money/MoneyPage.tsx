@@ -1,3 +1,5 @@
+import { FileActions } from '@/components/FileActions';
+import { importTransactions } from '@/features/io/pageFiles';
 import { useSearchParams } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
@@ -10,7 +12,7 @@ import { NetWorthTab } from './NetWorthTab';
 import { SalaryTab } from './SalaryTab';
 import { TipsTab } from './TipsTab';
 import { tipOfTheDay } from './tips';
-import { Download, Lightbulb } from 'lucide-react';
+import { Lightbulb } from 'lucide-react';
 import { downloadCsv } from './csv';
 import { useMoneyPrivacy } from './privacy';
 import { monthOf } from './selectors';
@@ -55,15 +57,6 @@ export function MoneyPage() {
             <button
               type="button"
               className="icon-btn"
-              aria-label="Download as CSV for Excel"
-              title="Download as CSV"
-              onClick={downloadCsv}
-            >
-              <Download size={20} aria-hidden />
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
               aria-pressed={hidden}
               aria-label={hidden ? 'Show amounts' : 'Hide amounts'}
               onClick={toggle}
@@ -73,6 +66,19 @@ export function MoneyPage() {
           </>
         }
       />
+
+      <div className="page-files">
+        <FileActions
+          exports={[{ label: 'All transactions (.csv)', run: downloadCsv }]}
+          imports={[
+            {
+              label: 'Transactions or a bank statement (.csv)',
+              accept: '.csv',
+              read: importTransactions,
+            },
+          ]}
+        />
+      </div>
 
       {TABS.length > 1 && (
         <div className="tag-filter" role="tablist" aria-label="Money sections">

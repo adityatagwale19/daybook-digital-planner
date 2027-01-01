@@ -35,6 +35,8 @@ import {
   type LevelStatus,
   type Roadmap,
 } from './roadmaps';
+import { FileActions } from '@/components/FileActions';
+import { exportJson, exportMarkdown, importRoadmaps } from './roadmapFiles';
 import { TEMPLATES } from './templates';
 import './RoadmapsPage.css';
 
@@ -83,6 +85,27 @@ export function RoadmapsPage() {
           </button>
         }
       />
+      <div className="rm-files">
+        <FileActions
+          imports={[
+            {
+              label: 'Import a roadmap (.md, .txt, .json)',
+              accept: '.md,.markdown,.txt,.json',
+              read: importRoadmaps,
+            },
+          ]}
+          exports={
+            list.length
+              ? [
+                  {
+                    label: 'Export all roadmaps (.json)',
+                    run: () => exportJson(list, 'daybook-roadmaps'),
+                  },
+                ]
+              : []
+          }
+        />
+      </div>
 
       <section className="rm-player">
         <div className="rm-lv">
@@ -233,6 +256,22 @@ function NewRoadmap({ onMade }: { onMade: (id: string) => void }) {
             level. Paste links too.
             {preview.length > 0 && ` ${preview.length} levels in ${units(preview).length} units.`}
           </p>
+          <p className="settings-note">Or bring in a file you already have:</p>
+          <FileActions
+            label="Import a file"
+            imports={[
+              {
+                label: 'Markdown, text or Daybook JSON',
+                accept: '.md,.markdown,.txt,.json',
+                read: (text, name) => {
+                  const msg = importRoadmaps(text, name);
+                  const made = useRoadmaps.getState().items.at(-1);
+                  if (msg.startsWith('Added') && made) onMade(made.id);
+                  return msg;
+                },
+              },
+            ]}
+          />
           <button
             type="button"
             className="btn"
@@ -269,6 +308,16 @@ function Path({ r, onBack }: { r: Roadmap; onBack: () => void }) {
           <ArrowLeft size={16} /> All roadmaps
         </button>
         <div className="row">
+          <FileActions
+            label="Export"
+            exports={[
+              { label: 'Markdown checklist (.md)', run: () => exportMarkdown(r) },
+              {
+                label: 'Daybook file (.json)',
+                run: () => exportJson([r], r.title.toLowerCase().replace(/\W+/g, '-')),
+              },
+            ]}
+          />
           <button
             type="button"
             className="icon-btn"
