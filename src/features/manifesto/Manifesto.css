@@ -1,14 +1,12 @@
-/* The manifesto lives on deep navy, like a page from a night sky */
+/* The manifesto uses the cinema look of Today: dark olive night, a lime glow rising from below */
 .mf-page,
 .mf-today,
 .mf-card,
 .mf-focus {
-  --bg: #0b1f36;
-  --card: #10304f;
-  --ink: #f1f5fa;
-  --muted: #9fb6ce;
-  --line: rgb(255 255 255 / 0.14);
-  background: linear-gradient(180deg, #0b1f36, #10304f);
+  --line: rgb(217 240 90 / 0.16);
+  background:
+    radial-gradient(120% 60% at 50% 115%, rgb(201 229 76 / 0.28), transparent 60%),
+    linear-gradient(180deg, #0c0e09, #161a10);
   color: var(--ink);
 }
 
@@ -19,14 +17,14 @@
 .mf-page {
   padding: clamp(20px, 5vw, 40px);
   border-radius: var(--r-card);
-  box-shadow: 0 24px 50px -30px rgb(11 31 54 / 0.9);
+  box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.8);
 }
 
 .mf-kicker,
 .mf-today small,
 .mf-card small,
 .mf-focus small {
-  color: #8fb3d9;
+  color: #a3aa8f;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -35,6 +33,9 @@
 .mf-page h2 {
   margin: 6px 0 var(--space-4);
   color: #fff;
+  font-family: var(--f-poster);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   font-size: clamp(1.4rem, 4.5vw, 2rem);
   line-height: 1.2;
 }
@@ -62,7 +63,7 @@
   left: 0;
   top: 2px;
   width: 24px;
-  color: #ddf247;
+  color: #d9f05a;
   font-family: var(--f-head);
   font-size: 0.9rem;
   font-weight: 700;
@@ -85,7 +86,9 @@
 }
 
 .mf-page footer span {
-  color: #8fd0ff;
+  color: #c9e54c;
+  font-family: var(--f-hand);
+  font-size: 1.35rem;
 }
 
 .mf-actions {
@@ -121,7 +124,8 @@
 }
 
 .mf-cal i.on {
-  background: #10304f;
+  background: #161a10;
+  box-shadow: inset 0 0 0 2px #c9e54c;
 }
 
 .mf-cal i.today {
@@ -166,8 +170,8 @@
 .mf-focus .btn:not(.ghost),
 .mf-card .btn:not(.ghost),
 .mf-today .btn:not(.ghost) {
-  background: #ddf247;
-  color: #10202e;
+  background: #d9f05a;
+  color: #12160c;
 }
 
 .mf-focus .btn.ghost,
@@ -190,7 +194,7 @@
 }
 
 .mf-focus-dots i.on {
-  background: #ddf247;
+  background: #d9f05a;
 }
 
 /* Memorise */
@@ -247,7 +251,7 @@
   width: auto;
   padding: 2px 6px;
   border: 0;
-  border-bottom: 2px solid #ddf247;
+  border-bottom: 2px solid #d9f05a;
   border-radius: 0;
   background: rgb(255 255 255 / 0.08);
   color: #fff;
@@ -260,13 +264,13 @@
 }
 
 .mf-prompt mark.ok {
-  background: #ddf247;
-  color: #10202e;
+  background: #d9f05a;
+  color: #12160c;
 }
 
 .mf-prompt mark.miss {
   background: #ff8a73;
-  color: #10202e;
+  color: #12160c;
 }
 
 .mf-grade {
@@ -309,8 +313,8 @@
   gap: 4px;
   padding: 2px 10px;
   border-radius: 99px;
-  background: #ddf247;
-  color: #10202e;
+  background: #d9f05a;
+  color: #12160c;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -318,6 +322,9 @@
 .mf-today h2 {
   margin: 6px 0 var(--space-3);
   color: #fff;
+  font-family: var(--f-poster);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   font-size: clamp(1.15rem, 3.6vw, 1.5rem);
   line-height: 1.25;
 }
@@ -327,15 +334,15 @@
   gap: 4px;
   margin: 0 0 var(--space-4);
   padding-left: 14px;
-  border-left: 3px solid #ddf247;
-  color: #f1f5fa;
+  border-left: 3px solid #d9f05a;
+  color: #f2f5e6;
   font-family: var(--f-head);
   font-size: clamp(1.05rem, 3.2vw, 1.3rem);
   line-height: 1.35;
 }
 
 .mf-today-line span {
-  color: #8fb3d9;
+  color: #a3aa8f;
   font-family: var(--f-body);
   font-size: 0.74rem;
   font-weight: 700;
@@ -349,5 +356,5 @@
 }
 
 .mf-today .link-btn {
-  color: #8fd0ff;
+  color: #c9e54c;
 }

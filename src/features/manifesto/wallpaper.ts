@@ -25,19 +25,25 @@ export async function drawManifestoWallpaper(m: Manifesto) {
   c.height = H;
   const ctx = c.getContext('2d')!;
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#0B1F36');
-  g.addColorStop(1, '#10304F');
+  g.addColorStop(0, '#0C0E09');
+  g.addColorStop(1, '#161A10');
   ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  // The lime glow rising from the bottom, like Today's hills
+  const glow = ctx.createRadialGradient(W / 2, H * 1.08, 0, W / 2, H * 1.08, H * 0.6);
+  glow.addColorStop(0, 'rgba(201,229,76,0.42)');
+  glow.addColorStop(1, 'rgba(201,229,76,0)');
+  ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
   const pad = 90;
   const width = W - pad * 2;
-  const head = "'Fraunces Variable', Georgia, serif";
+  const head = "'Anton', Impact, sans-serif";
   const body = "'Instrument Sans Variable', system-ui, sans-serif";
 
   // Fit the text into the space under the clock: shrink until it fits
   for (let size = 44; size >= 22; size -= 1) {
-    ctx.font = `600 ${size + 14}px ${head}`;
+    ctx.font = `400 ${size + 14}px ${head}`;
     const titleLines = wrap(ctx, m.title, width);
     ctx.font = `400 ${size}px ${body}`;
     const bodyLines = m.lines.map((l) => wrap(ctx, l, width - 50));
@@ -50,12 +56,12 @@ export async function drawManifestoWallpaper(m: Manifesto) {
     if (total > H - 560 - 150 && size > 22) continue;
 
     let y = 560;
-    ctx.fillStyle = '#8FB3D9';
+    ctx.fillStyle = '#A3AA8F';
     ctx.font = `700 24px ${body}`;
     ctx.fillText('MY PERSONAL MANIFESTO', pad, y);
     y += 56;
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `600 ${size + 14}px ${head}`;
+    ctx.font = `400 ${size + 14}px ${head}`;
     for (const t of titleLines) {
       ctx.fillText(t, pad, y);
       y += (size + 14) * 1.2;
@@ -63,9 +69,9 @@ export async function drawManifestoWallpaper(m: Manifesto) {
     y += 30;
     ctx.font = `400 ${size}px ${body}`;
     bodyLines.forEach((b) => {
-      ctx.fillStyle = '#DDF247';
+      ctx.fillStyle = '#D9F05A';
       ctx.fillText('•', pad, y);
-      ctx.fillStyle = '#E8EEF5';
+      ctx.fillStyle = '#F2F5E6';
       b.forEach((t, k) => ctx.fillText(t, pad + 50, y + k * lh));
       y += b.length * lh + size * 0.45;
     });
@@ -78,7 +84,7 @@ export async function drawManifestoWallpaper(m: Manifesto) {
       y += size * 1.8;
     }
     if (m.closing) {
-      ctx.fillStyle = '#8FD0FF';
+      ctx.fillStyle = '#C9E54C';
       ctx.font = `500 ${size}px ${body}`;
       for (const t of wrap(ctx, m.closing, width)) {
         ctx.fillText(t, W / 2, y);
