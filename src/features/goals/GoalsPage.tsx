@@ -15,6 +15,7 @@ import {
   type Goal,
 } from './goalsStore';
 import { Empty } from '@/components/Empty';
+import { GoalMap } from './GoalMap';
 import './GoalsPage.css';
 
 function dueLabel(due: string | null): string {
@@ -39,6 +40,7 @@ export function GoalsPage() {
   const [editing, setEditing] = useState<Goal | null>(null);
   const [creating, setCreating] = useState(false);
   const [notice, setNotice] = useState('');
+  const [view, setView] = useState<'list' | 'map'>('list');
 
   const usedAreas = AREAS.filter((a) => goals.some((g) => g.area === a.name));
   const visible = goals.filter((g) => area === 'All' || g.area === area);
@@ -64,110 +66,130 @@ export function GoalsPage() {
         }
       />
 
-      {usedAreas.length > 1 && (
-        <div className="tag-filter" role="group" aria-label="Area">
-          {(['All', ...usedAreas.map((a) => a.name)] as const).map((a) => (
-            <button
-              key={a}
-              type="button"
-              className="chip"
-              aria-pressed={area === a}
-              onClick={() => setArea(a)}
-            >
-              {a}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {notice && (
-        <p className="goal-notice" role="status">
-          {notice}
-        </p>
-      )}
-
-      {goals.length === 0 && (
-        <Empty sticker="mountain">
-          What do you want to make happen this year? Add a goal and break it into small steps.
-        </Empty>
-      )}
-
-      <div className="goal-grid">
-        {active.map((g) => {
-          const pct = Math.round(progressOf(g) * 100);
-          const next = nextStep(g);
-          return (
-            <article
-              key={g.id}
-              className="goal"
-              style={{ '--area': areaColor(g.area) } as React.CSSProperties}
-            >
-              <button type="button" className="goal-head" onClick={() => setEditing(g)}>
-                <span className="goal-area">{g.area}</span>
-                <b>{g.title}</b>
-                {g.why && <span className="goal-why">“{g.why}”</span>}
-              </button>
-
-              <div
-                className="goal-bar"
-                role="progressbar"
-                aria-label={`${g.title} progress`}
-                aria-valuenow={pct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                <span style={{ width: `${pct}%` }} />
-              </div>
-              <p className="goal-meta">
-                <span>{pct}%</span>
-                <span>{dueLabel(g.due)}</span>
-              </p>
-
-              {g.milestones.length > 0 && (
-                <ul className="steps">
-                  {g.milestones.map((m) => (
-                    <li key={m.id}>
-                      <button
-                        type="button"
-                        role="checkbox"
-                        aria-checked={m.done}
-                        className="step"
-                        onClick={() => toggleMilestone(g.id, m.id)}
-                      >
-                        <span className="step-box">
-                          {m.done && <Check size={12} strokeWidth={3} aria-hidden />}
-                        </span>
-                        {m.title}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {next && (
-                <button
-                  type="button"
-                  className="link-btn goal-to-task"
-                  onClick={() => stepToTask(g)}
-                >
-                  <ListPlus size={14} aria-hidden /> Do “{next.title}” today
-                </button>
-              )}
-            </article>
-          );
-        })}
+      <div className="segmented goal-view" role="group" aria-label="View">
+        <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>
+          Goals
+        </button>
+        <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')}>
+          Map
+        </button>
       </div>
 
-      {done.length > 0 && (
-        <section className="goals-done">
-          <h2>Reached 🎉</h2>
-          {done.map((g) => (
-            <button key={g.id} type="button" className="past-entry" onClick={() => setEditing(g)}>
-              <small>{g.area}</small>
-              <p>{g.title}</p>
-            </button>
-          ))}
-        </section>
+      {view === 'map' ? (
+        <GoalMap />
+      ) : (
+        <>
+          {usedAreas.length > 1 && (
+            <div className="tag-filter" role="group" aria-label="Area">
+              {(['All', ...usedAreas.map((a) => a.name)] as const).map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  className="chip"
+                  aria-pressed={area === a}
+                  onClick={() => setArea(a)}
+                >
+                  {a}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {notice && (
+            <p className="goal-notice" role="status">
+              {notice}
+            </p>
+          )}
+
+          {goals.length === 0 && (
+            <Empty sticker="mountain">
+              What do you want to make happen this year? Add a goal and break it into small steps.
+            </Empty>
+          )}
+
+          <div className="goal-grid">
+            {active.map((g) => {
+              const pct = Math.round(progressOf(g) * 100);
+              const next = nextStep(g);
+              return (
+                <article
+                  key={g.id}
+                  className="goal"
+                  style={{ '--area': areaColor(g.area) } as React.CSSProperties}
+                >
+                  <button type="button" className="goal-head" onClick={() => setEditing(g)}>
+                    <span className="goal-area">{g.area}</span>
+                    <b>{g.title}</b>
+                    {g.why && <span className="goal-why">“{g.why}”</span>}
+                  </button>
+
+                  <div
+                    className="goal-bar"
+                    role="progressbar"
+                    aria-label={`${g.title} progress`}
+                    aria-valuenow={pct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <span style={{ width: `${pct}%` }} />
+                  </div>
+                  <p className="goal-meta">
+                    <span>{pct}%</span>
+                    <span>{dueLabel(g.due)}</span>
+                  </p>
+
+                  {g.milestones.length > 0 && (
+                    <ul className="steps">
+                      {g.milestones.map((m) => (
+                        <li key={m.id}>
+                          <button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={m.done}
+                            className="step"
+                            onClick={() => toggleMilestone(g.id, m.id)}
+                          >
+                            <span className="step-box">
+                              {m.done && <Check size={12} strokeWidth={3} aria-hidden />}
+                            </span>
+                            {m.title}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {next && (
+                    <button
+                      type="button"
+                      className="link-btn goal-to-task"
+                      onClick={() => stepToTask(g)}
+                    >
+                      <ListPlus size={14} aria-hidden /> Do “{next.title}” today
+                    </button>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          {done.length > 0 && (
+            <section className="goals-done">
+              <h2>Reached 🎉</h2>
+              {done.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  className="past-entry"
+                  onClick={() => setEditing(g)}
+                >
+                  <small>{g.area}</small>
+                  <p>{g.title}</p>
+                </button>
+              ))}
+            </section>
+          )}
+        </>
       )}
 
       <Sheet

@@ -10,6 +10,8 @@ import { CheckInCard, WaterCard } from '@/features/wellbeing/WellbeingToday';
 import { LateTasks } from './LateTasks';
 import { ReviewToday } from '@/features/review/ReviewToday';
 import { TodayHero } from './TodayHero';
+import { DayScoreCard } from './DayScoreCard';
+import { RitualCard } from './Rituals';
 import { MoneyToday } from '@/features/money/MoneyToday';
 import { tasksForDay } from '@/features/tasks/selectors';
 import { useTasksStore } from '@/features/tasks/tasksStore';
@@ -77,6 +79,8 @@ export function TodayPage() {
         nextTask={[...top, ...due].find((t) => !t.done)?.title}
       />
 
+      <DayScoreCard day={day} />
+      <RitualCard day={day} />
       <LateTasks day={day} />
       <ReviewToday day={day} />
 

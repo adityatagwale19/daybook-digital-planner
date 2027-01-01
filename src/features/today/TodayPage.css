@@ -267,3 +267,196 @@
     margin: 0;
   }
 }
+
+/* ---------- Day score ---------- */
+.score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.score-num {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.score-num b {
+  font-family: var(--f-head);
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.score-num small {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.score-word {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.score-text p {
+  margin: 4px 0 0;
+}
+
+.score-week {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px dashed var(--line);
+  list-style: none;
+}
+
+.score-week li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.score-week li.is-today {
+  color: var(--ink);
+}
+
+.score-week li.is-today > :first-child {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--hl);
+}
+
+.score-week li.is-later {
+  opacity: 0.45;
+}
+
+.score-mini {
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* ---------- Rituals and pinned rules ---------- */
+.ritual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.ritual {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  border: 1.5px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  text-align: left;
+}
+
+.ritual[data-now='true'] {
+  background: var(--hl);
+  color: #1f1b16;
+}
+
+.ritual[data-now='true'] small {
+  color: #3d3a2e;
+}
+
+.ritual span {
+  display: grid;
+  line-height: 1.2;
+}
+
+.ritual small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.today-rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.today-rules .hand {
+  font-size: 1.2rem;
+  margin-right: 2px;
+}
+
+.today-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.today-rule.kept {
+  background: var(--hl);
+  color: #1f1b16;
+}
+
+.ritual-steps {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ritual-steps h3 {
+  margin-bottom: var(--space-2);
+  font-size: 1.1rem;
+}
+
+.ritual-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ritual-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.ritual-pick[aria-pressed='true'] {
+  background: var(--hl);
+  border-color: var(--ink);
+  color: #1f1b16;
+}
+
+.ritual-pick[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+.ritual-hand {
+  font-size: 1.35rem;
+}
+
+.ritual-quote {
+  margin: 0;
+  font-family: var(--f-head);
+  font-style: italic;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .ritual small {
+    display: none;
+  }
+}
