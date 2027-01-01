@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState, type FormEvent } from 'react';
 import { Check, ExternalLink, Plus } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
@@ -21,6 +22,8 @@ interface Props {
   placeholder: string;
   partsPlaceholder: string;
   empty: string;
+  /** Shown under the page title, e.g. the Study page's tabs. */
+  tabs?: ReactNode;
 }
 
 /** Shared page for Study (subjects and exams) and Learning (courses and books). */
@@ -46,6 +49,7 @@ export function TrackerPage(props: Props) {
           </button>
         }
       />
+      {props.tabs}
       {items.length === 0 && <Empty sticker="rocket">{props.empty}</Empty>}
 
       <div className="goal-grid">
