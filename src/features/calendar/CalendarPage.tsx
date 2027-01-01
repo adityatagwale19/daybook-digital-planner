@@ -11,6 +11,9 @@ import { EventEditor } from './EventEditor';
 import { MonthView } from './MonthView';
 import { WeekView } from './WeekView';
 import type { CalendarEvent } from './types';
+import { SpecialCard } from './special/SpecialCard';
+import { KINDS, nameIn } from './special/special';
+import { useSpecial } from './special/useSpecial';
 import { useDayItems } from './useDayItems';
 import { Empty } from '@/components/Empty';
 import './CalendarPage.css';
@@ -122,6 +125,7 @@ export function CalendarPage() {
         <>
           <MonthView day={day} onPickDay={(d) => update({ d })} />
           <DayAgenda day={day} onOpenEvent={setEditingEvent} onOpenTask={setEditingTask} />
+          <SpecialCard />
         </>
       )}
 
@@ -156,6 +160,7 @@ function DayAgenda({
   onOpenTask: (t: Task) => void;
 }) {
   const { events, tasks } = useDayItems(day);
+  const { list: special, lang } = useSpecial(day);
   const title = parseYmd(day).toLocaleDateString('en-IN', {
     weekday: 'long',
     day: 'numeric',
@@ -164,7 +169,19 @@ function DayAgenda({
 
   return (
     <Card title={title}>
-      {events.length + tasks.length === 0 && <Empty sticker="calendar">Nothing planned.</Empty>}
+      {special.map((s) => (
+        <p
+          key={s.id}
+          className="agenda-special"
+          style={{ '--sp': KINDS[s.kind].color } as React.CSSProperties}
+        >
+          <i className="special-dot" /> {nameIn(s, lang)}
+          {s.note && <small>{s.note}</small>}
+        </p>
+      ))}
+      {events.length + tasks.length === 0 && special.length === 0 && (
+        <Empty sticker="calendar">Nothing planned.</Empty>
+      )}
       <ul className="agenda">
         {events.map((e) => (
           <li key={e.id}>

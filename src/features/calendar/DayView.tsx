@@ -7,6 +7,9 @@ import { formatTime, today } from '@/lib/date';
 import { fromMinutes } from './occurrences';
 import type { CalendarEvent } from './types';
 import { useDayItems } from './useDayItems';
+import { KINDS, nameIn } from './special/special';
+import { useSpecial } from './special/useSpecial';
+import './special/Special.css';
 
 const HOUR_PX = 56;
 const START_HOUR = 6;
@@ -24,6 +27,7 @@ const hourLabel = (h: number) => `${h % 12 || 12} ${h < 12 || h === 24 ? 'am' : 
 /** A timeline from 6 am to midnight with events and timed tasks. */
 export function DayView({ day, onOpenEvent, onOpenTask, onNewAt }: Props) {
   const { allDay, untimedTasks, blocks } = useDayItems(day);
+  const { list: special, lang } = useSpecial(day);
   const events = useEventsStore((s) => s.events);
   const tasks = useTasksStore((s) => s.tasks);
   const scroller = useRef<HTMLDivElement>(null);
@@ -54,8 +58,17 @@ export function DayView({ day, onOpenEvent, onOpenTask, onNewAt }: Props) {
 
   return (
     <div className="dayview">
-      {(allDay.length > 0 || untimedTasks.length > 0) && (
+      {(allDay.length > 0 || untimedTasks.length > 0 || special.length > 0) && (
         <div className="dayview-allday">
+          {special.map((sp) => (
+            <p
+              key={sp.id}
+              className="agenda-special"
+              style={{ '--sp': KINDS[sp.kind].color } as React.CSSProperties}
+            >
+              <i className="special-dot" /> {nameIn(sp, lang)}
+            </p>
+          ))}
           {allDay.map((ev) => (
             <button
               key={ev.id}

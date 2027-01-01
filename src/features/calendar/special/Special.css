@@ -1,0 +1,130 @@
+.special-soon {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.special-soon li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 7px 0 7px 10px;
+  border-left: 3px solid var(--sp);
+}
+
+.special-date {
+  display: grid;
+  min-width: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.special-date small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.special-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.special-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sp);
+}
+
+.special-kinds .chip[aria-pressed='false'] {
+  opacity: 0.55;
+}
+
+.bday-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.bday-form input:not([type='checkbox']) {
+  flex: 1 1 140px;
+}
+
+.bday-list {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bday-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.bday-list b {
+  flex: 1;
+}
+
+.bday-list span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* On the month grid: a tiny coloured label under the day number */
+.month-special {
+  max-width: 100%;
+  padding: 0 3px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--sp) 16%, transparent);
+  color: var(--sp);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.month-num small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.agenda-special {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--sp);
+  font-weight: 700;
+}
+
+.agenda-special small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .month-special {
+    font-size: 0.5rem;
+  }
+}
+
+/* Room for the label: cells grow a little instead of staying perfect squares */
+.monthview .month-cell {
+  aspect-ratio: auto;
+  min-height: 60px;
+  grid-auto-rows: max-content;
+  padding-bottom: 4px;
+}
