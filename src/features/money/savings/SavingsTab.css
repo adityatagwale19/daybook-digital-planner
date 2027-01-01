@@ -1,0 +1,250 @@
+.savings-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+
+.savings-preview {
+  margin: var(--space-3) 0;
+}
+
+.savings-preview b {
+  background: linear-gradient(transparent 55%, color-mix(in srgb, var(--hl) 75%, transparent) 55%);
+}
+
+.savings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.savings-head h2 {
+  font-size: 1.35rem;
+}
+
+.savings-stats {
+  display: flex;
+  gap: var(--space-5);
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.savings-stats div {
+  display: grid;
+}
+
+.savings-stats b {
+  font-family: var(--f-head);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.savings-stats small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.savings-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: color-mix(in srgb, var(--hl) 35%, var(--card));
+}
+
+.savings-today.is-done {
+  background: var(--card);
+}
+
+.savings-today .hand {
+  font-size: 1.3rem;
+}
+
+.savings-today b {
+  flex: 1;
+  font-family: var(--f-head);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.savings-chart {
+  width: 100%;
+  height: 130px;
+  margin: var(--space-2) 0;
+  overflow: visible;
+}
+
+.sc-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.sc-plan {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.sc-got {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.sc-area {
+  fill: color-mix(in srgb, var(--hl) 55%, transparent);
+}
+
+.sc-today {
+  stroke: var(--bad);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.savings-grid-wrap summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-weight: 700;
+}
+
+.savings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.savings-grid button {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.savings-grid button.is-done {
+  background: var(--hl);
+  border-color: var(--ink);
+  color: #1f1b16;
+  text-decoration: line-through;
+}
+
+.savings-grid button.is-today {
+  box-shadow: 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+
+.savings-grid.box button {
+  border-radius: 50%;
+}
+
+.loan-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 90px auto auto;
+  gap: var(--space-2);
+  align-items: center;
+  margin: var(--space-3) 0;
+}
+
+@media (max-width: 600px) {
+  .loan-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .loan-form .segmented {
+    grid-column: 1 / -1;
+  }
+}
+
+.loan-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loan-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.loan-list li b {
+  flex: 1;
+}
+
+.loan-list li.is-done {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.loan-list .chip.lent {
+  background: var(--hl);
+  color: #1f1b16;
+}
+
+.sc-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.sc-key {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin: 0 3px 3px 8px;
+  border-top: 2.5px solid var(--acc);
+}
+
+.sc-key.plan {
+  border-top: 1.5px dashed var(--muted);
+}
+
+.savings-miles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.savings-miles li {
+  display: grid;
+  padding: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.savings-miles li.is-done {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--hl);
+  color: #1f1b16;
+}
+
+.savings-miles b {
+  font-size: 0.92rem;
+}
+
+.savings-miles small {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
