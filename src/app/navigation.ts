@@ -1,5 +1,6 @@
 import {
   Bell,
+  Route,
   BookHeart,
   BookOpen,
   Library,
@@ -283,6 +284,16 @@ export const NAV_ITEMS: NavItem[] = [
     sticker: 'chat',
     color: '#6B3FE0',
     blurb: 'Ask your planner anything',
+  },
+  {
+    path: 'roadmaps',
+    label: 'Roadmaps',
+    icon: Route,
+    group: 'life',
+    day: 7,
+    sticker: 'rocket',
+    color: '#E0652B',
+    blurb: 'Learn anything level by level, with XP and badges',
   },
   {
     path: 'learn',
