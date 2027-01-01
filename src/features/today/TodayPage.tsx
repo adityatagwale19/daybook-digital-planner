@@ -1,3 +1,8 @@
+import { Fragment, type ReactNode } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
+import { Sheet } from '@/components/Sheet';
+import { cardOrder, type TodayCardId } from './layout';
+import { TodayLayoutEditor } from './TodayLayoutEditor';
 import { useState } from 'react';
 import { BreakFreeToday } from '@/features/breakfree/BreakFreeToday';
 import { Link } from 'react-router';
@@ -37,6 +42,8 @@ function cheer(done: number, total: number): string {
   return `${total - done} to go. One thing at a time.`;
 }
 
+const NO_CARDS: string[] = [];
+
 export function TodayPage() {
   const name = useAppStore((s) => s.profile.name);
   const tasks = useTasksStore((s) => s.tasks);
@@ -46,6 +53,9 @@ export function TodayPage() {
 
   const [editing, setEditing] = useState<Task | null>(null);
   const [notice, setNotice] = useState('');
+  const [arranging, setArranging] = useState(false);
+  const order = cardOrder(useAppStore((s) => s.settings.todayCards));
+  const off = useAppStore((s) => s.settings.todayOff) ?? NO_CARDS;
 
   const now = new Date();
   const day = today();
@@ -65,25 +75,12 @@ export function TodayPage() {
     setNotice(ok ? '' : `Top 3 is full. Remove one first.`);
   };
 
-  return (
-    <>
-      <TodayHero
-        greeting={`${greeting(now.getHours())}${name ? `, ${name}` : ''}`}
-        day={day}
-        done={allDone}
-        total={allTotal}
-        habitsPlanned={planned.length}
-        habitsDone={habitsDone}
-        cheer={cheer(allDone, allTotal)}
-        upNext={upNext ? { title: upNext.title, time: upNext.time! } : undefined}
-        nextTask={[...top, ...due].find((t) => !t.done)?.title}
-      />
-
-      <DayScoreCard day={day} />
-      <RitualCard day={day} />
-      <LateTasks day={day} />
-      <ReviewToday day={day} />
-
+  const cards: Record<TodayCardId, ReactNode> = {
+    score: <DayScoreCard day={day} />,
+    rituals: <RitualCard day={day} />,
+    late: <LateTasks day={day} />,
+    review: <ReviewToday day={day} />,
+    top: (
       <Card title={`Top ${TOP_LIMIT}`}>
         {top.length === 0 ? (
           <p className="today-empty">
@@ -109,7 +106,8 @@ export function TodayPage() {
           </p>
         )}
       </Card>
-
+    ),
+    tasks: (
       <Card title="Today’s tasks">
         <QuickAdd />
         {due.length === 0 ? (
@@ -131,14 +129,44 @@ export function TodayPage() {
           All tasks
         </Link>
       </Card>
-
-      <HabitsToday />
+    ),
+    habits: <HabitsToday />,
+    wellbeing: (
       <div className="today-pair">
         <WaterCard day={day} />
         <CheckInCard day={day} />
       </div>
-      <MoneyToday />
-      <BreakFreeToday />
+    ),
+    money: <MoneyToday />,
+    breakfree: <BreakFreeToday />,
+  };
+
+  return (
+    <>
+      <TodayHero
+        greeting={`${greeting(now.getHours())}${name ? `, ${name}` : ''}`}
+        day={day}
+        done={allDone}
+        total={allTotal}
+        habitsPlanned={planned.length}
+        habitsDone={habitsDone}
+        cheer={cheer(allDone, allTotal)}
+        upNext={upNext ? { title: upNext.title, time: upNext.time! } : undefined}
+        nextTask={[...top, ...due].find((t) => !t.done)?.title}
+      />
+
+      {order
+        .filter((id) => !off.includes(id))
+        .map((id) => (
+          <Fragment key={id}>{cards[id]}</Fragment>
+        ))}
+
+      <button type="button" className="link-btn today-arrange" onClick={() => setArranging(true)}>
+        <SlidersHorizontal size={15} aria-hidden /> Arrange Today
+      </button>
+      <Sheet open={arranging} title="Arrange Today" onClose={() => setArranging(false)}>
+        <TodayLayoutEditor />
+      </Sheet>
 
       <TaskEditor open={editing !== null} task={editing} onClose={() => setEditing(null)} />
     </>

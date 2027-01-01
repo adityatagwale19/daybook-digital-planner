@@ -30,9 +30,11 @@ export function AppShell() {
   );
   useShortcuts(actions);
   const textSize = useAppStore((s) => s.settings.textSize ?? 'normal');
+  const density = useAppStore((s) => s.settings.density ?? 'normal');
   useEffect(() => {
     document.documentElement.dataset.text = textSize;
-  }, [textSize]);
+    document.documentElement.dataset.density = density;
+  }, [textSize, density]);
 
   return (
     <div className="shell">

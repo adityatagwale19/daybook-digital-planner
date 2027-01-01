@@ -4,6 +4,7 @@ import { ACCENTS, type AccentId, type ColorMode } from '@/lib/theme';
 import { useAppStore } from '@/store';
 import { BackupCard } from '@/features/backup/BackupCard';
 import { SecurityCard } from './SecurityCard';
+import { RolesCard } from './RolesCard';
 import { PagesCard } from './PagesCard';
 import { CustomiseCard } from './CustomiseCard';
 import { InstallCard } from './InstallCard';
@@ -53,6 +54,7 @@ export function SettingsPage() {
         </div>
       </Card>
 
+      <RolesCard />
       <CustomiseCard />
 
       <InstallCard />

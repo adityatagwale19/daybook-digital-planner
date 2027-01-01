@@ -19,6 +19,13 @@ export interface Settings extends ThemeSettings {
   textSize?: 'small' | 'normal' | 'large';
   /** Bottom-bar tabs on phones (two on each side of the + button). */
   tabs?: string[];
+  /** Order of the cards on Today, and the ones turned off. */
+  todayCards?: string[];
+  todayOff?: string[];
+  /** How much space between things. */
+  density?: 'compact' | 'normal' | 'comfy';
+  /** What the person does: student, office… Picks pages, tabs and Today cards. */
+  roles?: string[];
 }
 
 /** A salted PIN hash. The PIN itself is never stored. */

@@ -1011,3 +1011,134 @@ textarea.lined {
 :root[data-text='large'] {
   font-size: 18px;
 }
+
+/* On/off switch: a checkbox styled as a toggle */
+.switch {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch span {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--card);
+  pointer-events: none;
+  transition: background var(--dur);
+}
+
+.switch span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform var(--dur);
+}
+
+.switch input:checked + span {
+  background: var(--hl);
+}
+
+.switch input:checked + span::after {
+  transform: translateX(18px);
+  background: #1f1b16;
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Spacing: everything built on the space tokens gets tighter or roomier */
+:root[data-density='compact'] {
+  --space-2: 6px;
+  --space-3: 9px;
+  --space-4: 12px;
+  --space-5: 18px;
+  --space-6: 24px;
+}
+
+:root[data-density='comfy'] {
+  --space-2: 10px;
+  --space-3: 15px;
+  --space-4: 20px;
+  --space-5: 30px;
+  --space-6: 40px;
+}
+
+.today-arrange {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--space-4) auto;
+}
+
+.today-layout {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.today-layout-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 0;
+}
+
+.today-layout-row.is-off span:first-child {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.role-chip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--card);
+  text-align: left;
+}
+
+.role-chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.role-chip span {
+  grid-row: span 2;
+  font-size: 1.5rem;
+}
+
+.role-chip small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
