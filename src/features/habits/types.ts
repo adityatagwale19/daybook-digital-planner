@@ -8,6 +8,8 @@ export interface Habit {
   /** First day it counts from, YYYY-MM-DD. */
   created: string;
   archived: boolean;
+  /** Habit stacking: the cue it follows, e.g. "I pour my morning tea". */
+  after?: string;
 }
 
 /** Which habits were done on each day: { 'YYYY-MM-DD': [habitId] } */

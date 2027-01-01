@@ -21,6 +21,7 @@ import { HABIT_SUGGESTIONS, type Habit } from './types';
 import { Scene } from '@/features/today/Scene';
 import { phaseOf } from '@/features/today/scene';
 import '@/features/today/Scene.css';
+import { HabitTemplates } from './HabitTemplates';
 import './HabitsPage.css';
 import { celebrateHabit } from '@/features/celebrate/cheers';
 
@@ -103,6 +104,8 @@ export function HabitsPage() {
         </Card>
       )}
 
+      <HabitTemplates />
+
       <div className="habit-list">
         {active.map((h) => {
           const planned = isPlanned(h, day);
@@ -140,6 +143,7 @@ export function HabitsPage() {
 
                 <button type="button" className="habit-info" onClick={() => setEditing(h)}>
                   <b>{h.name}</b>
+                  {h.after && <span className="habit-after hand">After I {h.after}</span>}
                   <small>
                     {planned ? daysLabel(h.days) : `Rest day · ${daysLabel(h.days)}`}
                     {rested && <span className="habit-rest"> · 🛟 Rest pass used this week</span>}

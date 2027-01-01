@@ -39,6 +39,7 @@ const SelfCarePage = page(() => import('@/features/selfcare/SelfCarePage'), 'Sel
 const RulesPage = page(() => import('@/features/rules/RulesPage'), 'RulesPage');
 const ManifestPage = page(() => import('@/features/manifest/ManifestPage'), 'ManifestPage');
 const IdeasPage = page(() => import('@/features/ideas/IdeasPage'), 'IdeasPage');
+const TimelinePage = page(() => import('@/features/timeline/TimelinePage'), 'TimelinePage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -70,6 +71,7 @@ const BUILT: Record<string, React.ReactNode> = {
   rules: <RulesPage />,
   manifest: <ManifestPage />,
   ideas: <IdeasPage />,
+  timeline: <TimelinePage />,
   settings: <SettingsPage />,
 };
 

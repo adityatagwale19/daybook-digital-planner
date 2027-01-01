@@ -48,6 +48,7 @@ function HabitForm({
   const [name, setName] = useState(habit?.name ?? preset?.name ?? '');
   const [icon, setIcon] = useState(habit?.icon ?? preset?.icon ?? HABIT_ICONS[0]);
   const [days, setDays] = useState<number[]>(habit?.days ?? [0, 1, 2, 3, 4, 5, 6]);
+  const [after, setAfter] = useState(habit?.after ?? '');
 
   const toggleDay = (d: number) =>
     setDays((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]));
@@ -55,8 +56,9 @@ function HabitForm({
   const save = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || days.length === 0) return;
-    if (habit) updateHabit(habit.id, { name: name.trim(), icon, days });
-    else addHabit({ name, icon, days });
+    const cue = after.trim() || undefined;
+    if (habit) updateHabit(habit.id, { name: name.trim(), icon, days, after: cue });
+    else addHabit({ name, icon, days, after: cue });
     onDone();
   };
 
@@ -87,6 +89,17 @@ function HabitForm({
           placeholder="Read 10 pages"
           autoFocus
           required
+        />
+      </label>
+
+      <label className="field">
+        After I…{' '}
+        <small className="settings-note">(optional: stack it on something you already do)</small>
+        <input
+          value={after}
+          maxLength={60}
+          onChange={(e) => setAfter(e.target.value)}
+          placeholder="pour my morning tea"
         />
       </label>
 

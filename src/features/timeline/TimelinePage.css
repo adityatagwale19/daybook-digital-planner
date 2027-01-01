@@ -1,0 +1,166 @@
+.orbit-wrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 760px) {
+  .orbit-wrap {
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    align-items: center;
+  }
+}
+
+.orbit {
+  width: min(100%, 380px);
+  overflow: visible;
+}
+
+.orbit-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 8%, transparent);
+  stroke-width: 12;
+}
+
+.orbit-night {
+  fill: none;
+  stroke: color-mix(in srgb, var(--violet) 18%, transparent);
+  stroke-width: 6;
+}
+
+.orbit-tick {
+  stroke: color-mix(in srgb, var(--ink) 35%, transparent);
+  stroke-width: 0.8;
+}
+
+.orbit-hour {
+  font-size: 7px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+.orbit-block {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: butt;
+}
+
+.orbit-block.event {
+  stroke: var(--sky);
+}
+
+.orbit-block.task {
+  stroke: var(--ink);
+}
+
+.orbit-block.focus {
+  stroke: var(--acc-2);
+}
+
+.orbit-done {
+  fill: var(--card);
+  stroke: var(--acc);
+  stroke-width: 1.6;
+}
+
+.orbit-hand {
+  stroke: var(--bad);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.orbit-pin {
+  fill: var(--bad);
+}
+
+.orbit-now {
+  font-family: var(--f-head);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.orbit-legend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.orbit-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border-radius: 4px;
+}
+
+.orbit-legend .event {
+  background: var(--sky);
+}
+
+.orbit-legend .task {
+  background: var(--ink);
+}
+
+.orbit-legend .focus {
+  background: var(--acc-2);
+}
+
+.orbit-legend .done {
+  border: 2px solid var(--acc);
+  border-radius: 50%;
+}
+
+.block-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.block-list li.is-done .block-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.block-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.block-time {
+  width: 72px;
+  font-family: var(--f-hand);
+  font-size: 1.2rem;
+  color: var(--acc-ink);
+}
+
+.block-list input[type='time'],
+.block-list select {
+  width: auto;
+  padding: 6px 8px;
+}
+
+.block-list .btn {
+  padding: 6px 10px;
+}
+
+.block-head {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 1.1rem;
+}
