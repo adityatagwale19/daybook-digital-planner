@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Delete } from 'lucide-react';
+import { Delete, LockKeyhole } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { lockoutSeconds, verifyPin } from '@/lib/crypto/pin';
 import { useAppStore } from '@/store';
@@ -9,7 +9,13 @@ import './LockScreen.css';
 const TRIES_PER_ROUND = 5;
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
 
-export function LockScreen() {
+interface Props {
+  /** Set when asking for the PIN to open one locked page instead of the whole app. */
+  page?: string;
+  onUnlock?: () => void;
+}
+
+export function LockScreen({ page, onUnlock }: Props = {}) {
   const pin = useAppStore((s) => s.security.pin);
   const security = useAppStore((s) => s.security);
   const updateSecurity = useAppStore((s) => s.updateSecurity);
@@ -40,7 +46,8 @@ export function LockScreen() {
 
       if (ok) {
         updateSecurity({ failedTries: 0, strikes: 0, lockedUntil: 0 });
-        setUnlocked(true);
+        if (onUnlock) onUnlock();
+        else setUnlocked(true);
         return;
       }
 
@@ -60,7 +67,7 @@ export function LockScreen() {
         setError(`Wrong PIN. ${TRIES_PER_ROUND - failedTries} tries left.`);
       }
     },
-    [pin, security.failedTries, security.strikes, updateSecurity, setUnlocked],
+    [pin, security.failedTries, security.strikes, updateSecurity, setUnlocked, onUnlock],
   );
 
   const press = useCallback(
@@ -91,9 +98,16 @@ export function LockScreen() {
   if (!pin) return null;
 
   return (
-    <div className="lock" role="dialog" aria-modal="true" aria-labelledby="lock-title">
-      <Logo size={48} />
-      <h1 id="lock-title">{name ? `Welcome back, ${name}` : 'Welcome back'}</h1>
+    <div
+      className={page ? 'lock lock-page' : 'lock'}
+      role={page ? 'region' : 'dialog'}
+      aria-modal={page ? undefined : true}
+      aria-labelledby="lock-title"
+    >
+      {page ? <LockKeyhole size={40} aria-hidden /> : <Logo size={48} />}
+      <h1 id="lock-title">
+        {page ? `${page} is locked` : name ? `Welcome back, ${name}` : 'Welcome back'}
+      </h1>
       <p className="lock-hint">{checking ? 'Checking…' : 'Enter your PIN'}</p>
 
       <div className="lock-dots" aria-label={`${entry.length} of ${pin.length} digits entered`}>

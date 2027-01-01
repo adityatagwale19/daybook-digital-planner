@@ -1,3 +1,5 @@
+import { useAppStore } from '@/store';
+import { useLockStore } from '@/features/lock/lockStore';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
@@ -24,6 +26,8 @@ interface Hit {
  * One search box for the whole planner: pages, tasks, notes, diary, ideas, goals, habits,
  * lists and books. Everything is searched on this device; nothing is sent anywhere.
  */
+const NONE: string[] = [];
+
 export function SearchSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Sheet open={open} title="Search everything" onClose={onClose}>
@@ -49,6 +53,9 @@ function SearchBody({ onClose }: { onClose: () => void }) {
   const habits = useHabitsStore((s) => s.habits);
   const lists = useListsStore((s) => s.items);
   const books = useBooks((s) => s.items);
+  const locked = useAppStore((s) => s.settings.lockedPages ?? NONE);
+  const hasPin = useAppStore((s) => s.security.pin !== null);
+  const openPages = useLockStore((s) => s.openPages);
 
   const hits = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -112,8 +119,14 @@ function SearchBody({ onClose }: { onClose: () => void }) {
         .filter((b) => has(b.title, b.author))
         .map((b) => ({ kind: 'Book', title: b.title, detail: b.author, to: '/books' })),
     ];
-    return all.slice(0, 40);
-  }, [q, tasks, notes, diary, ideas, goals, habits, lists, books]);
+    // Content from locked pages stays hidden until that page is opened with the PIN
+    const hidden = (h: Hit) =>
+      h.kind !== 'Page' &&
+      hasPin &&
+      locked.includes(h.to.slice(1)) &&
+      !openPages.includes(h.to.slice(1));
+    return all.filter((h) => !hidden(h)).slice(0, 40);
+  }, [q, tasks, notes, diary, ideas, goals, habits, lists, books, locked, openPages, hasPin]);
 
   return (
     <div className="search">

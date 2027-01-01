@@ -10,6 +10,7 @@ import { SearchSheet } from '@/features/search/SearchSheet';
 import { ShortcutsHelp } from '@/features/search/ShortcutsHelp';
 import { useShortcuts } from '@/features/search/useShortcuts';
 import { UndoBar } from '@/features/undo/UndoBar';
+import { PageGate } from '@/features/lock/PageGate';
 
 /** Layout for every page: sidebar on laptops, bottom bar on phones. */
 export function AppShell() {
@@ -40,7 +41,9 @@ export function AppShell() {
       <Sidebar onCreate={open} onSearch={() => setSearching(true)} />
       <main id="main" className="shell-main" tabIndex={-1}>
         <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
-          <Outlet />
+          <PageGate>
+            <Outlet />
+          </PageGate>
         </Suspense>
       </main>
       <BottomNav onCreate={open} />

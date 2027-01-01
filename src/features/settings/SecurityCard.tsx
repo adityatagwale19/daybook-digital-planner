@@ -3,6 +3,49 @@ import { Card } from '@/components/Card';
 import { createPinHash, isValidPin } from '@/lib/crypto/pin';
 import { useAppStore } from '@/store';
 import { useLockStore } from '@/features/lock/lockStore';
+import { NAV_ITEMS } from '@/app/navigation';
+
+const NONE: string[] = [];
+
+/** Pages that can't be locked: you need them to get around or to unlock. */
+const NOT_LOCKABLE = new Set(['', 'today', 'settings', 'more']);
+
+/** Pick pages that ask for the PIN every time, like the diary or the vision board. */
+function LockPages() {
+  const locked = useAppStore((s) => s.settings.lockedPages ?? NONE);
+  const updateSettings = useAppStore((s) => s.updateSettings);
+  const lockPages = useLockStore((s) => s.lockPages);
+  const toggle = (path: string) =>
+    updateSettings({
+      lockedPages: locked.includes(path) ? locked.filter((p) => p !== path) : [...locked, path],
+    });
+  return (
+    <div className="field">
+      Ask for the PIN on these pages
+      <p className="settings-note">
+        Even when the app is open, these pages stay locked until you enter your PIN.
+      </p>
+      <div className="tag-filter lock-pages">
+        {NAV_ITEMS.filter((n) => !NOT_LOCKABLE.has(n.path)).map((n) => (
+          <button
+            key={n.path}
+            type="button"
+            className="chip"
+            aria-pressed={locked.includes(n.path)}
+            onClick={() => toggle(n.path)}
+          >
+            {n.label}
+          </button>
+        ))}
+      </div>
+      {locked.length > 0 && (
+        <button type="button" className="btn ghost" onClick={lockPages}>
+          Lock them again now
+        </button>
+      )}
+    </div>
+  );
+}
 
 const AUTO_LOCK_OPTIONS = [
   { minutes: 0, label: 'Right away' },
@@ -100,6 +143,8 @@ export function SecurityCard() {
           {message}
         </p>
       )}
+
+      {hasPin && <LockPages />}
 
       {hasPin && (
         <label className="settings-row">

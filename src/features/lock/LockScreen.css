@@ -79,3 +79,12 @@
 .lock-key:disabled {
   opacity: 0.4;
 }
+
+/* Asking for the PIN to open one page: sits inside the page, not over the whole app */
+.lock.lock-page {
+  position: static;
+  z-index: auto;
+  min-height: 70vh;
+  padding: var(--space-5) var(--space-3);
+  background: transparent;
+}
