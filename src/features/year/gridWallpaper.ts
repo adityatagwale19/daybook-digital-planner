@@ -1,20 +1,15 @@
-import {
-  actionAtCell,
-  AREA_COLORS,
-  areaAtBlock,
-  areaComplete,
-  gridTotals,
-  type PlanGrid,
-} from './planGrid';
+import { actionAtCell, areaAtBlock, areaComplete, gridTotals, type PlanGrid } from './planGrid';
 
 /*
  * Draws the plan grid as a picture: a 9:16 phone wallpaper or a 1:1 Instagram post.
- * Plain canvas drawing, no libraries. Done squares show a tick in their area's colour.
+ * Drawn like a printed planner page: cream paper, thin lines, thick block lines, serif type.
+ * Done squares get a lime highlight and a tick.
  */
 
 export type WallpaperShape = 'phone' | 'post';
 
-const FONT = "'Plus Jakarta Sans Variable', system-ui, sans-serif";
+const FONT = "'Fraunces Variable', Georgia, serif";
+const LIME = '#DDF247';
 
 /** Splits text into lines that fit a width, at most `max` lines. */
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, max: number) {
@@ -57,18 +52,6 @@ function drawText(
   lines.forEach((l, i) => ctx.fillText(l, cx, cy + (i - (lines.length - 1) / 2) * lh));
 }
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-}
-
 export async function drawWallpaper(grid: PlanGrid, shape: WallpaperShape, dark: boolean) {
   await document.fonts?.ready;
   const W = 1080;
@@ -78,87 +61,66 @@ export async function drawWallpaper(grid: PlanGrid, shape: WallpaperShape, dark:
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
 
-  // Background and aurora
-  const ink = dark ? '#EEF0FF' : '#15172E';
-  const muted = dark ? '#A2A6CC' : '#5C6080';
-  ctx.fillStyle = dark ? '#0E1024' : '#F3F4F9';
+  const ink = dark ? '#F1ECE2' : '#1F1B16';
+  const paper = dark ? '#201D19' : '#EFEBE3';
+  const line = dark ? 'rgba(241,236,226,0.22)' : 'rgba(31,27,22,0.22)';
+  const muted = dark ? '#B3AA9C' : '#6E665B';
+  ctx.fillStyle = paper;
   ctx.fillRect(0, 0, W, H);
-  const glows: [number, number, string][] = dark
-    ? [
-        [0.1, 0.08, '#5B3FD6'],
-        [0.95, 0.3, '#0F8F88'],
-        [0.05, 0.85, '#8A3F5A'],
-        [0.9, 0.98, '#2F4FB0'],
-      ]
-    : [
-        [0.1, 0.08, '#C9B8FF'],
-        [0.95, 0.3, '#9FE7E0'],
-        [0.05, 0.85, '#FFD6BF'],
-        [0.9, 0.98, '#BFD2FF'],
-      ];
-  for (const [gx, gy, c] of glows) {
-    const g = ctx.createRadialGradient(gx * W, gy * H, 0, gx * W, gy * H, W * 0.6);
-    g.addColorStop(0, c + (dark ? '88' : 'cc'));
-    g.addColorStop(1, c + '00');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-  }
 
   // Grid placement: phone leaves room at the top for the lock-screen clock
-  const pad = 48;
+  const pad = shape === 'phone' ? 48 : 40;
   const size = W - pad * 2;
   const top = shape === 'phone' ? 620 : pad;
-  const gap = 10;
-  const block = (size - gap * 2) / 3;
-  const cell = (block - 8) / 3;
+  const block = size / 3;
+  const cell = block / 3;
   const { done, planned } = gridTotals(grid);
 
   if (shape === 'phone') {
-    drawText(ctx, `${done} of ${planned} done`, W / 2, top - 60, W - 200, 34, 700, muted);
+    drawText(ctx, `${done} of ${planned} done`, W / 2, top - 60, W - 200, 36, 600, muted);
   }
 
   for (let b = 0; b < 9; b++) {
-    const bx = pad + (b % 3) * (block + gap);
-    const by = top + Math.floor(b / 3) * (block + gap);
+    const bx = pad + (b % 3) * block;
+    const by = top + Math.floor(b / 3) * block;
     const ai = areaAtBlock(b);
-    ctx.fillStyle = dark ? 'rgba(30,33,66,0.72)' : 'rgba(255,255,255,0.72)';
-    roundRect(ctx, bx, by, block, block, 26);
-    ctx.fill();
 
-    if (ai === -1) {
-      drawText(
-        ctx,
-        grid.title || 'My plan',
-        bx + block / 2,
-        by + block / 2 - 20,
-        block - 40,
-        50,
-        800,
-        ink,
-      );
-      drawText(ctx, `${done} / ${planned}`, bx + block / 2, by + block - 50, block, 28, 700, muted);
-      continue;
-    }
+    // The centre block is drawn after the lines
+    if (ai === -1) continue;
     const area = grid.areas[ai];
-    const color = AREA_COLORS[ai % AREA_COLORS.length];
     for (let c = 0; c < 9; c++) {
-      const cx = bx + 4 + (c % 3) * cell;
-      const cy = by + 4 + Math.floor(c / 3) * cell;
+      const cx = bx + (c % 3) * cell;
+      const cy = by + Math.floor(c / 3) * cell;
       const xi = actionAtCell(c);
       if (xi === -1) {
-        ctx.fillStyle = color;
-        roundRect(ctx, cx + 3, cy + 3, cell - 6, cell - 6, 16);
-        ctx.fill();
-        const label = areaComplete(area) ? `★ ${area.name}` : area.name;
-        drawText(ctx, label, cx + cell / 2, cy + cell / 2, cell - 14, 19, 800, '#fff');
+        if (areaComplete(area)) {
+          ctx.fillStyle = LIME;
+          ctx.fillRect(cx + 6, cy + 6, cell - 12, cell - 12);
+        }
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(cx + 6, cy + 6, cell - 12, cell - 12);
+        drawText(
+          ctx,
+          area.name,
+          cx + cell / 2,
+          cy + cell / 2,
+          cell - 22,
+          22,
+          700,
+          areaComplete(area) ? '#1F1B16' : ink,
+        );
         continue;
       }
       const action = area.actions[xi];
       if (!action?.text.trim()) continue;
       if (action.done) {
-        ctx.fillStyle = color + (dark ? '55' : '33');
-        roundRect(ctx, cx + 3, cy + 3, cell - 6, cell - 6, 14);
-        ctx.fill();
+        ctx.fillStyle = LIME + 'CC';
+        ctx.fillRect(cx, cy, cell, cell);
+        ctx.fillStyle = '#1F1B16';
+        ctx.font = `800 16px ${FONT}`;
+        ctx.textAlign = 'right';
+        ctx.fillText('✓', cx + cell - 6, cy + 16);
       }
       drawText(
         ctx,
@@ -166,18 +128,62 @@ export async function drawWallpaper(grid: PlanGrid, shape: WallpaperShape, dark:
         cx + cell / 2,
         cy + cell / 2,
         cell - 14,
-        16,
-        action.done ? 700 : 600,
-        ink,
+        17,
+        400,
+        action.done ? '#1F1B16' : ink,
       );
-      if (action.done) {
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(cx + cell - 16, cy + 16, 9, 0, Math.PI * 2);
-        ctx.fill();
-      }
     }
   }
+
+  // Lines: thin between squares, thick between blocks and round the edge
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 1.5;
+  for (let i = 1; i < 9; i++) {
+    if (i % 3 === 0) continue;
+    ctx.beginPath();
+    ctx.moveTo(pad + i * cell, top);
+    ctx.lineTo(pad + i * cell, top + size);
+    ctx.moveTo(pad, top + i * cell);
+    ctx.lineTo(pad + size, top + i * cell);
+    ctx.stroke();
+  }
+  // The centre block has no inner lines
+  ctx.fillStyle = dark ? '#2A2621' : '#F7F4EE';
+  ctx.fillRect(pad + block + 2, top + block + 2, block - 4, block - 4);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(pad + block + 12, top + block + 12, block - 24, block - 24);
+  drawText(
+    ctx,
+    (grid.title || 'My plan').toUpperCase(),
+    pad + block * 1.5,
+    top + block * 1.5 - 8,
+    block - 60,
+    62,
+    700,
+    ink,
+  );
+  drawText(
+    ctx,
+    `${done} / ${planned}`,
+    pad + block * 1.5,
+    top + block * 2 - 42,
+    block,
+    22,
+    600,
+    muted,
+  );
+  ctx.lineWidth = 4;
+  for (let i = 1; i < 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(pad + i * block, top);
+    ctx.lineTo(pad + i * block, top + size);
+    ctx.moveTo(pad, top + i * block);
+    ctx.lineTo(pad + size, top + i * block);
+    ctx.stroke();
+  }
+  ctx.lineWidth = 7;
+  ctx.strokeRect(pad, top, size, size);
 
   if (shape === 'phone') {
     drawText(ctx, 'Made with Daybook', W / 2, H - 130, W, 26, 600, muted);

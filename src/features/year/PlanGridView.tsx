@@ -153,7 +153,7 @@ function Grid({
                     <button
                       key={c}
                       type="button"
-                      className="mcell marea"
+                      className={`mcell marea${a.name.length > 9 ? ' long' : ''}`}
                       onClick={() => openArea(ai, 0)}
                       style={
                         {

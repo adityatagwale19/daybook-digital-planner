@@ -90,7 +90,7 @@ export function starterGrid(year: number): PlanGrid {
         'Make memories',
         'Bucket list',
       ]),
-      area('Money', [
+      area('Finances', [
         'Money goals',
         'Emergency fund',
         'More income',
