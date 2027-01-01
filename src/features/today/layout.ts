@@ -1,5 +1,6 @@
 /** The cards on Today, in their default order. The greeting at the top always stays first. */
 export const TODAY_CARDS = [
+  { id: 'manifesto', label: 'My manifesto' },
   { id: 'score', label: 'Day score' },
   { id: 'rituals', label: 'Morning plan and evening shutdown' },
   { id: 'late', label: 'Late tasks' },
@@ -18,7 +19,10 @@ const ALL = TODAY_CARDS.map((c) => c.id) as TodayCardId[];
 /** The saved order, with any new cards added at the end and unknown ones dropped. */
 export function cardOrder(saved: string[] | undefined): TodayCardId[] {
   const known = (saved ?? []).filter((id): id is TodayCardId => (ALL as string[]).includes(id));
-  return [...known, ...ALL.filter((id) => !known.includes(id))];
+  const missing = ALL.filter((id) => !known.includes(id));
+  // The manifesto is for the morning, so it joins at the top even for a saved layout
+  const first = missing.filter((id) => id === 'manifesto');
+  return [...first, ...known, ...missing.filter((id) => id !== 'manifesto')];
 }
 
 export type Density = 'compact' | 'normal' | 'comfy';
@@ -47,7 +51,7 @@ export const ROLES = {
       'lists',
     ],
     tabs: ['today', 'study', 'todo'],
-    cards: ['top', 'tasks', 'score', 'habits', 'wellbeing', 'rituals', 'late'],
+    cards: ['manifesto', 'top', 'tasks', 'score', 'habits', 'wellbeing', 'rituals', 'late'],
   },
   office: {
     emoji: '💼',
@@ -68,7 +72,17 @@ export const ROLES = {
       'reminders',
     ],
     tabs: ['today', 'todo', 'work'],
-    cards: ['top', 'tasks', 'rituals', 'late', 'score', 'habits', 'wellbeing', 'money'],
+    cards: [
+      'manifesto',
+      'top',
+      'tasks',
+      'rituals',
+      'late',
+      'score',
+      'habits',
+      'wellbeing',
+      'money',
+    ],
   },
   leader: {
     emoji: '🚀',
@@ -89,7 +103,7 @@ export const ROLES = {
       'year',
     ],
     tabs: ['today', 'lead', 'todo'],
-    cards: ['top', 'tasks', 'rituals', 'score', 'late', 'review'],
+    cards: ['manifesto', 'top', 'tasks', 'rituals', 'score', 'late', 'review'],
   },
   creator: {
     emoji: '🎬',
@@ -108,7 +122,7 @@ export const ROLES = {
       'timeline',
     ],
     tabs: ['today', 'creator', 'todo'],
-    cards: ['top', 'tasks', 'score', 'habits', 'rituals'],
+    cards: ['manifesto', 'top', 'tasks', 'score', 'habits', 'rituals'],
   },
   freelance: {
     emoji: '🧑‍💻',
@@ -127,7 +141,7 @@ export const ROLES = {
       'reminders',
     ],
     tabs: ['today', 'todo', 'money'],
-    cards: ['top', 'tasks', 'late', 'money', 'score', 'habits'],
+    cards: ['manifesto', 'top', 'tasks', 'late', 'money', 'score', 'habits'],
   },
   home: {
     emoji: '🏡',
@@ -146,7 +160,7 @@ export const ROLES = {
       'reminders',
     ],
     tabs: ['today', 'todo', 'lists'],
-    cards: ['top', 'tasks', 'habits', 'wellbeing', 'money', 'score'],
+    cards: ['manifesto', 'top', 'tasks', 'habits', 'wellbeing', 'money', 'score'],
   },
   growth: {
     emoji: '🌱',
@@ -167,7 +181,7 @@ export const ROLES = {
       'books',
     ],
     tabs: ['today', 'habits', 'goals'],
-    cards: ['score', 'rituals', 'top', 'habits', 'wellbeing', 'tasks', 'breakfree'],
+    cards: ['manifesto', 'score', 'rituals', 'top', 'habits', 'wellbeing', 'tasks', 'breakfree'],
   },
 } as const;
 

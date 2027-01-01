@@ -377,6 +377,16 @@ export const NAV_ITEMS: NavItem[] = [
     blurb: 'Guided questions that end in one next step',
   },
   {
+    path: 'manifesto',
+    label: 'My manifesto',
+    icon: ScrollText,
+    group: 'dream',
+    day: 11,
+    sticker: 'star',
+    color: '#10304F',
+    blurb: 'Your promises to yourself, read every morning',
+  },
+  {
     path: 'manifest',
     label: 'Manifest',
     icon: Sparkles,

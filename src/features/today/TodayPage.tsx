@@ -1,3 +1,4 @@
+import { ManifestoToday } from '@/features/manifesto/ManifestoToday';
 import { Fragment, type ReactNode } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 import { Sheet } from '@/components/Sheet';
@@ -76,6 +77,7 @@ export function TodayPage() {
   };
 
   const cards: Record<TodayCardId, ReactNode> = {
+    manifesto: <ManifestoToday />,
     score: <DayScoreCard day={day} />,
     rituals: <RitualCard day={day} />,
     late: <LateTasks day={day} />,

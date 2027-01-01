@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { applyRoles, cardOrder } from './layout';
 
 describe('today layout and roles', () => {
-  it('keeps the saved order and adds new cards at the end', () => {
+  it('keeps the saved order, puts the manifesto first and other new cards at the end', () => {
     const order = cardOrder(['money', 'top', 'gone']);
-    expect(order.slice(0, 2)).toEqual(['money', 'top']);
+    expect(order.slice(0, 3)).toEqual(['manifesto', 'money', 'top']);
+    expect(cardOrder(['top', 'manifesto']).slice(0, 2)).toEqual(['top', 'manifesto']);
     expect(order).toContain('score');
     expect(order).not.toContain('gone');
   });

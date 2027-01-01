@@ -97,6 +97,15 @@ export const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const PRESETS: Omit<Reminder, 'id' | 'created' | 'lastFired' | 'date'>[] = [
   {
+    text: 'Read my manifesto 📜',
+    kind: 'daily',
+    time: '07:30',
+    until: '',
+    everyHours: 0,
+    days: [],
+    on: true,
+  },
+  {
     text: 'Drink a glass of water 💧',
     kind: 'interval',
     time: '09:00',

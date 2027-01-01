@@ -41,6 +41,7 @@ const ManifestPage = page(() => import('@/features/manifest/ManifestPage'), 'Man
 const RemindersPage = page(() => import('@/features/reminders/RemindersPage'), 'RemindersPage');
 const RoadmapsPage = page(() => import('@/features/roadmaps/RoadmapsPage'), 'RoadmapsPage');
 const InsightsPage = page(() => import('@/features/insights/InsightsPage'), 'InsightsPage');
+const ManifestoPage = page(() => import('@/features/manifesto/ManifestoPage'), 'ManifestoPage');
 const ClarityPage = page(() => import('@/features/clarity/ClarityPage'), 'ClarityPage');
 const IdeasPage = page(() => import('@/features/ideas/IdeasPage'), 'IdeasPage');
 const TimelinePage = page(() => import('@/features/timeline/TimelinePage'), 'TimelinePage');
@@ -77,6 +78,7 @@ const BUILT: Record<string, React.ReactNode> = {
   manifest: <ManifestPage />,
   ideas: <IdeasPage />,
   clarity: <ClarityPage />,
+  manifesto: <ManifestoPage />,
   insights: <InsightsPage />,
   roadmaps: <RoadmapsPage />,
   reminders: <RemindersPage />,
