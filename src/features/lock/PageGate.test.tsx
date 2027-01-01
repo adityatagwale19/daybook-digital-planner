@@ -26,7 +26,9 @@ describe('locked pages', () => {
     );
     expect(await screen.findByRole('heading', { name: 'Diary is locked' })).toBeInTheDocument();
     for (const d of '2580') await user.click(screen.getByRole('button', { name: d }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Secret diary' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Secret diary' }),
+    ).toBeInTheDocument();
     expect(useLockStore.getState().openPages).toContain('diary');
 
     // Locking the app closes the page again
