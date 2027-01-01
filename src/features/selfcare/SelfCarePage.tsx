@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Card } from '@/components/Card';
+import { Reorder } from '@/components/Reorder';
 import { PageHeader } from '@/components/PageHeader';
 import { ProgressRing } from '@/components/ProgressRing';
 import { burstFrom } from '@/features/celebrate/confetti';
@@ -61,6 +62,7 @@ function RoutineCard({ routine: r }: { routine: Routine }) {
   const addStep = useSelfCare((s) => s.addStep);
   const removeStep = useSelfCare((s) => s.removeStep);
   const removeRoutine = useSelfCare((s) => s.removeRoutine);
+  const setSteps = useSelfCare((s) => s.setSteps);
   const [text, setText] = useState('');
   const [editing, setEditing] = useState(false);
   const done = routineDone(r, ticks);
@@ -90,37 +92,50 @@ function RoutineCard({ routine: r }: { routine: Routine }) {
           {editing ? 'Done' : 'Edit'}
         </button>
       </div>
-      <ul className="care-steps">
-        {r.steps.map((st) => {
-          const on = ticks?.includes(st.id) ?? false;
-          return (
-            <li key={st.id}>
+      {editing ? (
+        <Reorder
+          items={r.steps}
+          label={(st) => st.text}
+          onReorder={(steps) => setSteps(r.id, steps)}
+        >
+          {(st) => (
+            <>
+              <span className="list-row-name">{st.text}</span>
               <button
                 type="button"
-                className="care-step"
-                aria-pressed={on}
-                onClick={(e) => {
-                  toggleStep(day, st.id);
-                  if (!on && done + 1 === r.steps.length) burstFrom(e.currentTarget, { count: 30 });
-                }}
+                className="icon-btn"
+                aria-label={`Remove ${st.text}`}
+                onClick={() => removeStep(r.id, st.id)}
               >
-                <span className="task-check" role="checkbox" aria-checked={on} />
-                <span>{st.text}</span>
+                <X size={16} />
               </button>
-              {editing && (
+            </>
+          )}
+        </Reorder>
+      ) : (
+        <ul className="care-steps">
+          {r.steps.map((st) => {
+            const on = ticks?.includes(st.id) ?? false;
+            return (
+              <li key={st.id}>
                 <button
                   type="button"
-                  className="icon-btn"
-                  aria-label={`Remove ${st.text}`}
-                  onClick={() => removeStep(r.id, st.id)}
+                  className="care-step"
+                  aria-pressed={on}
+                  onClick={(e) => {
+                    toggleStep(day, st.id);
+                    if (!on && done + 1 === r.steps.length)
+                      burstFrom(e.currentTarget, { count: 30 });
+                  }}
                 >
-                  <X size={16} />
+                  <span className="task-check" role="checkbox" aria-checked={on} />
+                  <span>{st.text}</span>
                 </button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {editing && (
         <>
           <form

@@ -15,6 +15,7 @@ import {
   type Goal,
 } from './goalsStore';
 import { Empty } from '@/components/Empty';
+import { Reorder } from '@/components/Reorder';
 import { GoalMap } from './GoalMap';
 import './GoalsPage.css';
 
@@ -139,24 +140,31 @@ export function GoalsPage() {
                   </p>
 
                   {g.milestones.length > 0 && (
-                    <ul className="steps">
-                      {g.milestones.map((m) => (
-                        <li key={m.id}>
-                          <button
-                            type="button"
-                            role="checkbox"
-                            aria-checked={m.done}
-                            className="step"
-                            onClick={() => toggleMilestone(g.id, m.id)}
-                          >
-                            <span className="step-box">
-                              {m.done && <Check size={12} strokeWidth={3} aria-hidden />}
-                            </span>
-                            {m.title}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                    <Reorder
+                      items={g.milestones}
+                      className="steps"
+                      label={(m) => m.title}
+                      onReorder={(milestones) =>
+                        useGoalsStore.setState((st) => ({
+                          goals: st.goals.map((x) => (x.id === g.id ? { ...x, milestones } : x)),
+                        }))
+                      }
+                    >
+                      {(m) => (
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={m.done}
+                          className="step"
+                          onClick={() => toggleMilestone(g.id, m.id)}
+                        >
+                          <span className="step-box">
+                            {m.done && <Check size={12} strokeWidth={3} aria-hidden />}
+                          </span>
+                          {m.title}
+                        </button>
+                      )}
+                    </Reorder>
                   )}
 
                   {next && (

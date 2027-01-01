@@ -11,6 +11,8 @@ export interface Collection<T extends { id: string }> {
   /** Applies a change to one item. */
   patch: (id: string, change: Partial<T>) => void;
   addMany: (items: T[]) => void;
+  /** Puts the items in this order of ids (drag to reorder). */
+  reorder: (ids: string[]) => void;
 }
 
 /**
@@ -36,6 +38,13 @@ export function createCollection<T extends { id: string }>(name: string) {
         remove: (id) => set((s) => ({ items: s.items.filter((x) => x.id !== id) })),
         patch: (id, change) =>
           set((s) => ({ items: s.items.map((x) => (x.id === id ? { ...x, ...change } : x)) })),
+        reorder: (ids) =>
+          set((s) => {
+            const byId = new Map(s.items.map((x) => [x.id, x]));
+            const moved = ids.map((id) => byId.get(id)).filter((x): x is T => !!x);
+            const rest = s.items.filter((x) => !ids.includes(x.id));
+            return { items: [...moved, ...rest] };
+          }),
         addMany: (items) =>
           set((s) => {
             const ids = new Set(s.items.map((x) => x.id));

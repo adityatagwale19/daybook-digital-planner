@@ -1,0 +1,52 @@
+.reorder {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reorder > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  background: var(--card);
+  transition: box-shadow var(--dur);
+}
+
+.reorder > li:last-child {
+  border-bottom: 0;
+}
+
+.reorder > li.is-dragging {
+  position: relative;
+  z-index: 2;
+  border-radius: 8px;
+  box-shadow:
+    3px 3px 0 var(--ink),
+    0 10px 24px -10px rgb(0 0 0 / 0.35);
+  outline: 1.5px solid var(--ink);
+}
+
+.reorder-grip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+  cursor: grab;
+  touch-action: none;
+}
+
+.reorder-grip:hover,
+.reorder-grip:focus-visible {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--hl) 45%, transparent);
+}
+
+.is-dragging .reorder-grip {
+  cursor: grabbing;
+}

@@ -39,6 +39,7 @@ interface SelfCareState {
   removeRoutine: (id: string) => void;
   addStep: (routineId: string, text: string) => void;
   removeStep: (routineId: string, stepId: string) => void;
+  setSteps: (routineId: string, steps: Step[]) => void;
   saveProduct: (p: Omit<Product, 'id'> & { id?: string }) => void;
   removeProduct: (id: string) => void;
 }
@@ -96,6 +97,8 @@ export const useSelfCare = create<SelfCareState>()(
             r.id === rid ? { ...r, steps: r.steps.filter((x) => x.id !== sid) } : r,
           ),
         })),
+      setSteps: (rid, steps) =>
+        set((s) => ({ routines: s.routines.map((r) => (r.id === rid ? { ...r, steps } : r)) })),
       saveProduct: ({ id: pid, ...fields }) =>
         set((s) =>
           pid

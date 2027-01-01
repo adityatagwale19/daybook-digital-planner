@@ -7,6 +7,7 @@ import { today } from '@/lib/date';
 import { useStoreReady } from '@/lib/storage/createCollection';
 import { keptStreak, MAX_PINNED, RULE_GROUPS, useRules, type RuleGroup } from './rulesStore';
 import { RulesCheck } from './RulesCheck';
+import { Reorder } from '@/components/Reorder';
 import './RulesPage.css';
 
 /** The rules you live by, grouped, with three pinned to Today and a nightly check. */
@@ -70,43 +71,50 @@ export function RulesPage() {
       <div className="rules-groups">
         {RULE_GROUPS.filter((g) => rules.some((r) => r.group === g)).map((g) => (
           <Card key={g} title={g}>
-            <ol className="rules-list">
-              {rules
-                .filter((r) => r.group === g)
-                .map((r) => (
-                  <li key={r.id}>
-                    <span className="rules-text">
-                      {checks[day]?.[r.id] && (
-                        <Check size={14} className="rules-kept" aria-label="Kept today" />
-                      )}
-                      {r.text}
-                    </span>
-                    <button
-                      type="button"
-                      className="icon-btn"
-                      aria-pressed={r.pinned}
-                      aria-label={r.pinned ? `Unpin ${r.text}` : `Pin ${r.text} to Today`}
-                      disabled={!r.pinned && pinned >= MAX_PINNED}
-                      onClick={() => togglePin(r.id)}
-                    >
-                      {r.pinned ? <Pin size={16} className="rules-pin" /> : <PinOff size={16} />}
-                    </button>
-                    <button
-                      type="button"
-                      className="icon-btn"
-                      aria-label={`Remove ${r.text}`}
-                      onClick={() => {
-                        removeRule(r.id);
-                        offerUndo('Rule deleted', () =>
-                          useRules.setState((st) => ({ rules: [...st.rules, r] })),
-                        );
-                      }}
-                    >
-                      <X size={16} />
-                    </button>
-                  </li>
-                ))}
-            </ol>
+            <Reorder
+              className="rules-list"
+              items={rules.filter((r) => r.group === g)}
+              label={(r) => r.text}
+              onReorder={(next) =>
+                useRules.setState((st) => ({
+                  rules: [...st.rules.filter((r) => r.group !== g), ...next],
+                }))
+              }
+            >
+              {(r) => (
+                <>
+                  <span className="rules-text">
+                    {checks[day]?.[r.id] && (
+                      <Check size={14} className="rules-kept" aria-label="Kept today" />
+                    )}
+                    {r.text}
+                  </span>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    aria-pressed={r.pinned}
+                    aria-label={r.pinned ? `Unpin ${r.text}` : `Pin ${r.text} to Today`}
+                    disabled={!r.pinned && pinned >= MAX_PINNED}
+                    onClick={() => togglePin(r.id)}
+                  >
+                    {r.pinned ? <Pin size={16} className="rules-pin" /> : <PinOff size={16} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    aria-label={`Remove ${r.text}`}
+                    onClick={() => {
+                      removeRule(r.id);
+                      offerUndo('Rule deleted', () =>
+                        useRules.setState((st) => ({ rules: [...st.rules, r] })),
+                      );
+                    }}
+                  >
+                    <X size={16} />
+                  </button>
+                </>
+              )}
+            </Reorder>
           </Card>
         ))}
       </div>

@@ -22,6 +22,7 @@ import { Scene } from '@/features/today/Scene';
 import { phaseOf } from '@/features/today/scene';
 import '@/features/today/Scene.css';
 import { HabitTemplates } from './HabitTemplates';
+import { Reorder } from '@/components/Reorder';
 import './HabitsPage.css';
 import { celebrateHabit } from '@/features/celebrate/cheers';
 
@@ -37,6 +38,7 @@ export function HabitsPage() {
   const [editing, setEditing] = useState<Habit | null>(null);
   const [creating, setCreating] = useState<{ name: string; icon: string } | null | false>(false);
 
+  const [arranging, setArranging] = useState(false);
   const day = today();
   const active = habits.filter((h) => !h.archived);
   const paused = habits.filter((h) => h.archived);
@@ -54,9 +56,21 @@ export function HabitsPage() {
             : 'Small things, every day'
         }
         actions={
-          <button type="button" className="btn" onClick={() => setCreating(null)}>
-            <Plus size={18} aria-hidden /> New
-          </button>
+          <>
+            {habits.length > 1 && (
+              <button
+                type="button"
+                className="btn ghost"
+                aria-pressed={arranging}
+                onClick={() => setArranging(!arranging)}
+              >
+                {arranging ? 'Done' : 'Reorder'}
+              </button>
+            )}
+            <button type="button" className="btn" onClick={() => setCreating(null)}>
+              <Plus size={18} aria-hidden /> New
+            </button>
+          </>
         }
       />
 
@@ -101,6 +115,22 @@ export function HabitsPage() {
               </button>
             ))}
           </div>
+        </Card>
+      )}
+
+      {arranging && (
+        <Card title="Drag to change the order">
+          <Reorder
+            items={habits.filter((h) => !h.archived)}
+            label={(h) => h.name}
+            onReorder={(next) => useHabitsStore.getState().reorderHabits(next.map((h) => h.id))}
+          >
+            {(h) => (
+              <span className="list-row-name">
+                {h.icon} {h.name}
+              </span>
+            )}
+          </Reorder>
         </Card>
       )}
 

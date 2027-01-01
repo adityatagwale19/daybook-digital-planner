@@ -15,6 +15,8 @@ interface HabitsState {
   /** Ticks a habit on or off for a day. Returns true if it is now done. */
   toggleHabit: (id: string, day?: string) => boolean;
   importAll: (habits: Habit[], log: HabitLog) => void;
+  /** Puts habits in this order (drag to reorder). */
+  reorderHabits: (ids: string[]) => void;
 }
 
 export const useHabitsStore = create<HabitsState>()(
@@ -68,6 +70,13 @@ export const useHabitsStore = create<HabitsState>()(
         return done;
       },
 
+      reorderHabits: (ids) =>
+        set((s) => ({
+          habits: [
+            ...ids.map((id) => s.habits.find((h) => h.id === id)!).filter(Boolean),
+            ...s.habits.filter((h) => !ids.includes(h.id)),
+          ],
+        })),
       importAll: (habits, log) =>
         set((s) => {
           const existing = new Set(s.habits.map((h) => h.id));
