@@ -1,0 +1,104 @@
+.manifest-tabs {
+  margin-bottom: var(--space-4);
+}
+
+.manifest-today {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--r-card);
+  border: 1.5px solid var(--glass-line);
+  background:
+    radial-gradient(80% 90% at 50% 120%, rgb(201 229 76 / 0.45), transparent 70%), var(--card);
+  text-align: center;
+}
+
+.manifest-today figcaption {
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+.manifest-today blockquote {
+  margin: 6px auto 0;
+  max-width: 30ch;
+  font-family: var(--f-head);
+  font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.manifest-wish {
+  margin: var(--space-2) 0 var(--space-4);
+  font-family: var(--f-hand);
+  font-size: 1.4rem;
+}
+
+.six-nine {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.six-nine-row {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.six-nine-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.six-nine-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.six-nine-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--glass-line);
+}
+
+.six-nine-dot:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.six-nine-dot[aria-pressed='true'] {
+  opacity: 1;
+  background: var(--hl);
+  border-color: var(--ink);
+}
+
+.manifest-streak {
+  margin: var(--space-3) 0 0;
+  font-size: 1.3rem;
+  color: var(--acc-ink);
+}
+
+.manifest-grateful {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.manifest-grateful .hand {
+  width: 1.3em;
+  font-size: 1.4rem;
+}
+
+.manifest-past summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 0;
+}
+
+.manifest-past p {
+  margin: 0 0 var(--space-3);
+  white-space: pre-wrap;
+  color: var(--muted);
+}

@@ -35,6 +35,10 @@ const YearPage = page(() => import('@/features/year/YearPage'), 'YearPage');
 const AssistantPage = page(() => import('@/features/assistant/AssistantPage'), 'AssistantPage');
 const BooksPage = page(() => import('@/features/books/BooksPage'), 'BooksPage');
 const ReviewPage = page(() => import('@/features/review/ReviewPage'), 'ReviewPage');
+const SelfCarePage = page(() => import('@/features/selfcare/SelfCarePage'), 'SelfCarePage');
+const RulesPage = page(() => import('@/features/rules/RulesPage'), 'RulesPage');
+const ManifestPage = page(() => import('@/features/manifest/ManifestPage'), 'ManifestPage');
+const IdeasPage = page(() => import('@/features/ideas/IdeasPage'), 'IdeasPage');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 
 /** Pages that are already rebuilt. Everything else shows a placeholder. */
@@ -62,6 +66,10 @@ const BUILT: Record<string, React.ReactNode> = {
   books: <BooksPage />,
   review: <ReviewPage />,
   assistant: <AssistantPage />,
+  selfcare: <SelfCarePage />,
+  rules: <RulesPage />,
+  manifest: <ManifestPage />,
+  ideas: <IdeasPage />,
   settings: <SettingsPage />,
 };
 

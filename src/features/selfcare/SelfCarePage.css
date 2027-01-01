@@ -1,0 +1,84 @@
+.care-grid {
+  display: grid;
+  gap: 0 var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .care-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+.care-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.care-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.care-emoji {
+  font-size: 1.2rem;
+}
+
+.care-name {
+  font-size: 1.25rem;
+}
+
+.care-count {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.care-steps,
+.care-products {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.care-steps li,
+.care-products li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.care-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 4px;
+  border-bottom: 1px dashed var(--line);
+  text-align: left;
+}
+
+.care-step[aria-pressed='true'] span:last-child {
+  text-decoration: line-through;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  color: var(--muted);
+}
+
+.care-products li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.care-product-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.care-buy.on {
+  background: var(--hl);
+  color: #1f1b16;
+}

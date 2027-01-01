@@ -14,6 +14,10 @@ import {
   GraduationCap,
   House,
   Image,
+  Lightbulb,
+  Flower2,
+  ScrollText,
+  Sparkles,
   List,
   type LucideIcon,
   NotebookPen,
@@ -41,6 +45,8 @@ export interface NavItem {
   sticker: StickerName;
   /** The page's own festival colour, used for its icon in menus. */
   color: string;
+  /** One line about the page, shown on the Everything page. */
+  blurb: string;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -52,6 +58,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 3,
     sticker: 'sun',
     color: '#FF8A1F',
+    blurb: 'Your day at a glance',
   },
   {
     path: 'todo',
@@ -61,6 +68,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 3,
     sticker: 'list',
     color: '#1E9E5A',
+    blurb: 'Tasks, boards and the priority matrix',
   },
   {
     path: 'calendar',
@@ -70,6 +78,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 4,
     sticker: 'calendar',
     color: '#E62E6E',
+    blurb: 'Day, week and month',
   },
   {
     path: 'habits',
@@ -79,6 +88,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 4,
     sticker: 'flame',
     color: '#F2367A',
+    blurb: 'Daily habits and streaks',
   },
   {
     path: 'focus',
@@ -88,6 +98,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 4,
     sticker: 'timer',
     color: '#FF5C3A',
+    blurb: 'Timer for deep work',
   },
   {
     path: 'notes',
@@ -97,6 +108,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 5,
     sticker: 'bulb',
     color: '#F29A0C',
+    blurb: 'Quick notes, searchable',
   },
   {
     path: 'review',
@@ -106,6 +118,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 9,
     sticker: 'trophy',
     color: '#F29A0C',
+    blurb: 'Look back, plan the week',
   },
   {
     path: 'lists',
@@ -115,6 +128,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 7,
     sticker: 'check',
     color: '#1E9E5A',
+    blurb: 'Groceries, packing, anything',
   },
   {
     path: 'money',
@@ -124,6 +138,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 6,
     sticker: 'piggy',
     color: '#E62E6E',
+    blurb: 'Spending, budgets and savings',
   },
   {
     path: 'work',
@@ -133,6 +148,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 7,
     sticker: 'briefcase',
     color: '#6B3FE0',
+    blurb: 'Work days, standups, meetings',
   },
   {
     path: 'study',
@@ -142,6 +158,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 7,
     sticker: 'cap',
     color: '#3A3780',
+    blurb: 'Subjects, syllabus and exams',
   },
   {
     path: 'fitness',
@@ -151,6 +168,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 7,
     sticker: 'dumbbell',
     color: '#FF5C3A',
+    blurb: 'Workouts and weekly plan',
   },
   {
     path: 'books',
@@ -160,6 +178,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 9,
     sticker: 'book',
     color: '#0A8F94',
+    blurb: 'What you read and want to',
   },
   {
     path: 'diary',
@@ -169,6 +188,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 5,
     sticker: 'notebook',
     color: '#E62E6E',
+    blurb: 'One page a day, private',
   },
   {
     path: 'creator',
@@ -178,6 +198,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 8,
     sticker: 'camera',
     color: '#8B5CF6',
+    blurb: 'Content ideas to posted',
   },
   {
     path: 'lead',
@@ -187,6 +208,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 8,
     sticker: 'compass',
     color: '#3A6DF0',
+    blurb: 'Your team, 1:1s and decisions',
   },
   {
     path: 'break-free',
@@ -196,6 +218,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 8,
     sticker: 'shield',
     color: '#0A8F94',
+    blurb: 'Quit a habit, privately',
   },
   {
     path: 'year',
@@ -205,6 +228,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 9,
     sticker: 'sparkle',
     color: '#FF8A1F',
+    blurb: 'Plan grid, pixels, bingo',
   },
   {
     path: 'goals',
@@ -214,6 +238,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 5,
     sticker: 'mountain',
     color: '#3A6DF0',
+    blurb: 'Big goals and their steps',
   },
   {
     path: 'vision',
@@ -223,6 +248,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 5,
     sticker: 'star',
     color: '#F29A0C',
+    blurb: 'Dreams in pictures and words',
   },
   {
     path: 'about-me',
@@ -232,6 +258,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 8,
     sticker: 'heart',
     color: '#E62E6E',
+    blurb: 'Identity and values',
   },
   {
     path: 'assistant',
@@ -241,6 +268,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 10,
     sticker: 'chat',
     color: '#6B3FE0',
+    blurb: 'Ask your planner anything',
   },
   {
     path: 'learn',
@@ -250,6 +278,47 @@ export const NAV_ITEMS: NavItem[] = [
     day: 7,
     sticker: 'rocket',
     color: '#6B3FE0',
+    blurb: 'Courses and skills',
+  },
+  {
+    path: 'ideas',
+    label: 'Ideas board',
+    icon: Lightbulb,
+    group: 'plan',
+    day: 11,
+    sticker: 'bulb',
+    color: '#F2C94C',
+    blurb: 'Sticky notes that become tasks or goals',
+  },
+  {
+    path: 'selfcare',
+    label: 'Self-care',
+    icon: Flower2,
+    group: 'life',
+    day: 11,
+    sticker: 'flower',
+    color: '#E8678F',
+    blurb: 'Morning, night and hair routines',
+  },
+  {
+    path: 'rules',
+    label: 'My rules',
+    icon: ScrollText,
+    group: 'life',
+    day: 11,
+    sticker: 'shield',
+    color: '#5E7A12',
+    blurb: 'Rules you live by, checked each night',
+  },
+  {
+    path: 'manifest',
+    label: 'Manifest',
+    icon: Sparkles,
+    group: 'dream',
+    day: 11,
+    sticker: 'sparkle',
+    color: '#A070E8',
+    blurb: 'Affirmations, 3-6-9, scripting, gratitude',
   },
   {
     path: 'settings',
@@ -259,6 +328,7 @@ export const NAV_ITEMS: NavItem[] = [
     day: 2,
     sticker: 'gear',
     color: '#6B6890',
+    blurb: 'Look, pages, backup, account',
   },
 ];
 

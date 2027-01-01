@@ -11,6 +11,12 @@ export interface Settings extends ThemeSettings {
   onboarded: boolean;
   /** Pages the user chose to hide from the menus. */
   hiddenPages: string[];
+  /** Pages starred on the Everything page, shown first. */
+  pinnedPages?: string[];
+  /** Text size: 'small' | 'normal' | 'large'. */
+  textSize?: 'small' | 'normal' | 'large';
+  /** Bottom-bar tabs on phones (two on each side of the + button). */
+  tabs?: string[];
 }
 
 /** A salted PIN hash. The PIN itself is never stored. */

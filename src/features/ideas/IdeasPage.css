@@ -1,0 +1,131 @@
+.idea-form {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.idea-form textarea {
+  border: 1.5px solid var(--glass-line);
+  font-family: var(--f-hand);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: #1f1b16;
+}
+
+.idea-form-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.idea-form-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.idea-colors {
+  display: flex;
+  gap: 4px;
+}
+
+.idea-colors button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(31 27 22 / 0.3);
+}
+
+.idea-colors button[aria-checked='true'] {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px var(--ink);
+}
+
+.idea-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4) var(--space-3);
+  padding: var(--space-2) 2px;
+}
+
+/* A sticky note: square-ish, slightly tilted, with a strip of tape at the top */
+.idea {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  padding: 18px 12px 8px;
+  color: #1f1b16;
+  transform: rotate(var(--tilt));
+  box-shadow: 0 10px 14px -12px rgb(60 40 10 / 0.5);
+  transition: transform 0.2s var(--spring);
+}
+
+.idea:hover {
+  transform: rotate(0) translateY(-2px);
+}
+
+.idea::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(31 27 22 / 0.08);
+}
+
+.idea.pinned::before {
+  width: 14px;
+  height: 14px;
+  top: -6px;
+  border-radius: 50%;
+  background: #d94a3a;
+  border: 0;
+  box-shadow: 0 2px 2px rgb(0 0 0 / 0.3);
+}
+
+.idea p {
+  flex: 1;
+  margin: 0;
+  font-family: var(--f-hand);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.idea-tag {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+.idea-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+  margin-top: 4px;
+  opacity: 0.55;
+}
+
+.idea:hover .idea-actions,
+.idea:focus-within .idea-actions {
+  opacity: 1;
+}
+
+.idea-actions .icon-btn {
+  color: #1f1b16;
+}
+
+.grid-notice {
+  margin: 0 0 var(--space-3);
+  padding: 10px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--acc-soft);
+  color: var(--acc-ink);
+  font-weight: 700;
+}

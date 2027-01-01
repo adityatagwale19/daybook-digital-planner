@@ -888,3 +888,47 @@ input[type='range'] {
 .habit-chip.is-done small {
   color: #1f1b16;
 }
+
+/* An input and its button on one line (add a step, add a product…) */
+.row-form {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.row-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-form select {
+  flex: none;
+  width: auto;
+}
+
+.link-btn.danger {
+  color: var(--bad);
+}
+
+/* A lined notebook page for longer writing */
+textarea.lined {
+  resize: vertical;
+  padding: 4px 14px 12px 40px;
+  border: 1px solid var(--line);
+  font-size: 1.05rem;
+  line-height: 32px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 27px,
+      color-mix(in srgb, var(--rani) 45%, transparent) 27px 29px,
+      transparent 29px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 31px,
+      color-mix(in srgb, var(--sky) 22%, transparent) 31px 32px
+    ),
+    var(--card);
+  background-attachment: local;
+}
