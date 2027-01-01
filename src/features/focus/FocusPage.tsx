@@ -7,6 +7,7 @@ import { useTasksStore } from '@/features/tasks/tasksStore';
 import { addDays, parseYmd, today } from '@/lib/date';
 import { playChime } from './chime';
 import { minutesOn, remainingMs, useFocusStore } from './focusStore';
+import { TechniquesCard } from './techniques/TechniquesCard';
 import './FocusPage.css';
 
 const PRESETS: [number, number][] = [
@@ -14,6 +15,7 @@ const PRESETS: [number, number][] = [
   [50, 10],
   [15, 3],
   [90, 15],
+  [52, 17],
 ];
 
 const clock = (ms: number) => {
@@ -113,6 +115,8 @@ export function FocusPage() {
           </button>
         </div>
       </section>
+
+      <TechniquesCard />
 
       <Card title="Set up">
         <label className="field">

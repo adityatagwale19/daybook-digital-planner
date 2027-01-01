@@ -1,0 +1,141 @@
+.tech-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.tech-chips .chip {
+  flex: none;
+}
+
+.tech-detail {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  justify-items: start;
+}
+
+.tech-when {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.tech-how {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.tech-how li + li {
+  margin-top: 4px;
+}
+
+.quick-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.quick-timer input,
+.quick-timer select {
+  flex: 1 1 200px;
+}
+
+.quick-clock {
+  min-width: 3.6em;
+  font-family: var(--f-head);
+  font-size: 1.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.quick-clock.is-on {
+  background: linear-gradient(transparent 55%, var(--hl) 55%);
+}
+
+.quick-ended {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.tech-win {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 700;
+}
+
+.day-plan {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.day-plan .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.day-plan-group {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.day-plan-group legend {
+  margin-bottom: 4px;
+  font-family: var(--f-hand);
+  font-size: 1.2rem;
+}
+
+.day-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-plan-row input {
+  flex: 1;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.day-plan-row.is-done input {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.day-plan-n {
+  width: 1em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.day-plan-row .tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.day-plan-row .tick[aria-pressed='true'] {
+  background: var(--hl);
+  color: #1f1b16;
+}
+
+.day-plan-row .tick:disabled {
+  opacity: 0.35;
+}

@@ -1,0 +1,141 @@
+.clarity-lead {
+  margin: 0 0 var(--space-2);
+  font-size: 1.6rem;
+}
+
+.clarity-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.clarity-path {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-card);
+  background: var(--card);
+  text-align: left;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.clarity-path:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.clarity-path b {
+  font-family: var(--f-head);
+  font-size: 1.2rem;
+}
+
+.clarity-path span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.clarity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.clarity-q {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.clarity-q h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.clarity-q textarea,
+.clarity-q input {
+  width: 100%;
+  font-size: 1.02rem;
+}
+
+.clarity-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.clarity-picks .chip[aria-checked='true'] {
+  background: var(--hl);
+  border-color: var(--ink);
+  color: #1f1b16;
+}
+
+.clarity-nav,
+.clarity-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.clarity-nav .btn:last-child {
+  margin-left: auto;
+}
+
+.clarity-recap {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clarity-recap li {
+  display: grid;
+  gap: 2px;
+  padding-left: 10px;
+  border-left: 3px solid var(--hl);
+}
+
+.clarity-recap small {
+  color: var(--muted);
+}
+
+.clarity-recap span {
+  white-space: pre-line;
+}
+
+.clarity-next {
+  margin-top: var(--space-3);
+  font-weight: 700;
+}
+
+.clarity-next .hand {
+  margin-right: 6px;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.clarity-history {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clarity-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.clarity-history small {
+  flex: none;
+  color: var(--muted);
+}
