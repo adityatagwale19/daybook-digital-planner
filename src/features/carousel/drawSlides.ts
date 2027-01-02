@@ -21,7 +21,7 @@ export type SlideFormat = keyof typeof FORMATS;
 
 const SERIF = "'Fraunces Variable', Georgia, serif";
 const SANS = "'Instrument Sans Variable', system-ui, sans-serif";
-const POSTER = "'Anton', Impact, sans-serif";
+const POSTER = "'Fraunces Variable', Georgia, serif";
 const HAND = "'Caveat Variable', cursive";
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
@@ -113,7 +113,7 @@ export async function drawSlide(
 
   if (slide.big) {
     ctx.fillStyle = ink;
-    ctx.font = paper ? `600 260px ${SERIF}` : `400 300px ${POSTER}`;
+    ctx.font = paper ? `600 260px ${SERIF}` : `700 280px ${POSTER}`;
     y += 250;
     ctx.fillText(slide.big, left - 8, y);
     y += 40;
@@ -121,7 +121,7 @@ export async function drawSlide(
 
   ctx.fillStyle = ink;
   const titleSize = slide.big ? 64 : format === 'square' ? 92 : 104;
-  ctx.font = paper ? `600 ${titleSize}px ${SERIF}` : `400 ${titleSize + 14}px ${POSTER}`;
+  ctx.font = paper ? `600 ${titleSize}px ${SERIF}` : `700 ${titleSize + 6}px ${POSTER}`;
   for (const line of wrap(ctx, slide.title, width)) {
     y += titleSize * 1.12;
     ctx.fillText(line, left, y);

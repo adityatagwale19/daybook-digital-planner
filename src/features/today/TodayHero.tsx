@@ -5,7 +5,7 @@ import { formatTime } from '@/lib/date';
 import { dayLog, useWellbeing, type SceneMode } from '@/features/wellbeing/wellbeingStore';
 import { NextCountdown } from '@/features/moments/NextCountdown';
 import { useYearStore } from '@/features/year/yearStore';
-import { CinemaHills } from './CinemaHills';
+import { DaySky } from './DaySky';
 import { thoughtFor } from './thoughts';
 import { phaseOf, yearProgress, type Phase } from './scene';
 
@@ -31,8 +31,8 @@ interface Props {
 }
 
 /**
- * The top of Today, as a cinema screen: glowing hills, the year in huge letters, the one thing to
- * do next and a line to carry through the day.
+ * The top of Today: the Daycraft sunrise following the time of day, a greeting, how far through
+ * the year you are, the one thing to do next and a line to carry through the day.
  */
 export function TodayHero({
   greeting,
@@ -58,7 +58,6 @@ export function TodayHero({
 
   return (
     <section className={`hero cinema hero-${phase}`}>
-      <CinemaHills phase={phase} />
       <div className="hero-inner">
         <div className="hero-top">
           <p className="hero-date">
@@ -81,11 +80,13 @@ export function TodayHero({
         </div>
 
         <div className="hero-title">
-          <p className="hero-greeting">{greeting}</p>
-          <h1>{year} is my year</h1>
+          <h1>{greeting}.</h1>
+          <div className="hero-year" aria-hidden>
+            <span style={{ width: `${december ? 100 : Math.max(1, (yd / yt) * 100)}%` }} />
+          </div>
           <p className="hero-meta">
             {december
-              ? `${daysToGo} day${daysToGo === 1 ? '' : 's'} until your year begins`
+              ? `${daysToGo} day${daysToGo === 1 ? '' : 's'} until ${year} begins`
               : `Day ${yd} of ${yt} · ${yt - yd} to go`}
             {word && (
               <>
@@ -118,6 +119,8 @@ export function TodayHero({
             <NextCountdown />
           </div>
         </div>
+
+        <DaySky phase={phase} />
 
         <figure className="hero-quote">
           <blockquote>{thoughtFor(now)}</blockquote>

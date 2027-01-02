@@ -29,7 +29,7 @@ export async function drawManifestoWallpaper(m: Manifesto) {
   g.addColorStop(1, '#161A10');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  // The lime glow rising from the bottom, like Today's hills
+  // The lime glow rising from the bottom, like Today's sunrise
   const glow = ctx.createRadialGradient(W / 2, H * 1.08, 0, W / 2, H * 1.08, H * 0.6);
   glow.addColorStop(0, 'rgba(201,229,76,0.42)');
   glow.addColorStop(1, 'rgba(201,229,76,0)');
@@ -38,12 +38,12 @@ export async function drawManifestoWallpaper(m: Manifesto) {
 
   const pad = 90;
   const width = W - pad * 2;
-  const head = "'Anton', Impact, sans-serif";
+  const head = "'Fraunces Variable', Georgia, serif";
   const body = "'Instrument Sans Variable', system-ui, sans-serif";
 
   // Fit the text into the space under the clock: shrink until it fits
   for (let size = 44; size >= 22; size -= 1) {
-    ctx.font = `400 ${size + 14}px ${head}`;
+    ctx.font = `700 ${size + 8}px ${head}`;
     const titleLines = wrap(ctx, m.title, width);
     ctx.font = `400 ${size}px ${body}`;
     const bodyLines = m.lines.map((l) => wrap(ctx, l, width - 50));
@@ -61,7 +61,7 @@ export async function drawManifestoWallpaper(m: Manifesto) {
     ctx.fillText('MY PERSONAL MANIFESTO', pad, y);
     y += 56;
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `400 ${size + 14}px ${head}`;
+    ctx.font = `700 ${size + 8}px ${head}`;
     for (const t of titleLines) {
       ctx.fillText(t, pad, y);
       y += (size + 14) * 1.2;

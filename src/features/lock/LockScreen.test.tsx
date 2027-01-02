@@ -20,7 +20,10 @@ describe('lock screen', () => {
 
     for (const d of '2580') await user.click(screen.getByRole('button', { name: d }));
     expect(
-      await screen.findByRole('heading', { level: 1, name: /is my year/i }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /^(good (morning|afternoon|evening)|still up)/i,
+      }),
     ).toBeInTheDocument();
   });
 

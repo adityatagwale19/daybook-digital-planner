@@ -9,7 +9,10 @@ describe('App', () => {
   it('opens on the Today page', async () => {
     render(<App />);
     expect(
-      await screen.findByRole('heading', { level: 1, name: /is my year/i }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /^(good (morning|afternoon|evening)|still up)/i,
+      }),
     ).toBeInTheDocument();
   });
 

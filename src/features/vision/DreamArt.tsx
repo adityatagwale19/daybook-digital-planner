@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 /*
- * A small glowing scene for a dream written in words: lime light behind dark hills,
+ * A small glowing scene for a dream written in words: the Daycraft sun rising over ruled lines,
  * with an icon that matches what the words are about (a home, a book, a trip…).
  */
 const MATCHES: [RegExp, LucideIcon][] = [
@@ -56,8 +56,15 @@ export function DreamArt({ text, area = '' }: { text: string; area?: string }) {
         </defs>
         <rect width="200" height="120" fill="#0c0e09" />
         <rect width="200" height="120" fill="url(#da-glow)" />
-        <path d="M0 88 C 40 70, 80 80, 110 70 S 170 66, 200 76 V120 H0 Z" fill="#3d4a14" />
-        <path d="M0 102 C 50 92, 110 100, 200 90 V120 H0 Z" fill="#161a10" />
+        <clipPath id="da-above">
+          <rect width="200" height="86" />
+        </clipPath>
+        <circle cx="100" cy="86" r="30" fill="#d9f05a" clipPath="url(#da-above)" opacity="0.9" />
+        <g stroke="#efe8da" strokeLinecap="round">
+          <path d="M0 86H200" strokeWidth="1.6" strokeOpacity="0.6" />
+          <path d="M0 98H200" strokeWidth="1.2" strokeOpacity="0.3" />
+          <path d="M0 110H200" strokeWidth="1.2" strokeOpacity="0.16" />
+        </g>
       </svg>
       {createElement(iconFor(text, area), { className: 'dream-icon', size: 40, strokeWidth: 1.6 })}
     </span>

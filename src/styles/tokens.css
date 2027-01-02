@@ -1,7 +1,7 @@
 /*
  * Design tokens: Paper and cinema.
  * Most pages are a warm paper notebook: cream pages, ink borders, serif headings and a lime
- * highlighter. Today's top and the Vision board are a dark cinema screen with glowing lime hills.
+ * highlighter. Today's top and the Vision board are a dark screen with the Daycraft sunrise.
  * Colours are set at runtime by src/lib/theme (light/dark + accent).
  * These defaults match the Paper light theme with olive, so the first paint looks right.
  */
@@ -45,7 +45,7 @@
   --f-head: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --f-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-hand: 'Caveat Variable', 'Segoe Print', cursive;
-  --f-poster: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --f-poster: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --fs: 16px;
 
   /* Shape and spacing: paper has small, crisp corners */

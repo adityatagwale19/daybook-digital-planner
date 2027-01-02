@@ -16,9 +16,9 @@
 
 .cinema-page .page-header h1 {
   font-family: var(--f-poster);
-  font-weight: 400;
+  font-weight: 650;
   font-variation-settings: normal;
-  letter-spacing: 0;
+  letter-spacing: -0.015em;
   color: #fbfdf2;
 }
 
@@ -124,6 +124,7 @@
   display: block;
   padding: 0 var(--space-3);
   font-family: var(--f-poster);
+  font-weight: 650;
   font-size: 1.2rem;
   line-height: 1.15;
   color: var(--ink);
@@ -167,6 +168,7 @@
 .vision-ticker span {
   white-space: nowrap;
   font-family: var(--f-poster);
+  font-weight: 650;
   font-size: clamp(1.8rem, 7vw, 3rem);
   line-height: 1;
   padding-right: 0.3em;
@@ -192,10 +194,10 @@
 
 .vision-cloud h2 {
   font-family: var(--f-poster);
-  font-weight: 400;
+  font-weight: 650;
   font-variation-settings: normal;
   font-size: clamp(1.8rem, 6vw, 2.6rem);
-  letter-spacing: 0;
+  letter-spacing: -0.015em;
   color: #fbfdf2;
 }
 
@@ -207,6 +209,7 @@
   gap: 4px 12px;
   margin: var(--space-3) 0 0;
   font-family: var(--f-poster);
+  font-weight: 650;
   line-height: 1.1;
   color: color-mix(in srgb, var(--ink) 75%, transparent);
 }

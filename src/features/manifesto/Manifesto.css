@@ -34,8 +34,8 @@
   margin: 6px 0 var(--space-4);
   color: #fff;
   font-family: var(--f-poster);
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   font-size: clamp(1.4rem, 4.5vw, 2rem);
   line-height: 1.2;
 }
@@ -323,8 +323,8 @@
   margin: 6px 0 var(--space-3);
   color: #fff;
   font-family: var(--f-poster);
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   font-size: clamp(1.15rem, 3.6vw, 1.5rem);
   line-height: 1.25;
 }
