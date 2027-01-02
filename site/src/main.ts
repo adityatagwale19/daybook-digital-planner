@@ -556,34 +556,15 @@ let day: (() => void) | undefined;
   setInterval(tick, 30_000);
 })();
 
-/* ---------- before and after slider ---------- */
-(() => {
-  const stage = $('.ba-stage');
-  const range = $<HTMLInputElement>('.ba-range');
-  if (!stage || !range) return;
-  const set = (v: number) => stage.style.setProperty('--pos', `${v}%`);
-  range.addEventListener('input', () => set(Number(range.value)));
-  // A gentle hint that it moves, once, when it first comes into view.
-  whenSeen(
-    stage,
-    () => {
-      if (calm) return;
-      const t0 = performance.now();
-      const step = (t: number) => {
-        const k = clamp((t - t0) / 1400);
-        if (range.dataset.touched) return;
-        const v = 50 + 22 * Math.sin(k * Math.PI * 2) * (1 - k);
-        range.value = String(v);
-        set(v);
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    },
-    0.5,
-  );
-  range.addEventListener('pointerdown', () => (range.dataset.touched = '1'));
-  range.addEventListener('keydown', () => (range.dataset.touched = '1'));
-})();
+/* ---------- the five apps get crossed out ---------- */
+whenSeen(
+  $('.struck'),
+  () => {
+    $('.struck')?.classList.add('in');
+    $('.swap')?.classList.add('in');
+  },
+  0.6,
+);
 
 /* ---------- find your Daycraft: three questions ---------- */
 (() => {

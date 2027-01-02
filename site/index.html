@@ -19,10 +19,10 @@
     />
     <link rel="canonical" href="https://adityatagwale19.github.io/daybook-digital-planner/" />
     <meta name="theme-color" content="#EFE8DA" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-    <link rel="alternate icon" href="favicon.ico" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=sunrise" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=sunrise" />
+    <link rel="alternate icon" href="favicon.ico?v=sunrise" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=sunrise" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daycraft" />
     <meta property="og:title" content="Daycraft: craft the life you envision" />
@@ -172,57 +172,20 @@
         </div>
       </section>
 
-      <!-- Before and after -->
-      <section class="section ba" aria-labelledby="ba-title">
-        <div class="wrap">
-          <div class="head-row">
-            <h2 id="ba-title">Your day, before and after</h2>
-            <p class="section-lede">
-              Drag the handle. Five scattered apps on the left, one calm page on the right.
-            </p>
-          </div>
-          <div class="ba-stage">
-            <div class="ba-after">
-              <img
-                src="img/laptop-today.webp"
-                width="1600"
-                height="1000"
-                loading="lazy"
-                alt="After: the Daycraft Today page, with the next task, the day score and today's manifesto line in one place"
-              />
-            </div>
-            <div class="ba-before">
-              <div class="mess">
-                <p class="m m1 sticky">call mom??</p>
-                <p class="m m2 sticky pink">pay light bill!!! <small>due when?</small></p>
-                <p class="m m3 notif"><b>Reminders</b> 7 overdue</p>
-                <p class="m m4 chat">
-                  <small>Note to self</small> renew bike insurance before the 31st
-                </p>
-                <p class="m m5 sheet">
-                  Budget_FINAL_v3.xlsx <small>last opened 41 days ago</small>
-                </p>
-                <p class="m m6 journal">Journal <small>last entry 23 days ago</small></p>
-                <p class="m m7 sticky">gym? tomorrow for sure</p>
-                <p class="m m8 notif"><b>Habit tracker</b> Streak lost</p>
-                <p class="m m9 sticky yellow">2027 goals… ???</p>
-                <p class="m m10 chat"><small>Note to self</small> that chai recipe from Aai</p>
-              </div>
-            </div>
-            <span class="ba-tag before-tag" aria-hidden="true">Five apps</span>
-            <span class="ba-tag after-tag" aria-hidden="true">One notebook</span>
-            <div class="ba-handle" aria-hidden="true">
-              <span><i data-icon="chevrons-left-right"></i></span>
-            </div>
-            <input
-              class="ba-range"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              aria-label="Slide between before and after"
-            />
-          </div>
+      <!-- Five apps into one -->
+      <section class="swap" aria-label="One notebook instead of five apps">
+        <div class="wrap swap-row">
+          <p class="swap-label">Stop juggling</p>
+          <ul class="struck">
+            <li><s>a to-do app</s></li>
+            <li><s>a habit tracker</s></li>
+            <li><s>a budget sheet</s></li>
+            <li><s>a notes app</s></li>
+            <li><s>a journal</s></li>
+          </ul>
+          <p class="swap-into">
+            <span class="wordmark">daycraft<i>.</i></span> one notebook for the whole day
+          </p>
         </div>
       </section>
 

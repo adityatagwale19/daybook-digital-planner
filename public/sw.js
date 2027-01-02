@@ -4,7 +4,7 @@
  * - Built files (their names change on every release) are saved the first time they load.
  * Only this site's own files are cached. Nothing from other sites, and no user data.
  */
-const CACHE = 'daycraft-app-v1';
+const CACHE = 'daycraft-app-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest'])));

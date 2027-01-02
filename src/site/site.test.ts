@@ -12,7 +12,7 @@ describe('website', () => {
   it('has every image, icon and local file it points at', () => {
     const refs = files(/(?:src|href)="([^"]+)"/g, html);
     expect(refs.length).toBeGreaterThan(10);
-    for (const ref of refs) {
+    for (const ref of refs.map((r) => r.split('?')[0])) {
       // Fonts are copied in and main.js is bundled by scripts/build-pages.mjs.
       if (ref.startsWith('fonts/') || ref === 'main.js') continue;
       expect(existsSync(`site/${ref}`), ref).toBe(true);
