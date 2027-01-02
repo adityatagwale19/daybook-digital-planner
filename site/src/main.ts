@@ -51,9 +51,6 @@ function onScroll() {
 }
 toTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
 
-/* ---------- crossed-out apps ---------- */
-whenSeen($('.struck'), () => $('.struck')?.classList.add('in'), 0.6);
-
 /* ---------- hero phone: a new page every few seconds ---------- */
 (() => {
   const imgs = $$<HTMLImageElement>('.cycler img');
@@ -427,90 +424,6 @@ let day: (() => void) | undefined;
   whenSeen(root, render);
 })();
 
-/* ---------- demo: search everything ---------- */
-(() => {
-  const root = $('.demo-search');
-  const input = $<HTMLInputElement>('input', root ?? document);
-  const out = $('.sr-results', root ?? document);
-  if (!root || !input || !out) return;
-  const items = [
-    { kind: 'Tasks', ic: 'check', title: 'Call Mom', meta: 'Tomorrow, 6:00 pm' },
-    { kind: 'Tasks', ic: 'check', title: 'Pay rent', meta: 'Monthly on the 1st' },
-    { kind: 'Money', ic: 'wallet', title: 'Rent', meta: '₹18,000 · Bills' },
-    { kind: 'Money', ic: 'wallet', title: 'Groceries', meta: '₹640 · Food' },
-    { kind: 'Notes', ic: 'note', title: 'Chai recipe', meta: 'Ginger, elaichi, boil two minutes' },
-    { kind: 'Calendar', ic: 'calendar', title: 'Dentist', meta: 'Friday, 5:00 pm' },
-    { kind: 'Habits', ic: 'sprout', title: 'Read 10 pages', meta: '5 day streak' },
-    { kind: 'Lists', ic: 'list', title: 'Goa packing', meta: 'Passport, charger, shoes' },
-    { kind: 'Goals', ic: 'target', title: 'Run a 10K', meta: '3 of 5 steps done' },
-  ];
-  const mark = (text: string, q: string) => {
-    const span = document.createElement('span');
-    const i = q ? text.toLowerCase().indexOf(q) : -1;
-    if (i < 0) {
-      span.textContent = text;
-      return span;
-    }
-    const m = document.createElement('mark');
-    m.textContent = text.slice(i, i + q.length);
-    span.append(text.slice(0, i), m, text.slice(i + q.length));
-    return span;
-  };
-  const row = (ic: string, title: HTMLElement, meta: string, cls = '') => {
-    const d = document.createElement('div');
-    d.className = `sr-item ${cls}`;
-    d.innerHTML = icon(ic);
-    const small = document.createElement('small');
-    small.textContent = meta;
-    d.append(title, small);
-    return d;
-  };
-  const render = () => {
-    const q = input.value.trim().toLowerCase();
-    const hits = q
-      ? items.filter((x) => `${x.title} ${x.meta}`.toLowerCase().includes(q))
-      : items.slice(0, 4);
-    out.replaceChildren();
-    const groups = [...new Set(hits.map((h) => h.kind))];
-    for (const g of groups) {
-      const h = document.createElement('p');
-      h.className = 'sr-group';
-      h.textContent = q ? g : `Recent · ${g}`;
-      out.append(h);
-      hits
-        .filter((x) => x.kind === g)
-        .forEach((x) => out.append(row(x.ic, mark(x.title, q), x.meta)));
-    }
-    if (q) {
-      const t = document.createElement('span');
-      t.textContent = `Add “${input.value.trim()}” as a task for today`;
-      out.append(row('plus', t, 'Enter', 'sr-add'));
-    }
-  };
-  let typed = false;
-  input.addEventListener('input', () => {
-    typed = true;
-    render();
-  });
-  render();
-  // Show it working once: type "rent" by itself, unless the visitor got there first.
-  whenSeen(
-    root,
-    () => {
-      if (calm || typed) return;
-      const word = 'rent';
-      let i = 0;
-      const t = setInterval(() => {
-        if (typed) return clearInterval(t);
-        input.value = word.slice(0, ++i);
-        render();
-        if (i >= word.length) clearInterval(t);
-      }, 220);
-    },
-    0.6,
-  );
-})();
-
 /* ---------- manifesto: the sun rises, and a memorise demo ---------- */
 (() => {
   const sect = $('.manifesto');
@@ -621,6 +534,163 @@ let day: (() => void) | undefined;
     );
   });
 })();
+
+/* ---------- hero: how much of today is left ---------- */
+(() => {
+  const el = $('.today-left');
+  if (!el) return;
+  const text = $('.tl-text', el)!;
+  const tick = () => {
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const left = 24 * 60 - mins;
+    const h = Math.floor(left / 60);
+    const m = left % 60;
+    el.style.setProperty('--day', String(mins / (24 * 60)));
+    text.textContent =
+      now.getHours() < 5
+        ? 'A new day starts soon. Rest well.'
+        : `${h}h ${m}m of today left. Make them count.`;
+  };
+  tick();
+  setInterval(tick, 30_000);
+})();
+
+/* ---------- before and after slider ---------- */
+(() => {
+  const stage = $('.ba-stage');
+  const range = $<HTMLInputElement>('.ba-range');
+  if (!stage || !range) return;
+  const set = (v: number) => stage.style.setProperty('--pos', `${v}%`);
+  range.addEventListener('input', () => set(Number(range.value)));
+  // A gentle hint that it moves, once, when it first comes into view.
+  whenSeen(
+    stage,
+    () => {
+      if (calm) return;
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const k = clamp((t - t0) / 1400);
+        if (range.dataset.touched) return;
+        const v = 50 + 22 * Math.sin(k * Math.PI * 2) * (1 - k);
+        range.value = String(v);
+        set(v);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    },
+    0.5,
+  );
+  range.addEventListener('pointerdown', () => (range.dataset.touched = '1'));
+  range.addEventListener('keydown', () => (range.dataset.touched = '1'));
+})();
+
+/* ---------- find your Daycraft: three questions ---------- */
+(() => {
+  const card = $('.quiz-card');
+  if (!card) return;
+  const qs = $$('.q', card);
+  const result = $('.q-result', card)!;
+  const answers: string[] = [];
+  type Page = [icon: string, label: string];
+  const GOALS: Record<string, { title: string; line: string; pages: Page[] }> = {
+    calm: {
+      title: 'The calm organiser',
+      line: 'You want your day out of your head and onto one page.',
+      pages: [
+        ['house', 'Today'],
+        ['todo', 'To-do'],
+        ['calendar', 'Calendar'],
+        ['bell', 'Reminders'],
+      ],
+    },
+    habits: {
+      title: 'The steady builder',
+      line: 'You want small things done every day, without the guilt when life gets busy.',
+      pages: [
+        ['house', 'Today'],
+        ['repeat', 'Habits'],
+        ['timer', 'Focus'],
+        ['insights', 'Insights'],
+      ],
+    },
+    money: {
+      title: 'The smart saver',
+      line: 'You want to know where the money goes and see your savings grow.',
+      pages: [
+        ['house', 'Today'],
+        ['wallet', 'Money'],
+        ['bell', 'Reminders'],
+        ['list', 'Lists'],
+      ],
+    },
+    dream: {
+      title: 'The big dreamer',
+      line: 'You want your biggest goals in front of you every single day.',
+      pages: [
+        ['house', 'Today'],
+        ['manifesto', 'My manifesto'],
+        ['vision', 'Vision board'],
+        ['goals', 'Goals'],
+      ],
+    },
+  };
+  const TIPS: Record<string, { tip: string; add?: Page }> = {
+    morning: {
+      tip: 'Read your manifesto line with your morning chai.',
+      add: ['manifesto', 'My manifesto'],
+    },
+    night: { tip: 'Close each night with two minutes in your diary.', add: ['diary', 'Diary'] },
+    go: { tip: 'Add anything in one line, like “Call Mom 6pm”, the moment it comes up.' },
+  };
+  const show = (i: number) => {
+    qs.forEach((q, n) => (q.hidden = n !== i));
+    result.hidden = i < qs.length;
+  };
+  const finish = () => {
+    const goal = GOALS[answers[0]];
+    const when = TIPS[answers[1]];
+    const pages = [...goal.pages];
+    if (when.add && !pages.some((p) => p[1] === when.add![1])) pages.push(when.add);
+    if (answers[2] === 'more') pages.push(['review', 'Weekly review'], ['notes', 'Notes']);
+    $('.r-title', result)!.textContent = goal.title;
+    $('.r-line', result)!.textContent =
+      answers[2] === 'full'
+        ? `${goal.line} Start with these, then turn on all 34 pages whenever you’re ready.`
+        : goal.line;
+    const list = $('.r-pages', result)!;
+    list.replaceChildren(
+      ...pages.map(([ic, label]) => {
+        const li = document.createElement('li');
+        li.innerHTML = icon(ic);
+        li.append(label);
+        return li;
+      }),
+    );
+    $('.r-tip', result)!.textContent = when.tip;
+    show(qs.length);
+    $<HTMLElement>('.r-title', result)?.focus?.();
+  };
+  qs.forEach((q, i) =>
+    $$<HTMLButtonElement>('button', q).forEach((b) =>
+      b.addEventListener('click', () => {
+        answers[i] = b.dataset.v ?? '';
+        if (i + 1 < qs.length) {
+          show(i + 1);
+          $<HTMLButtonElement>('button', qs[i + 1])?.focus();
+        } else finish();
+      }),
+    ),
+  );
+  $('.r-again', result)?.addEventListener('click', () => {
+    answers.length = 0;
+    show(0);
+    $<HTMLButtonElement>('button', qs[0])?.focus();
+  });
+})();
+
+/* ---------- footer: the sun rises behind the wordmark ---------- */
+whenSeen($('.giant'), () => $('.giant')?.classList.add('up'), 0.3);
 
 /* ---------- numbers count up ---------- */
 $$('[data-count]').forEach((el) =>

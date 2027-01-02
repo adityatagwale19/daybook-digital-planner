@@ -81,8 +81,8 @@
           <ul class="nav-links">
             <li><a href="#demo">Demo</a></li>
             <li><a href="#benefits">Why it helps</a></li>
+            <li><a href="#printables">Printables</a></li>
             <li><a href="#tour">Every page</a></li>
-            <li><a href="#privacy">Privacy</a></li>
             <li><a href="#open-source">Open source</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
@@ -124,6 +124,10 @@
               <li><i data-icon="check"></i> No account</li>
               <li><i data-icon="check"></i> Works offline</li>
             </ul>
+            <p class="today-left">
+              <span class="tl-bar" aria-hidden="true"><i></i></span>
+              <span class="tl-text">Every day is a fresh page.</span>
+            </p>
           </div>
 
           <div class="hero-art">
@@ -168,20 +172,57 @@
         </div>
       </section>
 
-      <!-- Five apps into one -->
-      <section class="swap" aria-label="One notebook instead of five apps">
-        <div class="wrap swap-row">
-          <p class="swap-label">Stop juggling</p>
-          <ul class="struck">
-            <li><s>a to-do app</s></li>
-            <li><s>a habit tracker</s></li>
-            <li><s>a budget sheet</s></li>
-            <li><s>a notes app</s></li>
-            <li><s>a journal</s></li>
-          </ul>
-          <p class="swap-into">
-            <span class="wordmark">daycraft<i>.</i></span> one notebook for the whole day
-          </p>
+      <!-- Before and after -->
+      <section class="section ba" aria-labelledby="ba-title">
+        <div class="wrap">
+          <div class="head-row">
+            <h2 id="ba-title">Your day, before and after</h2>
+            <p class="section-lede">
+              Drag the handle. Five scattered apps on the left, one calm page on the right.
+            </p>
+          </div>
+          <div class="ba-stage">
+            <div class="ba-after">
+              <img
+                src="img/laptop-today.webp"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                alt="After: the Daycraft Today page, with the next task, the day score and today's manifesto line in one place"
+              />
+            </div>
+            <div class="ba-before">
+              <div class="mess">
+                <p class="m m1 sticky">call mom??</p>
+                <p class="m m2 sticky pink">pay light bill!!! <small>due when?</small></p>
+                <p class="m m3 notif"><b>Reminders</b> 7 overdue</p>
+                <p class="m m4 chat">
+                  <small>Note to self</small> renew bike insurance before the 31st
+                </p>
+                <p class="m m5 sheet">
+                  Budget_FINAL_v3.xlsx <small>last opened 41 days ago</small>
+                </p>
+                <p class="m m6 journal">Journal <small>last entry 23 days ago</small></p>
+                <p class="m m7 sticky">gym? tomorrow for sure</p>
+                <p class="m m8 notif"><b>Habit tracker</b> Streak lost</p>
+                <p class="m m9 sticky yellow">2027 goals… ???</p>
+                <p class="m m10 chat"><small>Note to self</small> that chai recipe from Aai</p>
+              </div>
+            </div>
+            <span class="ba-tag before-tag" aria-hidden="true">Five apps</span>
+            <span class="ba-tag after-tag" aria-hidden="true">One notebook</span>
+            <div class="ba-handle" aria-hidden="true">
+              <span><i data-icon="chevrons-left-right"></i></span>
+            </div>
+            <input
+              class="ba-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Slide between before and after"
+            />
+          </div>
         </div>
       </section>
 
@@ -295,7 +336,7 @@
       </section>
 
       <!-- Benefits with live demos -->
-      <section id="benefits" class="section benefits ruled">
+      <section id="benefits" class="section benefits">
         <div class="wrap">
           <h2 class="center">What changes when you use it</h2>
           <p class="section-lede center">Don’t take our word for it. Try each one right here.</p>
@@ -468,32 +509,6 @@
               </label>
             </div>
           </article>
-
-          <!-- 6. Search -->
-          <article class="benefit flip">
-            <div class="b-copy">
-              <span class="b-icon"><i data-icon="search"></i></span>
-              <h3>Find anything in a second</h3>
-              <p>
-                That number, that note, that day. Press <kbd>/</kbd> from anywhere and search every
-                task, note, event and expense at once.
-              </p>
-              <p class="try-hint">Try it: search “rent” or “chai”.</p>
-            </div>
-            <div class="b-demo demo-search">
-              <div class="sr-box">
-                <i data-icon="search"></i>
-                <input
-                  type="search"
-                  aria-label="Search the sample notebook"
-                  placeholder="Search everything"
-                  autocomplete="off"
-                />
-                <kbd>/</kbd>
-              </div>
-              <div class="sr-results" aria-live="polite"></div>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -569,7 +584,7 @@
       </section>
 
       <!-- Every page -->
-      <section id="tour" class="section tour ruled">
+      <section id="tour" class="section tour paper-dots">
         <div class="wrap">
           <h2>Everything in one notebook, page by page</h2>
           <p class="section-lede">
@@ -1074,57 +1089,152 @@
         </div>
       </section>
 
-      <!-- Who it's for -->
-      <section class="section who">
+      <!-- Printables -->
+      <section id="printables" class="section printables">
         <div class="wrap">
-          <h2>Made for the life you actually have</h2>
-          <div class="who-grid">
-            <article>
-              <span class="b-icon"><i data-icon="graduation-cap"></i></span>
-              <h3>Students</h3>
-              <p>
-                A timetable that fits your week, roadmaps that turn a big subject into levels, and
-                focus sessions that make revision stick.
-              </p>
-            </article>
-            <article>
-              <span class="b-icon"><i data-icon="briefcase"></i></span>
-              <h3>Working professionals</h3>
-              <p>
-                Work, home and health on one page. Log your work, prepare for meetings, and still
-                leave the office on time.
-              </p>
-            </article>
-            <article>
-              <span class="b-icon"><i data-icon="lightbulb"></i></span>
-              <h3>Creators and builders</h3>
-              <p>
-                Catch every idea, plan what to make next, and track the small steps that turn a side
-                project into something real.
-              </p>
-            </article>
-            <article>
-              <span class="b-icon"><i data-icon="house"></i></span>
-              <h3>Homes and families</h3>
-              <p>
-                Budgets in rupees, bills before they’re due, birthdays and festivals in the
-                calendar, shared lists for the market.
-              </p>
-            </article>
-            <article>
-              <span class="b-icon"><i data-icon="heart-handshake"></i></span>
-              <h3>Anyone starting over</h3>
-              <p>
-                Quit a habit with a private streak and an urge button, care for yourself, and
-                rebuild one good day at a time.
-              </p>
-            </article>
+          <div class="head-row">
+            <h2>Prefer paper? Take these free pages</h2>
+            <p class="section-lede">
+              Print them, stick them on the fridge, keep them in a file. Same calm design as the
+              app, no sign-up.
+            </p>
+          </div>
+          <div class="print-grid">
+            <a class="sheet" href="printables/daycraft-daily-page.pdf" download>
+              <span class="sheet-img"
+                ><img
+                  src="printables/daycraft-daily-page.webp"
+                  width="620"
+                  height="877"
+                  loading="lazy"
+                  alt="Daily page: manifesto line, schedule, top three, habits, water, money and mood"
+              /></span>
+              <b>My day</b
+              ><span>Schedule, top three, habits, water, money and mood on one page.</span>
+              <em><i data-icon="download"></i> Download PDF</em>
+            </a>
+            <a class="sheet" href="printables/daycraft-habit-tracker.pdf" download>
+              <span class="sheet-img"
+                ><img
+                  src="printables/daycraft-habit-tracker.webp"
+                  width="620"
+                  height="877"
+                  loading="lazy"
+                  alt="Monthly habit tracker with twelve habits and thirty-one days"
+              /></span>
+              <b>Habit tracker</b
+              ><span>Twelve habits, a whole month, and the rule that keeps streaks kind.</span>
+              <em><i data-icon="download"></i> Download PDF</em>
+            </a>
+            <a class="sheet" href="printables/daycraft-savings-challenge-365.pdf" download>
+              <span class="sheet-img"
+                ><img
+                  src="printables/daycraft-savings-challenge-365.webp"
+                  width="620"
+                  height="877"
+                  loading="lazy"
+                  alt="365-day savings challenge with a box for every day from ₹1 to ₹365"
+              /></span>
+              <b>₹1-a-day challenge</b
+              ><span>365 boxes to colour in. Finish it and you’ve saved ₹66,795.</span>
+              <em><i data-icon="download"></i> Download PDF</em>
+            </a>
+            <a class="sheet" href="printables/daycraft-2027-in-pixels.pdf" download>
+              <span class="sheet-img"
+                ><img
+                  src="printables/daycraft-2027-in-pixels.webp"
+                  width="620"
+                  height="877"
+                  loading="lazy"
+                  alt="2027 in pixels: one small square for every day of the year"
+              /></span>
+              <b>2027 in pixels</b
+              ><span>Colour every day by how it felt and watch your year take shape.</span>
+              <em><i data-icon="download"></i> Download PDF</em>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz" class="section quiz paper-kraft">
+        <div class="wrap quiz-grid">
+          <div class="quiz-intro">
+            <h2>Find your Daycraft</h2>
+            <p class="section-lede">
+              Three quick questions, and you’ll know which pages to start with. Simple from day one,
+              more when you want it.
+            </p>
+            <p class="note">takes 10 seconds</p>
+          </div>
+          <div class="quiz-card" aria-live="polite">
+            <div class="q" data-q="0">
+              <p class="q-n">Question 1 of 3</p>
+              <h3>What would make the biggest difference right now?</h3>
+              <div class="q-opts">
+                <button type="button" data-v="calm">
+                  <i data-icon="sunrise"></i> Calmer, organised days
+                </button>
+                <button type="button" data-v="habits">
+                  <i data-icon="repeat"></i> Sticking to good habits
+                </button>
+                <button type="button" data-v="money">
+                  <i data-icon="wallet"></i> Being on top of money
+                </button>
+                <button type="button" data-v="dream">
+                  <i data-icon="sparkles"></i> Chasing a big dream
+                </button>
+              </div>
+            </div>
+            <div class="q" data-q="1" hidden>
+              <p class="q-n">Question 2 of 3</p>
+              <h3>When do you like to plan?</h3>
+              <div class="q-opts">
+                <button type="button" data-v="morning">
+                  <i data-icon="coffee"></i> With my morning chai
+                </button>
+                <button type="button" data-v="night">
+                  <i data-icon="moon"></i> The night before
+                </button>
+                <button type="button" data-v="go">
+                  <i data-icon="smartphone"></i> On the go, as things come up
+                </button>
+              </div>
+            </div>
+            <div class="q" data-q="2" hidden>
+              <p class="q-n">Question 3 of 3</p>
+              <h3>How much do you want on your plate?</h3>
+              <div class="q-opts">
+                <button type="button" data-v="light">
+                  <i data-icon="circle"></i> Just the essentials
+                </button>
+                <button type="button" data-v="more">
+                  <i data-icon="layers"></i> A little more
+                </button>
+                <button type="button" data-v="full">
+                  <i data-icon="notebook-pen"></i> The whole notebook
+                </button>
+              </div>
+            </div>
+            <div class="q-result" hidden>
+              <p class="q-n">Your Daycraft</p>
+              <h3 class="r-title"></h3>
+              <p class="r-line"></p>
+              <ul class="r-pages"></ul>
+              <p class="r-tip"></p>
+              <div class="r-actions">
+                <a class="btn btn-ink" href="app/">Start with these pages</a>
+                <button type="button" class="btn-ghost r-again">
+                  <i data-icon="rotate-ccw"></i> Take it again
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Compare -->
-      <section class="section compare ruled">
+      <section class="section compare paper-grid">
         <div class="wrap">
           <h2>One notebook or five apps?</h2>
           <div class="table-wrap">
@@ -1240,7 +1350,7 @@
       </section>
 
       <!-- Everywhere -->
-      <section id="everywhere" class="section everywhere ruled">
+      <section id="everywhere" class="section everywhere">
         <div class="wrap">
           <h2>With you on every screen</h2>
           <div class="ev-grid">
@@ -1409,6 +1519,46 @@
         </div>
       </section>
 
+      <!-- First week -->
+      <section class="section week">
+        <div class="wrap">
+          <h2>Your first week with Daycraft</h2>
+          <p class="section-lede">No big setup, no learning curve. Here’s how it usually goes.</p>
+          <ol class="week-line">
+            <li>
+              <span class="wk">Day 1</span>
+              <h3>Start in a minute</h3>
+              <p>Type your name, pick your pages, write your top three. No account.</p>
+            </li>
+            <li>
+              <span class="wk">Day 2</span>
+              <h3>Write your manifesto</h3>
+              <p>
+                A few lines about who you’re becoming. Tomorrow, the first one is waiting for you.
+              </p>
+            </li>
+            <li>
+              <span class="wk">Day 3</span>
+              <h3>Your first streak</h3>
+              <p>Three days of a habit. Miss one and it still survives.</p>
+            </li>
+            <li>
+              <span class="wk">Day 5</span>
+              <h3>Money makes sense</h3>
+              <p>A few expenses in, and you can already see where it goes.</p>
+            </li>
+            <li>
+              <span class="wk">Day 7</span>
+              <h3>Your week in numbers</h3>
+              <p>
+                The weekly review shows what you finished, the habits you kept and the money you
+                spent.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- FAQ -->
       <section id="faq" class="section">
         <div class="wrap faq-wrap">
@@ -1486,31 +1636,90 @@
     </main>
 
     <footer class="foot">
-      <div class="wrap foot-row">
-        <div>
+      <div class="wrap foot-cols">
+        <div class="foot-about">
           <a class="brand" href="./"
-            ><img src="favicon.svg" width="28" height="28" alt="" /><span class="wordmark"
+            ><img src="favicon.svg" width="30" height="30" alt="" /><span class="wordmark"
               >daycraft<i>.</i></span
             ></a
           >
-          <p>Plan intentionally. Grow consistently. Live fully.</p>
-        </div>
-        <ul class="foot-links">
-          <li><a href="app/">Open the app</a></li>
-          <li><a href="https://github.com/adityatagwale19/daybook-digital-planner">GitHub</a></li>
-          <li>
+          <p>Craft the life you envision. Plan intentionally. Grow consistently. Live fully.</p>
+          <div class="socials">
+            <a href="https://github.com/adityatagwale19" aria-label="Aditya on GitHub"
+              ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                /></svg
+            ></a>
+            <a href="https://www.linkedin.com/in/aditya-tagwale" aria-label="Aditya on LinkedIn"
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                /></svg
+            ></a>
             <a
-              href="https://github.com/adityatagwale19/daybook-digital-planner/blob/main/SECURITY.md"
-              >Security</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/adityatagwale19/daybook-digital-planner/issues"
-              >Report a problem</a
-            >
-          </li>
-        </ul>
-        <p class="made">Made in Pune by Aditya Tagwale. MIT licence.</p>
+              href="https://adityatagwale.social/"
+              aria-label="Aditya's website, adityatagwale.social"
+              ><i data-icon="globe"></i
+            ></a>
+          </div>
+        </div>
+        <nav aria-label="Daycraft">
+          <p class="foot-h">Daycraft</p>
+          <ul>
+            <li><a href="app/">Open the app</a></li>
+            <li><a href="#demo">Watch the demo</a></li>
+            <li><a href="#tour">Every page</a></li>
+            <li><a href="#printables">Free printables</a></li>
+            <li>
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner/releases/latest"
+                >Chrome extension</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Open source">
+          <p class="foot-h">Open source</p>
+          <ul>
+            <li>
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner"
+                >Star on GitHub</a
+              >
+            </li>
+            <li>
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner/commits/main"
+                >Latest changes</a
+              >
+            </li>
+            <li>
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner/issues/new"
+                >Suggest an idea</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/adityatagwale19/daybook-digital-planner/blob/main/SECURITY.md"
+                >Security</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="The maker">
+          <p class="foot-h">Made by Aditya</p>
+          <ul>
+            <li><a href="https://adityatagwale.social/">adityatagwale.social</a></li>
+            <li><a href="https://www.linkedin.com/in/aditya-tagwale">LinkedIn</a></li>
+            <li><a href="https://github.com/adityatagwale19">GitHub @adityatagwale19</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="giant" aria-hidden="true">
+        <div class="giant-sun"><i></i></div>
+        <p class="giant-word">daycraft<span>.</span></p>
+      </div>
+      <div class="wrap foot-bottom">
+        <p>Made with care in Pune by Aditya Tagwale.</p>
+        <p>Free and open source, MIT licence.</p>
       </div>
     </footer>
 
@@ -1530,6 +1739,17 @@
       <span data-n="list"><i data-icon="list-checks"></i></span>
       <span data-n="target"><i data-icon="target"></i></span>
       <span data-n="plus"><i data-icon="plus"></i></span>
+      <span data-n="house"><i data-icon="house"></i></span>
+      <span data-n="todo"><i data-icon="check-square"></i></span>
+      <span data-n="bell"><i data-icon="bell"></i></span>
+      <span data-n="timer"><i data-icon="timer"></i></span>
+      <span data-n="insights"><i data-icon="chart-no-axes-column"></i></span>
+      <span data-n="manifesto"><i data-icon="scroll-text"></i></span>
+      <span data-n="vision"><i data-icon="image"></i></span>
+      <span data-n="goals"><i data-icon="flag"></i></span>
+      <span data-n="diary"><i data-icon="book-heart"></i></span>
+      <span data-n="review"><i data-icon="clipboard-check"></i></span>
+      <span data-n="notes"><i data-icon="notebook-pen"></i></span>
     </template>
     <script type="module" src="main.js"></script>
   </body>
