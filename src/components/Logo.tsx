@@ -1,9 +1,8 @@
 import { useId } from 'react';
 
 /**
- * The Daycraft mark: a sunrise with a tick in it, and a path leading up to it.
- * A new day (the lime sun, striped like ruled paper), the way you get there (the notebook
- * lines turned into a path), and a day well done (the tick).
+ * The Daycraft mark: a person growing like a tree, arms raised, in a new day's sunrise,
+ * at the end of a path. Growth, a fresh start, and the way you get there.
  */
 export function Logo({ size = 28 }: { size?: number }) {
   const clip = useId();
@@ -12,26 +11,27 @@ export function Logo({ size = 28 }: { size?: number }) {
       <rect width="64" height="64" rx="15" fill="#161A10" />
       <defs>
         <clipPath id={clip}>
-          <rect width="64" height="33" />
+          <rect width="64" height="38.5" />
         </clipPath>
       </defs>
-      <g clipPath={`url(#${clip})`}>
-        <circle cx="32" cy="33" r="17" fill="#D9F05A" />
-        <rect x="10" y="28.4" width="44" height="2" fill="#161A10" />
+      <circle cx="32" cy="38.5" r="21.5" fill="#D9F05A" clipPath={`url(#${clip})`} />
+      <g fill="#A9CF45" stroke="#161A10" strokeWidth="1.3">
+        <circle cx="21.5" cy="21" r="5" />
+        <circle cx="42.5" cy="21" r="5" />
+        <circle cx="26" cy="15.5" r="5" />
+        <circle cx="38" cy="15.5" r="5" />
+        <circle cx="32" cy="12.5" r="5" />
       </g>
-      <path
-        d="M25.5 22.5l4.5 4.5 9-9.5"
-        fill="none"
-        stroke="#161A10"
-        strokeWidth="3.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <circle cx="32" cy="26" r="3" fill="#161A10" />
+      <g fill="none" stroke="#161A10" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M32 30.5v8" strokeWidth="3.6" />
+        <path d="M23 21.5l9 9.5 9-9.5" strokeWidth="3" />
+      </g>
       <g stroke="#EFE8DA" strokeWidth="3" strokeLinecap="round">
-        <path d="M10 36h44" />
-        <path d="M29 39.5L20 54M35 39.5L44 54" />
+        <path d="M8 41h48" />
+        <path d="M29 44.5L21.5 56.5M35 44.5L42.5 56.5" />
       </g>
-      <path d="M32 42.5v2.5M32 48v3.5" stroke="#D9F05A" strokeWidth="2" strokeLinecap="round" />
+      <path d="M32 47.2v2.4M32 52v3" stroke="#D9F05A" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
