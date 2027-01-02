@@ -1,9 +1,9 @@
 import { useId } from 'react';
 
 /**
- * The Daycraft mark: a sunrise over the ruled lines of a notebook page.
- * A new day (the lime sun, striped like ruled paper) and the planning that shapes it
- * (the lines beneath, shortening like a path into the distance).
+ * The Daycraft mark: a sunrise with a tick in it, and a path leading up to it.
+ * A new day (the lime sun, striped like ruled paper), the way you get there (the notebook
+ * lines turned into a path), and a day well done (the tick).
  */
 export function Logo({ size = 28 }: { size?: number }) {
   const clip = useId();
@@ -12,19 +12,26 @@ export function Logo({ size = 28 }: { size?: number }) {
       <rect width="64" height="64" rx="15" fill="#161A10" />
       <defs>
         <clipPath id={clip}>
-          <rect width="64" height="35.5" />
+          <rect width="64" height="33" />
         </clipPath>
       </defs>
       <g clipPath={`url(#${clip})`}>
-        <circle cx="32" cy="35.5" r="17" fill="#D9F05A" />
-        <rect x="10" y="28" width="44" height="2.4" fill="#161A10" />
-        <rect x="10" y="22.6" width="44" height="1.8" fill="#161A10" />
+        <circle cx="32" cy="33" r="17" fill="#D9F05A" />
+        <rect x="10" y="28.4" width="44" height="2" fill="#161A10" />
       </g>
-      <g stroke="#EFE8DA" strokeLinecap="round" strokeWidth="3">
-        <path d="M12 39.5h40" />
-        <path d="M18 45h28" />
-        <path d="M25 50.2h14" />
+      <path
+        d="M25.5 22.5l4.5 4.5 9-9.5"
+        fill="none"
+        stroke="#161A10"
+        strokeWidth="3.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <g stroke="#EFE8DA" strokeWidth="3" strokeLinecap="round">
+        <path d="M10 36h44" />
+        <path d="M29 39.5L20 54M35 39.5L44 54" />
       </g>
+      <path d="M32 42.5v2.5M32 48v3.5" stroke="#D9F05A" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
