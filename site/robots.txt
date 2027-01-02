@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adityatagwale19.github.io/daybook-digital-planner/sitemap.xml

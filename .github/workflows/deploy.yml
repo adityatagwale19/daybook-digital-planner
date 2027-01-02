@@ -27,7 +27,7 @@ jobs:
 
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build:pages
         env:
           # Optional. Without them the app runs with no sign-in. Public anon key only, never service_role.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-pages
 
   deploy:
     needs: build

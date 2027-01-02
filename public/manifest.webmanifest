@@ -2,7 +2,7 @@
   "name": "Daycraft – Life Planner & Journal",
   "short_name": "Daycraft",
   "description": "Craft the life you envision. Plan intentionally, grow consistently, live fully, one day at a time. Private and offline.",
-  "id": "./",
+  "id": "../",
   "start_url": "./#/today",
   "scope": "./",
   "display": "standalone",
