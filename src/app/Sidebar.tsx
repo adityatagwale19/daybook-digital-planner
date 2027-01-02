@@ -45,10 +45,10 @@ export function Sidebar({ onCreate, onSearch }: Props) {
         <Plus size={18} aria-hidden />
         New
       </button>
-      <button type="button" className="sidebar-search" onClick={onSearch}>
+      <button type="button" className="sidebar-search" onClick={onSearch} aria-keyshortcuts="/">
         <Search size={16} aria-hidden />
-        Search
-        <kbd>/</kbd>
+        Search…
+        <kbd aria-hidden>/</kbd>
       </button>
       {pinnedItems.length > 0 && (
         <div className="sidebar-group">
