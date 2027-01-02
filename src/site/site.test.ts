@@ -13,7 +13,8 @@ describe('website', () => {
     const refs = files(/(?:src|href)="([^"]+)"/g, html);
     expect(refs.length).toBeGreaterThan(10);
     for (const ref of refs) {
-      if (ref.startsWith('fonts/')) continue; // copied in by scripts/build-pages.mjs
+      // Fonts are copied in and main.js is bundled by scripts/build-pages.mjs.
+      if (ref.startsWith('fonts/') || ref === 'main.js') continue;
       expect(existsSync(`site/${ref}`), ref).toBe(true);
     }
   });
@@ -21,6 +22,10 @@ describe('website', () => {
   it('links to the planner in app/ and forwards old app links there', () => {
     expect(html).toContain('href="app/"');
     expect(html).toContain("location.replace('app/'");
+  });
+
+  it('bundles a script that exists', () => {
+    expect(existsSync('site/src/main.ts')).toBe(true);
   });
 
   it('gives every image a text alternative', () => {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,6 +69,7 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
 
     <header class="nav">
       <div class="wrap nav-row">
@@ -78,16 +79,26 @@
         </a>
         <nav aria-label="Site">
           <ul class="nav-links">
-            <li><a href="#day">A day</a></li>
-            <li><a href="#contents">Features</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#benefits">Why it helps</a></li>
             <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#open-source">Open source</a></li>
             <li><a href="#faq">FAQ</a></li>
-            <li>
-              <a href="https://github.com/adityatagwale19/daybook-digital-planner">GitHub</a>
-            </li>
           </ul>
         </nav>
-        <a class="btn btn-ink btn-sm" href="app/">Open Daycraft</a>
+        <a
+          class="star-pill"
+          href="https://github.com/adityatagwale19/daybook-digital-planner"
+          aria-label="Star Daycraft on GitHub"
+        >
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            />
+          </svg>
+          <span>Star</span><b data-gh="stars" hidden></b>
+        </a>
+        <a class="btn btn-ink btn-sm nav-cta" href="app/">Open Daycraft</a>
       </div>
     </header>
 
@@ -96,20 +107,26 @@
       <section class="hero ruled">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1>Craft the life you envision.</h1>
+            <h1 class="rise"><span>Craft the life</span> <span>you envision.</span></h1>
             <p class="lede">
-              Plan intentionally. Grow consistently. Live fully. Daycraft keeps your tasks, habits,
-              money and diary in one private notebook on your device.
+              Know what to do next, keep your habits, watch your savings grow and end each day
+              calmer. One private notebook for your whole life, on your own device.
             </p>
             <div class="cta-row">
-              <a class="btn btn-ink" href="app/">Open Daycraft</a>
-              <a class="btn btn-line" href="#everywhere">Install on phone or Chrome</a>
+              <a class="btn btn-ink" href="app/">Start my day, free</a>
+              <a class="btn btn-line" href="#demo"
+                ><i data-icon="play"></i> Watch the 40-second demo</a
+              >
             </div>
-            <p class="fine">Free and open source. No account, no ads, works offline.</p>
+            <ul class="assure">
+              <li><i data-icon="check"></i> Free forever</li>
+              <li><i data-icon="check"></i> No account</li>
+              <li><i data-icon="check"></i> Works offline</li>
+            </ul>
           </div>
 
-          <div class="hero-art" aria-hidden="true">
-            <div class="laptop">
+          <div class="hero-art">
+            <div class="laptop" aria-hidden="true">
               <div class="laptop-screen">
                 <img
                   src="img/laptop-today.webp"
@@ -121,11 +138,20 @@
               </div>
               <div class="laptop-base"></div>
             </div>
-            <div class="phone phone-hero">
-              <img src="img/phone-dark-today.webp" width="780" height="1688" alt="" />
+            <div class="phone phone-hero cycler" aria-hidden="true">
+              <img class="on" src="img/phone-dark-today.webp" width="780" height="1688" alt="" />
+              <img src="img/phone-habits.webp" width="780" height="1688" alt="" loading="lazy" />
+              <img src="img/phone-money.webp" width="780" height="1688" alt="" loading="lazy" />
+              <img
+                src="img/phone-dark-manifesto.webp"
+                width="780"
+                height="1688"
+                alt=""
+                loading="lazy"
+              />
             </div>
-            <p class="note note-a">your whole day<br />on one page</p>
-            <svg class="arrow arrow-a" viewBox="0 0 90 60" fill="none">
+            <p class="note note-a" aria-hidden="true">your whole day<br />on one page</p>
+            <svg class="arrow arrow-a" viewBox="0 0 90 60" fill="none" aria-hidden="true">
               <path
                 d="M4 8c22 2 48 12 66 38m0 0l-2-14m2 14l-13-4"
                 stroke="currentColor"
@@ -133,16 +159,16 @@
                 stroke-linecap="round"
               />
             </svg>
+            <p class="sr-only">
+              Screenshots of Daycraft on a laptop and phone: the Today page with a greeting and the
+              next task, habits, money and the daily manifesto.
+            </p>
           </div>
         </div>
-        <p class="sr-only">
-          Screenshot: the Daycraft Today page on a laptop and phone, with a greeting, the next task,
-          and the daily manifesto.
-        </p>
       </section>
 
       <!-- Five apps into one -->
-      <section class="swap">
+      <section class="swap" aria-label="One notebook instead of five apps">
         <div class="wrap swap-row">
           <p class="swap-label">Stop juggling</p>
           <ul class="struck">
@@ -158,88 +184,332 @@
         </div>
       </section>
 
-      <!-- A day -->
-      <section id="day" class="section">
+      <!-- Demo video -->
+      <section id="demo" class="section demo">
         <div class="wrap">
-          <h2>A day with Daycraft</h2>
-          <p class="section-lede">
-            It is built around the shape of a real day, not a list of features.
-          </p>
-          <ol class="day">
-            <li class="stop">
-              <figure class="phone">
-                <img
-                  src="img/phone-today.webp"
-                  width="780"
-                  height="1688"
-                  loading="lazy"
-                  alt="Today page: a greeting, the next task to do, and the manifesto line for the day"
-                />
-              </figure>
-              <div>
-                <p class="time">7:30 am</p>
-                <h3>Start with intent</h3>
-                <p>
-                  Read today's line from your manifesto, pick your top three, and see exactly what
-                  to do next. Your calendar, reminders and habits are already on the page.
-                </p>
+          <div class="head-row">
+            <h2>See a real day in 40 seconds</h2>
+            <p class="section-lede">
+              A real recording of the app, not a mock-up. Tap a moment to jump to it.
+            </p>
+          </div>
+          <div class="player">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>daycraft · today</span>
               </div>
-            </li>
-            <li class="stop">
-              <figure class="phone">
-                <img
-                  src="img/phone-focus.webp"
-                  width="780"
-                  height="1688"
-                  loading="lazy"
-                  alt="Focus timer at 25 minutes with ways to get going, like the two-minute rule"
-                />
-              </figure>
-              <div>
-                <p class="time">1:00 pm</p>
-                <h3>Do the work</h3>
-                <p>
-                  Run a focus session with calm sounds. Stuck? Try the two-minute rule or five
-                  minutes of just starting. Add a task by typing “Call Mom 6pm” and it lands on the
-                  right day.
-                </p>
-              </div>
-            </li>
-            <li class="stop">
-              <figure class="phone">
-                <img
-                  src="img/phone-diary.webp"
-                  width="780"
-                  height="1688"
-                  loading="lazy"
-                  alt="Diary page with a mood picker and a ruled page to write on"
-                />
-              </figure>
-              <div>
-                <p class="time">9:30 pm</p>
-                <h3>Close the day</h3>
-                <p>
-                  Tick off your habits, log what you spent, and write a few lines in your diary. The
-                  diary stays on your device and is never sent to AI.
-                </p>
-              </div>
-            </li>
-          </ol>
+              <video
+                id="demo-video"
+                src="media/daycraft-demo.mp4"
+                poster="media/daycraft-demo-poster.webp"
+                width="1280"
+                height="800"
+                muted
+                playsinline
+                loop
+                preload="none"
+                aria-label="Daycraft demo: adding a task in one line, ticking a habit, starting focus, saving in a challenge, memorising the manifesto, and searching"
+              ></video>
+              <button class="play-toggle" type="button" aria-label="Play demo" data-state="paused">
+                <i data-icon="play" class="ic-play"></i><i data-icon="pause" class="ic-pause"></i>
+              </button>
+            </div>
+            <ol class="chapters" aria-label="Jump to a moment">
+              <li>
+                <button type="button" data-t="0"><b>Today</b> your day at a glance</button>
+              </li>
+              <li>
+                <button type="button" data-t="4"><b>Quick add</b> one line, right day</button>
+              </li>
+              <li>
+                <button type="button" data-t="11.8"><b>Habits</b> tick and grow</button>
+              </li>
+              <li>
+                <button type="button" data-t="16.3"><b>Focus</b> just start</button>
+              </li>
+              <li>
+                <button type="button" data-t="21.8"><b>Savings</b> ₹1 more a day</button>
+              </li>
+              <li>
+                <button type="button" data-t="31.4"><b>Manifesto</b> learn it by heart</button>
+              </li>
+              <li>
+                <button type="button" data-t="35.6"><b>Search</b> find it in a second</button>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
-      <!-- Manifesto -->
+      <!-- A day, scroll-driven -->
+      <section id="day" class="dayscroll" aria-label="A day with Daycraft">
+        <div class="day-sticky">
+          <div class="sky" aria-hidden="true">
+            <div class="sun-strip"><div class="sun"></div></div>
+            <div class="horizon"><i></i><i></i><i></i></div>
+          </div>
+          <div class="wrap day-grid">
+            <div class="day-copy">
+              <h2>A calmer day, from first light to lights out</h2>
+              <ol class="day-stops">
+                <li class="on">
+                  <p class="time">7:30 am</p>
+                  <h3>Wake up knowing what matters</h3>
+                  <p>
+                    Your manifesto line, your top three and the next task are waiting. No planning
+                    from scratch.
+                  </p>
+                </li>
+                <li>
+                  <p class="time">1:00 pm</p>
+                  <h3>Get the hard thing started</h3>
+                  <p>
+                    A focus timer and a nudge like the two-minute rule turn “later” into “done”.
+                  </p>
+                </li>
+                <li>
+                  <p class="time">9:30 pm</p>
+                  <h3>Close the day in two minutes</h3>
+                  <p>
+                    Tick your habits, note what you spent, write a few private lines. Sleep with a
+                    clear head.
+                  </p>
+                </li>
+              </ol>
+            </div>
+            <div class="phone day-phone" aria-hidden="true">
+              <img
+                class="on"
+                src="img/phone-today.webp"
+                width="780"
+                height="1688"
+                alt=""
+                loading="lazy"
+              />
+              <img src="img/phone-focus.webp" width="780" height="1688" alt="" loading="lazy" />
+              <img src="img/phone-diary.webp" width="780" height="1688" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits with live demos -->
+      <section id="benefits" class="section benefits ruled">
+        <div class="wrap">
+          <h2 class="center">What changes when you use it</h2>
+          <p class="section-lede center">Don’t take our word for it. Try each one right here.</p>
+
+          <!-- 1. Next task -->
+          <article class="benefit">
+            <div class="b-copy">
+              <span class="b-icon"><i data-icon="target"></i></span>
+              <h3>Know exactly what to do next</h3>
+              <p>
+                No more staring at a long list. Daycraft picks the one task to do now and moves to
+                the next when you finish. Your day score fills up as you go.
+              </p>
+              <p class="try-hint">Try it: tap <b>Done</b>.</p>
+            </div>
+            <div class="b-demo demo-today dark-card">
+              <div class="dt-head">
+                <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+                  <circle cx="22" cy="22" r="18" class="ring-bg" />
+                  <circle cx="22" cy="22" r="18" class="ring-fg" />
+                </svg>
+                <div>
+                  <p class="dt-label">Do this next</p>
+                  <p class="dt-task" aria-live="polite">Finish the project review</p>
+                  <p class="dt-meta">11:00 am</p>
+                </div>
+              </div>
+              <ul class="dt-list"></ul>
+              <div class="dt-actions">
+                <button type="button" class="btn btn-lime btn-sm dt-done">
+                  <i data-icon="check"></i> Done
+                </button>
+                <button type="button" class="btn-ghost dt-reset">Start over</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Quick add -->
+          <article class="benefit flip">
+            <div class="b-copy">
+              <span class="b-icon"><i data-icon="pen-line"></i></span>
+              <h3>Catch a thought before it slips away</h3>
+              <p>
+                Type it the way you’d say it. Daycraft works out the day, time, tag and priority, so
+                nothing waits to be “sorted later”.
+              </p>
+              <p class="try-hint">Try it: type anything, like “Pay rent every month #home”.</p>
+            </div>
+            <div class="b-demo demo-quick">
+              <label class="qa-label" for="qa-input">Add a task</label>
+              <div class="qa-row">
+                <input
+                  id="qa-input"
+                  type="text"
+                  value="Call Mom tomorrow 6pm #family !high"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="qa-card" aria-live="polite">
+                <p class="qa-title">Call Mom</p>
+                <div class="qa-chips"></div>
+              </div>
+              <div class="qa-examples" aria-label="Examples">
+                <button type="button">Standup every weekday 9:30am #work</button>
+                <button type="button">Dentist friday 5pm</button>
+                <button type="button">Buy milk !high</button>
+              </div>
+              <p class="qa-note">This box runs the same code as the app.</p>
+            </div>
+          </article>
+
+          <!-- 3. Habits -->
+          <article class="benefit">
+            <div class="b-copy">
+              <span class="b-icon"><i data-icon="sprout"></i></span>
+              <h3>Keep habits without the guilt</h3>
+              <p>
+                Missed one day? Your streak survives. One rest day a week won’t break it, so a busy
+                Tuesday doesn’t undo a great month. Your garden grows with every tick.
+              </p>
+              <p class="try-hint">Try it: tap the days. Leave one empty.</p>
+            </div>
+            <div class="b-demo demo-habit">
+              <div class="hb-top">
+                <div>
+                  <p class="hb-name">Read 10 pages</p>
+                  <p class="hb-streak" aria-live="polite"><b>5</b> day streak</p>
+                </div>
+                <svg class="plant" viewBox="0 0 80 80" aria-hidden="true">
+                  <path class="pot" d="M24 62h32l-4 14H28z" />
+                  <path class="stem" d="M40 62V28" />
+                  <path class="leaf l1" d="M40 52c-10 0-15-6-15-12 8 0 15 4 15 12z" />
+                  <path class="leaf l2" d="M40 44c10 0 15-6 15-12-8 0-15 4-15 12z" />
+                  <path class="leaf l3" d="M40 36c-9 0-13-5-13-11 7 0 13 4 13 11z" />
+                  <circle class="bloom" cx="40" cy="24" r="7" />
+                </svg>
+              </div>
+              <div class="hb-days" role="group" aria-label="This week"></div>
+              <label class="hb-forgive"
+                ><input type="checkbox" checked /> Forgive one missed day a week</label
+              >
+            </div>
+          </article>
+
+          <!-- 4. Focus -->
+          <article class="benefit flip">
+            <div class="b-copy">
+              <span class="b-icon"><i data-icon="timer"></i></span>
+              <h3>Beat “I’ll do it later”</h3>
+              <p>
+                Starting is the hardest part. Pick a tiny window, press start, and let the timer
+                carry you. Most of the time you keep going.
+              </p>
+              <p class="try-hint">Try it: start two minutes now.</p>
+            </div>
+            <div class="b-demo demo-focus dark-card">
+              <div class="fc-modes" role="group" aria-label="How long">
+                <button type="button" data-m="2" class="on">Two-minute rule</button>
+                <button type="button" data-m="5">Just five minutes</button>
+                <button type="button" data-m="25">Pomodoro</button>
+              </div>
+              <div class="fc-dial">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" class="dial-bg" />
+                  <circle cx="60" cy="60" r="52" class="dial-fg" />
+                </svg>
+                <p class="fc-time" aria-live="off">2:00</p>
+              </div>
+              <p class="fc-msg" aria-live="polite">If it takes less than two minutes, do it now.</p>
+              <button type="button" class="btn btn-lime btn-sm fc-start">
+                <i data-icon="play"></i> <span>Start</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Savings -->
+          <article class="benefit">
+            <div class="b-copy">
+              <span class="b-icon"><i data-icon="piggy-bank"></i></span>
+              <h3>Watch small savings become big</h3>
+              <p>
+                Put aside ₹1 today, ₹2 tomorrow, a little more each day. It feels like nothing, and
+                by the end of the year it’s real money. Daycraft reminds you and draws the chart.
+              </p>
+              <p class="try-hint">Try it: move the sliders.</p>
+            </div>
+            <div class="b-demo demo-save">
+              <div class="sv-out">
+                <p class="sv-label">You’ll have saved</p>
+                <p class="sv-total" aria-live="polite">₹66,795</p>
+                <p class="sv-sub">Last day you put aside <b class="sv-last">₹365</b></p>
+              </div>
+              <svg
+                class="sv-chart"
+                viewBox="0 0 300 110"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path class="sv-area" d="" />
+                <path class="sv-line" d="" />
+              </svg>
+              <label class="sv-field">
+                <span>Start with <b class="sv-step-v">₹1</b>, add that much more each day</span>
+                <input class="sv-step" type="range" min="1" max="20" value="1" />
+              </label>
+              <label class="sv-field">
+                <span>For <b class="sv-days-v">365</b> days</span>
+                <input class="sv-days" type="range" min="30" max="365" step="1" value="365" />
+              </label>
+            </div>
+          </article>
+
+          <!-- 6. Search -->
+          <article class="benefit flip">
+            <div class="b-copy">
+              <span class="b-icon"><i data-icon="search"></i></span>
+              <h3>Find anything in a second</h3>
+              <p>
+                That number, that note, that day. Press <kbd>/</kbd> from anywhere and search every
+                task, note, event and expense at once.
+              </p>
+              <p class="try-hint">Try it: search “rent” or “chai”.</p>
+            </div>
+            <div class="b-demo demo-search">
+              <div class="sr-box">
+                <i data-icon="search"></i>
+                <input
+                  type="search"
+                  aria-label="Search the sample notebook"
+                  placeholder="Search everything"
+                  autocomplete="off"
+                />
+                <kbd>/</kbd>
+              </div>
+              <div class="sr-results" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Manifesto + memorise demo -->
       <section class="manifesto">
         <svg class="sunrise" viewBox="0 0 800 400" aria-hidden="true">
           <defs>
             <clipPath id="sky"><rect width="800" height="230" /></clipPath>
             <clipPath id="sun"><circle cx="400" cy="230" r="170" /></clipPath>
           </defs>
-          <g clip-path="url(#sky)">
-            <circle cx="400" cy="230" r="170" fill="#D9F05A" />
-            <g clip-path="url(#sun)" fill="#11140C">
-              <rect x="200" y="152" width="400" height="22" />
-              <rect x="200" y="98" width="400" height="16" />
+          <g class="sun-rise" clip-path="url(#sky)">
+            <g class="sun-body">
+              <circle cx="400" cy="230" r="170" fill="#D9F05A" />
+              <g clip-path="url(#sun)" fill="#11140C">
+                <rect x="200" y="152" width="400" height="22" />
+                <rect x="200" y="98" width="400" height="16" />
+              </g>
             </g>
           </g>
           <g stroke="#EFE8DA" stroke-linecap="round" stroke-width="22">
@@ -250,17 +520,30 @@
         </svg>
         <div class="wrap manifesto-grid">
           <div>
-            <h2>Start every morning with your own words.</h2>
+            <h2>Become the person you wrote down</h2>
             <p>
-              Write your manifesto once. Daycraft shows one line on your Today page each morning,
-              helps you learn the whole thing by heart, and turns it into a phone wallpaper so you
-              see it every time you unlock.
+              Goals fade when you stop seeing them. Write your manifesto once. Daycraft shows you
+              one line every morning and helps you learn the whole thing by heart, until it’s simply
+              how you think.
             </p>
-            <ul class="ticks">
-              <li>Read it, one line a day</li>
-              <li>Memorise it, line by line</li>
-              <li>Keep it on your lock screen</li>
-            </ul>
+            <div class="memo" aria-label="Memorise demo">
+              <p class="memo-hint">Try it: type the line from memory.</p>
+              <p class="memo-line" aria-live="polite"></p>
+              <input
+                class="memo-input"
+                type="text"
+                aria-label="Type the line"
+                placeholder="I will not…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div class="memo-actions">
+                <button type="button" class="btn-ghost light memo-peek">
+                  <i data-icon="eye"></i> Peek
+                </button>
+                <p class="memo-score" aria-live="polite"></p>
+              </div>
+            </div>
           </div>
           <figure class="phone phone-glow">
             <img
@@ -268,141 +551,175 @@
               width="780"
               height="1688"
               loading="lazy"
-              alt="My manifesto page in dark mode: 2027, the year I build my own opportunities, with numbered lines"
+              alt="My manifesto page in dark mode, with numbered lines to read and memorise"
             />
           </figure>
         </div>
       </section>
 
-      <!-- Contents -->
-      <section id="contents" class="section ruled">
+      <!-- Numbers -->
+      <section class="numbers" aria-label="Daycraft in numbers">
+        <div class="wrap num-row">
+          <div><b data-count="35">35</b><span>+ pages, turn on what you need</span></div>
+          <div><b data-count="0">0</b><span>accounts needed</span></div>
+          <div><b data-count="100">100</b><span>% works offline</span></div>
+          <div><b data-count="206">206</b><span>automated tests on every change</span></div>
+        </div>
+      </section>
+
+      <!-- Who it's for -->
+      <section class="section who">
         <div class="wrap">
-          <h2>Everything in one notebook</h2>
-          <p class="section-lede">
-            Turn on only the pages you need. The rest stay out of your way.
-          </p>
-          <div class="toc">
-            <div class="toc-part">
-              <h3>Plan</h3>
-              <dl>
-                <div>
-                  <dt>Today</dt>
-                  <dd>next task, top three, day score</dd>
-                </div>
-                <div>
-                  <dt>To-do</dt>
-                  <dd>list, board and priority matrix</dd>
-                </div>
-                <div>
-                  <dt>Calendar</dt>
-                  <dd>day, week and month, repeating events</dd>
-                </div>
-                <div>
-                  <dt>Reminders</dt>
-                  <dd>gentle nudges at the right time</dd>
-                </div>
-                <div>
-                  <dt>Focus</dt>
-                  <dd>timer, sounds and session history</dd>
-                </div>
-                <div>
-                  <dt>Weekly review</dt>
-                  <dd>look back, plan ahead</dd>
-                </div>
-                <div>
-                  <dt>Lists</dt>
-                  <dd>groceries, packing, anything</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="toc-part">
-              <h3>Grow</h3>
-              <dl>
-                <div>
-                  <dt>Habits</dt>
-                  <dd>streaks that forgive a missed day</dd>
-                </div>
-                <div>
-                  <dt>Goals</dt>
-                  <dd>big goals broken into steps</dd>
-                </div>
-                <div>
-                  <dt>Roadmaps</dt>
-                  <dd>learn anything, level by level</dd>
-                </div>
-                <div>
-                  <dt>Study</dt>
-                  <dd>timetable and subjects</dd>
-                </div>
-                <div>
-                  <dt>Insights</dt>
-                  <dd>patterns from your own entries</dd>
-                </div>
-                <div>
-                  <dt>Get clarity</dt>
-                  <dd>questions for when you feel stuck</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="toc-part">
-              <h3>Live</h3>
-              <dl>
-                <div>
-                  <dt>Money</dt>
-                  <dd>budgets, renewals, net worth, tax help</dd>
-                </div>
-                <div>
-                  <dt>Savings challenges</dt>
-                  <dd>₹1 more each day, with a chart</dd>
-                </div>
-                <div>
-                  <dt>Diary</dt>
-                  <dd>moods, prompts and voice notes</dd>
-                </div>
-                <div>
-                  <dt>Work</dt>
-                  <dd>work log, meetings, attendance</dd>
-                </div>
-                <div>
-                  <dt>Fitness and self care</dt>
-                  <dd>plans and gentle routines</dd>
-                </div>
-                <div>
-                  <dt>Break free</dt>
-                  <dd>a private space to quit a habit</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="toc-part">
-              <h3>Dream</h3>
-              <dl>
-                <div>
-                  <dt>Vision board</dt>
-                  <dd>photos, words and stickers on a canvas</dd>
-                </div>
-                <div>
-                  <dt>My manifesto</dt>
-                  <dd>read, memorise, set as wallpaper</dd>
-                </div>
-                <div>
-                  <dt>My year</dt>
-                  <dd>9 × 9 plan grid, year in pixels, bingo</dd>
-                </div>
-                <div>
-                  <dt>About me</dt>
-                  <dd>values and who you're becoming</dd>
-                </div>
-                <div>
-                  <dt>Ask Daycraft</dt>
-                  <dd>AI help with your own key, if you want it</dd>
-                </div>
-              </dl>
-            </div>
+          <h2>Made for the life you actually have</h2>
+          <div class="who-grid">
+            <article>
+              <span class="b-icon"><i data-icon="graduation-cap"></i></span>
+              <h3>Students</h3>
+              <p>
+                A timetable that fits your week, roadmaps that turn a big subject into levels, and
+                focus sessions that make revision stick.
+              </p>
+            </article>
+            <article>
+              <span class="b-icon"><i data-icon="briefcase"></i></span>
+              <h3>Working professionals</h3>
+              <p>
+                Work, home and health on one page. Log your work, prepare for meetings, and still
+                leave the office on time.
+              </p>
+            </article>
+            <article>
+              <span class="b-icon"><i data-icon="lightbulb"></i></span>
+              <h3>Creators and builders</h3>
+              <p>
+                Catch every idea, plan what to make next, and track the small steps that turn a side
+                project into something real.
+              </p>
+            </article>
+            <article>
+              <span class="b-icon"><i data-icon="house"></i></span>
+              <h3>Homes and families</h3>
+              <p>
+                Budgets in rupees, bills before they’re due, birthdays and festivals in the
+                calendar, shared lists for the market.
+              </p>
+            </article>
+            <article>
+              <span class="b-icon"><i data-icon="heart-handshake"></i></span>
+              <h3>Anyone starting over</h3>
+              <p>
+                Quit a habit with a private streak and an urge button, care for yourself, and
+                rebuild one good day at a time.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Made for India -->
+      <!-- Compare -->
+      <section class="section compare ruled">
+        <div class="wrap">
+          <h2>One notebook or five apps?</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr-only">Question</span></th>
+                  <th scope="col" class="us">daycraft.</th>
+                  <th scope="col">Five separate apps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">What it costs</th>
+                  <td class="us">Free, forever</td>
+                  <td>Often several subscriptions</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accounts to make</th>
+                  <td class="us">None</td>
+                  <td>One for each app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Where your life is stored</th>
+                  <td class="us">On your device</td>
+                  <td>On several companies’ servers</td>
+                </tr>
+                <tr>
+                  <th scope="row">Your day in one place</th>
+                  <td class="us">Tasks, habits, events and money on one page</td>
+                  <td>Jump between apps</td>
+                </tr>
+                <tr>
+                  <th scope="row">Without internet</th>
+                  <td class="us">Everything works</td>
+                  <td>Depends on the app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Your diary and AI</th>
+                  <td class="us">Never sent</td>
+                  <td>Check each privacy policy</td>
+                </tr>
+                <tr>
+                  <th scope="row">Can you see the code?</th>
+                  <td class="us">Yes, it’s open source</td>
+                  <td>Usually not</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section id="privacy" class="section">
+        <div class="wrap privacy-grid">
+          <div>
+            <h2>Your life stays yours</h2>
+            <p class="section-lede">
+              A planner holds your plans, money and private thoughts. So Daycraft keeps them with
+              you, not with us.
+            </p>
+            <div class="vault" aria-hidden="true">
+              <div class="vault-phone"><i data-icon="lock"></i><span>your notebook</span></div>
+              <div class="vault-line"></div>
+              <div class="vault-cloud">
+                <i data-icon="shield-check"></i
+                ><span>cloud copy only if you want it, encrypted first</span>
+              </div>
+            </div>
+          </div>
+          <ul class="facts">
+            <li>
+              <span class="b-icon"><i data-icon="wifi-off"></i></span>
+              <h3>Nothing leaves your device</h3>
+              <p>No account, no ads, no trackers. It works in airplane mode.</p>
+            </li>
+            <li>
+              <span class="b-icon"><i data-icon="key-round"></i></span>
+              <h3>A lock only you can open</h3>
+              <p>
+                Your PIN is never stored, only a salted hash. Lock single pages, like the diary.
+              </p>
+            </li>
+            <li>
+              <span class="b-icon"><i data-icon="eye"></i></span>
+              <h3>Your diary never goes to AI</h3>
+              <p>
+                AI is optional and uses your own key. Diary and Break free are never sent, even when
+                it’s on.
+              </p>
+            </li>
+            <li>
+              <span class="b-icon"><i data-icon="file-down"></i></span>
+              <h3>Leave any time, with everything</h3>
+              <p>One backup file, or pages as CSV and calendar files. No lock-in.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- India -->
       <section class="india">
         <div class="wrap india-grid">
           <h2>Made in Pune, for everyday India</h2>
@@ -415,54 +732,10 @@
         </div>
       </section>
 
-      <!-- Privacy -->
-      <section id="privacy" class="section">
-        <div class="wrap privacy-grid">
-          <div>
-            <h2>Private by design</h2>
-            <p class="section-lede">
-              A planner holds your whole life. So Daycraft is built to keep it with you.
-            </p>
-            <a class="text-link" href="https://github.com/adityatagwale19/daybook-digital-planner"
-              >Read the code on GitHub</a
-            >
-          </div>
-          <ul class="facts">
-            <li>
-              <h3>It stays on your device</h3>
-              <p>Everything is saved in your browser. No account, no ads, no trackers.</p>
-            </li>
-            <li>
-              <h3>Your PIN is never stored</h3>
-              <p>Only a salted hash is kept. You can also lock single pages, like the diary.</p>
-            </li>
-            <li>
-              <h3>Your diary never goes to AI</h3>
-              <p>
-                AI is optional and uses your own key. Diary and Break free are never sent, even when
-                it is on.
-              </p>
-            </li>
-            <li>
-              <h3>Sync only if you want it</h3>
-              <p>Sign in to keep a cloud copy. It is encrypted on your device before it leaves.</p>
-            </li>
-            <li>
-              <h3>Your data is yours to take</h3>
-              <p>Export a backup file, or pages as CSV and calendar files, any time.</p>
-            </li>
-            <li>
-              <h3>Open source, MIT licence</h3>
-              <p>Anyone can check how it works. Nothing is hidden.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <!-- Everywhere -->
       <section id="everywhere" class="section everywhere ruled">
         <div class="wrap">
-          <h2>On your phone, laptop and every new tab</h2>
+          <h2>With you on every screen</h2>
           <div class="ev-grid">
             <figure class="laptop laptop-flat">
               <div class="laptop-screen">
@@ -478,32 +751,153 @@
             </figure>
             <ol class="ways">
               <li>
-                <h3>In any browser</h3>
-                <p><a href="app/">Open Daycraft</a> and start. Nothing to download.</p>
+                <span class="b-icon sm"><i data-icon="globe"></i></span>
+                <div>
+                  <h3>In any browser</h3>
+                  <p><a href="app/">Open Daycraft</a> and start. Nothing to download.</p>
+                </div>
               </li>
               <li>
-                <h3>On your phone</h3>
-                <p>
-                  Open it in Chrome or Safari and choose <em>Add to Home screen</em>. It opens like
-                  an app and works offline.
-                </p>
+                <span class="b-icon sm"><i data-icon="smartphone"></i></span>
+                <div>
+                  <h3>On your phone</h3>
+                  <p>
+                    Open it in Chrome or Safari and choose <em>Add to Home screen</em>. It opens
+                    like an app, even offline.
+                  </p>
+                </div>
               </li>
               <li>
-                <h3>On your laptop</h3>
-                <p>In Chrome or Edge, click the install icon in the address bar.</p>
+                <span class="b-icon sm"><i data-icon="laptop"></i></span>
+                <div>
+                  <h3>On your laptop</h3>
+                  <p>In Chrome or Edge, click the install icon in the address bar.</p>
+                </div>
               </li>
               <li>
-                <h3>On every new tab</h3>
-                <p>
-                  Add the
-                  <a
-                    href="https://github.com/adityatagwale19/daybook-digital-planner/releases/latest"
-                    >Chrome extension</a
-                  >
-                  and your day is there each time you open a tab.
-                </p>
+                <span class="b-icon sm"><i data-icon="sunrise"></i></span>
+                <div>
+                  <h3>On every new tab</h3>
+                  <p>
+                    Add the
+                    <a
+                      href="https://github.com/adityatagwale19/daybook-digital-planner/releases/latest"
+                      >Chrome extension</a
+                    >
+                    and your day greets you each time you open a tab.
+                  </p>
+                </div>
               </li>
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open source + stars -->
+      <section id="open-source" class="section oss">
+        <div class="wrap oss-grid">
+          <div>
+            <h2>Free forever, built in the open</h2>
+            <p class="section-lede">
+              Every line of Daycraft is public. Star it to follow along and help more people find a
+              calmer way to plan.
+            </p>
+            <p class="oss-first" hidden>
+              Daycraft is brand new. Be one of the first to star it and help shape what comes next.
+            </p>
+            <div class="gh-stats">
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner/stargazers"
+                ><i data-icon="star"></i><b data-gh="stars">–</b><span>stars</span></a
+              >
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner/forks"
+                ><i data-icon="git-fork"></i><b data-gh="forks">–</b><span>forks</span></a
+              >
+              <a href="https://github.com/adityatagwale19/daybook-digital-planner/commits/main"
+                ><i data-icon="code"></i><b data-gh="commits">–</b
+                ><span>updates this month</span></a
+              >
+            </div>
+            <div class="cta-row">
+              <a
+                class="btn btn-ink"
+                href="https://github.com/adityatagwale19/daybook-digital-planner"
+                ><i data-icon="star"></i> Star on GitHub</a
+              >
+              <a
+                class="btn btn-line"
+                href="https://github.com/adityatagwale19/daybook-digital-planner/issues/new"
+                >Suggest an idea</a
+              >
+            </div>
+            <ul class="oss-why">
+              <li>
+                <b>Stars</b> tell me what to keep building and help Daycraft show up for others.
+              </li>
+              <li><b>Ideas and bug reports</b> shape what comes next.</li>
+              <li><b>Developers</b> can fork it, make it their own, or send a pull request.</li>
+            </ul>
+          </div>
+          <div class="feed">
+            <p class="feed-title"><i data-icon="circle-dot"></i> Latest changes</p>
+            <ol class="feed-list" aria-live="polite">
+              <li class="feed-empty">Loading the latest updates from GitHub…</li>
+            </ol>
+            <a
+              class="text-link"
+              href="https://github.com/adityatagwale19/daybook-digital-planner/commits/main"
+              >See every change</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Creator -->
+      <section class="section maker">
+        <div class="wrap maker-card">
+          <img
+            class="avatar"
+            src="https://github.com/adityatagwale19.png?size=240"
+            width="120"
+            height="120"
+            alt="Aditya Tagwale"
+            loading="lazy"
+          />
+          <div>
+            <p class="note">hi, I’m Aditya</p>
+            <h2>I built Daycraft to run my own year</h2>
+            <p>
+              I was tired of spreading my life across five apps, so I made one notebook for all of
+              it, in Pune. I use it every day, and I’m building it in public. If it helps you too,
+              tell me what you’d love next.
+            </p>
+            <div class="maker-links">
+              <a class="btn btn-line btn-sm" href="https://github.com/adityatagwale19"
+                >Follow on GitHub</a
+              >
+              <a class="btn btn-line btn-sm" href="https://adityatagwale.social/">More about me</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Share -->
+      <section class="share">
+        <div class="wrap share-row">
+          <div>
+            <h2>Know someone who needs a calmer day?</h2>
+            <p>Send them Daycraft. It’s free, and it might be the nudge they need.</p>
+          </div>
+          <div class="share-btns">
+            <a class="sh" data-share="whatsapp" href="#"
+              ><i data-icon="message-circle"></i> WhatsApp</a
+            >
+            <a class="sh" data-share="x" href="#"
+              ><span class="x-mark" aria-hidden="true">𝕏</span> Post</a
+            >
+            <a class="sh" data-share="linkedin" href="#"><i data-icon="briefcase"></i> LinkedIn</a>
+            <button class="sh" type="button" data-share="copy">
+              <i data-icon="link"></i> <span>Copy link</span>
+            </button>
           </div>
         </div>
       </section>
@@ -514,10 +908,10 @@
           <h2>Questions</h2>
           <div class="faq">
             <details>
-              <summary>Is Daycraft free?</summary>
+              <summary>Is Daycraft really free?</summary>
               <p>
-                Yes. Daycraft is free and open source under the MIT licence. There are no ads and no
-                paid tier.
+                Yes. It’s free and open source under the MIT licence. There are no ads and no paid
+                tier.
               </p>
             </details>
             <details>
@@ -537,7 +931,7 @@
             <details>
               <summary>Does it work offline?</summary>
               <p>
-                Yes. Once you have opened it, or installed it on your phone or laptop, it works
+                Yes. Once you’ve opened it, or installed it on your phone or laptop, it works
                 without a connection.
               </p>
             </details>
@@ -562,6 +956,13 @@
                 sync. You can also export single pages as CSV or calendar files.
               </p>
             </details>
+            <details>
+              <summary>Can I change how it looks?</summary>
+              <p>
+                Yes. Light and dark themes, accent colours, text size and spacing, and you choose
+                which pages show up and in what order on Today.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -569,10 +970,10 @@
       <!-- Final call -->
       <section class="final">
         <div class="wrap final-inner">
-          <img src="favicon.svg" width="72" height="72" alt="" />
-          <h2>Start today. It takes a minute.</h2>
+          <img class="final-mark" src="favicon.svg" width="72" height="72" alt="" />
+          <h2>Tomorrow starts tonight.</h2>
           <p class="note note-final">one day at a time</p>
-          <a class="btn btn-lime" href="app/">Open Daycraft</a>
+          <a class="btn btn-lime" href="app/">Start my day, free</a>
         </div>
       </section>
     </main>
@@ -580,10 +981,11 @@
     <footer class="foot">
       <div class="wrap foot-row">
         <div>
-          <a class="brand" href="./">
-            <img src="favicon.svg" width="28" height="28" alt="" />
-            <span class="wordmark">daycraft<i>.</i></span>
-          </a>
+          <a class="brand" href="./"
+            ><img src="favicon.svg" width="28" height="28" alt="" /><span class="wordmark"
+              >daycraft<i>.</i></span
+            ></a
+          >
           <p>Plan intentionally. Grow consistently. Live fully.</p>
         </div>
         <ul class="foot-links">
@@ -604,5 +1006,24 @@
         <p class="made">Made in Pune by Aditya Tagwale. MIT licence.</p>
       </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top" hidden>
+      <i data-icon="arrow-up"></i>
+    </button>
+    <template id="icons">
+      <span data-n="calendar"><i data-icon="calendar-days"></i></span>
+      <span data-n="clock"><i data-icon="clock"></i></span>
+      <span data-n="repeat"><i data-icon="repeat"></i></span>
+      <span data-n="tag"><i data-icon="tag"></i></span>
+      <span data-n="flag"><i data-icon="flag"></i></span>
+      <span data-n="check"><i data-icon="check"></i></span>
+      <span data-n="wallet"><i data-icon="wallet"></i></span>
+      <span data-n="note"><i data-icon="sticky-note"></i></span>
+      <span data-n="sprout"><i data-icon="sprout"></i></span>
+      <span data-n="list"><i data-icon="list-checks"></i></span>
+      <span data-n="target"><i data-icon="target"></i></span>
+      <span data-n="plus"><i data-icon="plus"></i></span>
+    </template>
+    <script type="module" src="main.js"></script>
   </body>
 </html>

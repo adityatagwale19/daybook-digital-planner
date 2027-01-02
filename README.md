@@ -90,7 +90,7 @@ More in [SECURITY.md](SECURITY.md) and [docs/supabase-setup.md](docs/supabase-se
 - [Zustand](https://zustand.docs.pmnd.rs) stores saved to IndexedDB, [zod](https://zod.dev) for importing old data
 - Web Crypto API for hashing and encryption
 - [Supabase](https://supabase.com) for optional sign-in and encrypted sync
-- A plain HTML and CSS website in `site/`, with no framework
+- A plain HTML and CSS website in `site/`, with a small TypeScript file for its live demos (the quick-add demo runs the app's own parser)
 - Vitest and Testing Library (200+ tests), ESLint, Prettier, GitHub Actions for CI and GitHub Pages
 
 ## Getting started

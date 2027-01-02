@@ -106,7 +106,7 @@ export function TodayHero({
             <span className="hero-kicker">{nextTask ? 'Do this next' : 'Today'}</span>
             <b>{nextTask ?? cheer}</b>
             <span className="hero-small">
-              {upNext ? (
+              {upNext && upNext.title !== nextTask ? (
                 <>
                   <Clock size={12} aria-hidden /> {upNext.title} at {formatTime(upNext.time)}
                 </>
