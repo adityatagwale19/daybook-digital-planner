@@ -558,6 +558,70 @@ let day: (() => void) | undefined;
   render();
 })();
 
+/* ---------- every page: tabs by part of life, tap a page to see it ---------- */
+(() => {
+  const root = $('#tour');
+  if (!root) return;
+  const tabs = $$<HTMLButtonElement>('[role="tab"]', root);
+  const img = $<HTMLImageElement>('.tour-shot img', root)!;
+  const cap = $('.tour-shot figcaption', root)!;
+  const show = (btn: HTMLButtonElement) => {
+    const shot = btn.dataset.shot!;
+    const label = $('b', btn)?.textContent ?? '';
+    $$<HTMLButtonElement>('[data-shot]', root).forEach((b) =>
+      b.setAttribute('aria-pressed', String(b === btn)),
+    );
+    const next = new Image();
+    next.src = `img/tour/${shot}.webp`;
+    img.classList.add('swap');
+    const done = () => {
+      img.src = next.src;
+      img.alt = `The ${label} page in Daycraft`;
+      cap.innerHTML = '';
+      const b = document.createElement('b');
+      b.textContent = label;
+      cap.append(b, ' in the app');
+      img.classList.remove('swap');
+    };
+    if (next.complete) done();
+    else next.onload = next.onerror = done;
+  };
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      panel?.toggleAttribute('data-off', !on);
+      if (on && panel) {
+        const first = $<HTMLButtonElement>('[data-shot]', panel);
+        if (first) show(first);
+      }
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      select(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  $$<HTMLButtonElement>('[data-shot]', root).forEach((b) => {
+    b.addEventListener('click', () => show(b));
+    // Start loading on hover, so the switch feels instant.
+    b.addEventListener(
+      'pointerenter',
+      () => {
+        new Image().src = `img/tour/${b.dataset.shot}.webp`;
+      },
+      { once: true },
+    );
+  });
+})();
+
 /* ---------- numbers count up ---------- */
 $$('[data-count]').forEach((el) =>
   whenSeen(el, () => {
